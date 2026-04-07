@@ -1,0 +1,61 @@
+version: v2026.04.01
+updated_at: '2026-04-01 00:45:21'
+updated_by: build_knowledge_base.py
+entries:
+- title: 将制度/规则文件放到本目录后，运行：
+  category: general
+  tags:
+  - 逗号分隔
+  - 将制度
+  - 规则文件放到本目录后
+  - 运行
+  - python
+  - src
+  applies_to:
+  - research_competition
+  - infrastructure
+  - operations
+  source: README.txt
+  content: '将制度/规则文件放到本目录后，运行：
+
+    python src/build_knowledge_base.py --input-dir data/knowledge_raw --output configs/knowledge_base.yaml
+
+    支持：.txt .md .docx .pdf(需安装 pypdf) .csv
+
+    CSV字段建议：
+
+    - title
+
+    - content
+
+    - category
+
+    - tags (逗号分隔)
+
+    - applies_to (逗号分隔：research_competition,infrastructure,operations)
+
+    - source'
+  id: KB_README_TXT_001
+- title: 预算执行异常规则
+  category: budget_control
+  tags:
+  - 预算
+  - 执行率
+  - 预警
+  applies_to:
+  - research_competition
+  source: 样例规则表.csv
+  content: 预算执行率低于60%且已过项目周期70%时触发中高风险预警。
+  id: KB_CSV_002
+- title: 凭证缺失规则
+  category: evidence
+  tags:
+  - 凭证
+  - 发票
+  - 人工复核
+  applies_to:
+  - research_competition
+  - operations
+  source: 样例规则表.csv
+  content: 支出金额超过5000且无合规发票或审批截图时，需转人工复核。
+  id: KB_CSV_003

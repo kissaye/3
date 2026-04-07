@@ -1,0 +1,4 @@
+INFO:     127.0.0.1:63117 - "POST /api/projects/P20260407152129218871/budget-adjustments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63118 - "GET /api/action/logs?project_id=P20260407152129218871&limit=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63128 - "GET /api/projects/P20260407152129218871/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63129 - "GET /api/projects/P20260407152129218871/report/pdf HTTP/1.1" 200 OK

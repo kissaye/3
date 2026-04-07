@@ -1,0 +1,106 @@
+tables:
+  projects:
+    required:
+      - project_id
+      - project_name
+      - project_type
+      - dept_id
+      - leader_id
+      - start_date
+      - end_date
+      - risk_level
+      - status
+    unique:
+      - project_id
+    enums:
+      project_type: [research, teaching, innovation, other]
+      risk_level: [low, medium, high]
+      status: [ongoing, completed, paused]
+    date_columns: [start_date, end_date]
+  budget_total:
+    required:
+      - budget_id
+      - project_id
+      - base_budget_total
+      - approved_budget_total
+      - approval_date
+    unique:
+      - budget_id
+    numeric_ranges:
+      base_budget_total: {min: 0}
+      approved_budget_total: {min: 0}
+      adjustment_ratio: {min: 0, max: 1}
+    date_columns: [approval_date, adjust_date]
+  budget_item:
+    required:
+      - budget_item_id
+      - budget_id
+      - cost_category
+      - approved_amount
+    unique:
+      - budget_item_id
+    enums:
+      cost_category: [personnel, equipment, travel, meeting, office]
+    numeric_ranges:
+      base_amount: {min: 0}
+      approved_amount: {min: 0}
+  expense_detail:
+    required:
+      - expense_id
+      - project_id
+      - cost_category
+      - amount
+      - expense_date
+      - status
+    unique:
+      - expense_id
+    enums:
+      cost_category: [personnel, equipment, travel, meeting, office, manual]
+      status: [valid, adjusted, reversed]
+      pay_method: [bank, card, cash, manual]
+    numeric_ranges:
+      amount: {min: 0}
+    date_columns: [expense_date]
+  voucher:
+    required:
+      - voucher_id
+      - expense_id
+      - voucher_type
+      - issue_date
+      - amount
+    unique:
+      - voucher_id
+    enums:
+      voucher_type: [invoice, approval, bank_record, upload]
+    numeric_ranges:
+      amount: {min: 0}
+    date_columns: [issue_date]
+  multimodal_evidence:
+    required:
+      - evidence_id
+      - expense_id
+      - evidence_type
+    unique:
+      - evidence_id
+    enums:
+      evidence_type: [image, audio, text, unknown]
+  audit_hash:
+    required:
+      - proof_id
+      - expense_id
+    unique:
+      - proof_id
+    date_columns: [chain_time]
+  execution_rate:
+    required:
+      - stat_id
+      - project_id
+      - cost_category
+      - execution_rate
+      - status
+    unique:
+      - stat_id
+    enums:
+      status: [normal, warning]
+    numeric_ranges:
+      execution_rate: {min: 0, max: 2}

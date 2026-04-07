@@ -1,0 +1,141 @@
+version: v2026.04.01
+updated_at: '2026-04-01 00:55:52'
+updated_by: build_knowledge_base.py
+entries:
+- id: KB_PIPL_MINIMIZATION
+  title: 个人信息最小必要与合法性原则
+  category: compliance
+  tags:
+  - 合规
+  - 个人信息保护法
+  - 脱敏
+  - 匿名化
+  applies_to:
+  - research_competition
+  - infrastructure
+  - operations
+  source: 个人信息保护法
+  content: 处理个人信息应遵循合法、正当、必要原则。非必要字段不采集，展示与共享数据需脱敏或匿名化，审计日志保留访问痕迹。
+- id: KB_AUDIT_NOTICE_FEEDBACK
+  title: 审计流程时限控制（通知与反馈）
+  category: audit_process
+  tags:
+  - 审计通知
+  - 征求意见
+  - 工作日
+  - SLA
+  applies_to:
+  - research_competition
+  - operations
+  source: 高校审计制度实践
+  content: 审计通知应提前送达，征求意见反馈应在时限内完成。对超期事项自动生成整改任务并纳入闭环跟踪。
+- id: KB_INFRA_CONTRACT_CHAIN
+  title: 基建项目重点核验链路
+  category: infrastructure
+  tags:
+  - 基建
+  - 招投标
+  - 合同
+  - 验收
+  - 拨付
+  applies_to:
+  - infrastructure
+  source: 高校基建管理通用流程
+  content: 基建项目需重点核验立项批复、招投标、合同、工程验收与资金拨付节点一致性，避免未验先付或合同条款不一致。
+- id: KB_RESEARCH_BUDGET_VARIANCE
+  title: 科研/竞赛项目预算偏离与执行率监控
+  category: budget_control
+  tags:
+  - 科研
+  - 竞赛
+  - 执行率
+  - 预算偏离
+  - 预警
+  applies_to:
+  - research_competition
+  source: 高校经费风控经验规则
+  content: 建议同时监控执行率与时间进度偏离，结合凭证完整率和多模态证据一致性，避免突击花钱和执行滞后。
+- id: KB_OPERATION_REIMBURSEMENT
+  title: 行政运行经费高频报销核验
+  category: operations
+  tags:
+  - 行政
+  - 报销
+  - 发票
+  - 重复报销
+  - 高频小额
+  applies_to:
+  - operations
+  source: 行政经费常见风险场景
+  content: 行政运行经费以高频小额为主，需重点识别重复报销、票据抬头不一致、审批链不完整等问题。
+- id: KB_EVIDENCE_CHAIN
+  title: 多模态与凭证证据链一致性
+  category: evidence
+  tags:
+  - 多模态
+  - 凭证
+  - 证据链
+  - 可追溯
+  applies_to:
+  - research_competition
+  - infrastructure
+  - operations
+  source: 项目证据链设计规范
+  content: 支出明细、凭证和多模态证据应绑定同一 expense_id，规则命中需保留可追溯日志，结论可人工复核。
+- title: 将制度/规则文件放到本目录后，运行：
+  category: general
+  tags:
+  - 逗号分隔
+  - 将制度
+  - 规则文件放到本目录后
+  - 运行
+  - python
+  - src
+  applies_to:
+  - research_competition
+  - infrastructure
+  - operations
+  source: README.txt
+  content: '将制度/规则文件放到本目录后，运行：
+
+    python src/build_knowledge_base.py --input-dir data/knowledge_raw --output configs/knowledge_base.yaml
+
+    支持：.txt .md .docx .pdf(需安装 pypdf) .csv
+
+    CSV字段建议：
+
+    - title
+
+    - content
+
+    - category
+
+    - tags (逗号分隔)
+
+    - applies_to (逗号分隔：research_competition,infrastructure,operations)
+
+    - source'
+  id: KB_README_TXT_007
+- title: 预算执行异常规则
+  category: budget_control
+  tags:
+  - 预算
+  - 执行率
+  - 预警
+  applies_to:
+  - research_competition
+  source: 样例规则表.csv
+  content: 预算执行率低于60%且已过项目周期70%时触发中高风险预警。
+  id: KB_CSV_008
+- title: 凭证缺失规则
+  category: evidence
+  tags:
+  - 凭证
+  - 发票
+  - 人工复核
+  applies_to:
+  - research_competition
+  - operations
+  source: 样例规则表.csv
+  content: 支出金额超过5000且无合规发票或审批截图时，需转人工复核。
+  id: KB_CSV_009

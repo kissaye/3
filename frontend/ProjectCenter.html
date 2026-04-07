@@ -1,0 +1,1811 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高校数智治理平台 · 项目中心</title>
+  <link rel="stylesheet" href="./assets/enterprise.css?v=20260304a" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" />
+  <style>
+    .action-filter { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end; }
+    .action-filter .input { width: 180px; }
+    .action-filter .select { min-width: 112px; }
+    .chip.mini { padding: 5px 10px; font-size: 12px; border-radius: 999px; }
+    .chip.t-life { background: rgba(30, 64, 175, .10); color: #0f2948; border: 1px solid rgba(30, 64, 175, .16); }
+    .chip.t-budget { background: rgba(2, 132, 199, .10); color: #0f2948; border: 1px solid rgba(2, 132, 199, .16); }
+    .chip.t-approve { background: rgba(14, 116, 144, .10); color: #0f2948; border: 1px solid rgba(14, 116, 144, .16); }
+    .chip.t-expense { background: rgba(15, 118, 110, .10); color: #0f2948; border: 1px solid rgba(15, 118, 110, .16); }
+    .chip.t-voucher { background: rgba(234, 88, 12, .10); color: #0f2948; border: 1px solid rgba(234, 88, 12, .16); }
+    .chip.t-mm { background: rgba(124, 58, 237, .10); color: #0f2948; border: 1px solid rgba(124, 58, 237, .16); }
+    .chip.t-review { background: rgba(220, 38, 38, .10); color: #0f2948; border: 1px solid rgba(220, 38, 38, .16); }
+    .chip.t-process { background: rgba(71, 85, 105, .10); color: #0f2948; border: 1px solid rgba(71, 85, 105, .16); }
+    .chip.t-sync { background: rgba(100, 116, 139, .10); color: #0f2948; border: 1px solid rgba(100, 116, 139, .16); }
+    .chip.t-admin { background: rgba(15, 23, 42, .07); color: #0f2948; border: 1px solid rgba(15, 23, 42, .12); }
+    .action-detail { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body class="scene-project">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./HomePage.html">
+        <span class="brand-title">高校数智治理平台</span>
+        <span class="brand-subtitle">Campus Governance Intelligence</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="./HomePage.html">首页</a>
+        <a class="nav-link active" href="./ProjectCenter.html">项目中心</a>
+        <a class="nav-link" href="./AuditFlow.html">审计流程</a>
+        <a class="nav-link" href="./DataGovernance.html">数据治理</a>
+        <a class="nav-link" href="./bigModel/AIpudding.html">AI 决策</a>
+        <a class="nav-link" href="./KnowledgeGraph.html">知识图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">项目全生命周期中枢</h1>
+          <p class="hero-subtitle">从立项录入到预算执行、AI 分析、证据上传和凭证归档，支持同一工作台联动处理。</p>
+          <div class="chip-row section-gap">
+            <span class="chip strong" id="projectCountChip">项目总数: --</span>
+            <span class="chip" id="selectedProjectChip">当前项目: --</span>
+            <span class="chip" id="pcUpdatedChip">更新时间: --</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-grid">
+      <article class="card span-4" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">项目目录</h2>
+            <p class="card-subtitle">快速切换项目并同步详情面板</p>
+          </div>
+          <input class="input" id="projectQuickSearch" placeholder="搜索项目名/负责人" style="width: 190px;" />
+        </div>
+        <div class="card-body">
+          <div class="table-wrap scroll-y">
+            <table class="table compact" id="projectQuickTable"></table>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-8" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">项目工作区</h2>
+            <p class="card-subtitle">录入、分析与项目信息追加处理</p>
+          </div>
+          <div class="tabs" id="workbenchTabs">
+            <button class="tab active" data-tab="entry">项目录入</button>
+            <button class="tab" data-tab="detail">项目详情</button>
+            <button class="tab" data-tab="multimodal">项目信息追加与变更</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <section class="panel active" data-panel="entry" id="entry">
+            <div class="form-grid">
+              <div class="field"><label>项目名称</label><input class="input" id="entryProjectName" placeholder="例如：智慧实验室建设" /></div>
+              <div class="field"><label>项目类型</label><select class="select" id="entryProjectType"></select></div>
+              <div class="field"><label>所属院系</label><input class="input" id="entryDeptId" placeholder="例如：信息工程学院" /></div>
+              <div class="field"><label>项目负责人</label><input class="input" id="entryLeaderId" placeholder="负责人姓名/ID" /></div>
+              <div class="field"><label>开始日期</label><input class="input" id="entryStartDate" type="date" /></div>
+              <div class="field"><label>结束日期</label><input class="input" id="entryEndDate" type="date" /></div>
+              <div class="field"><label>状态</label><select class="select" id="entryStatus"></select></div>
+              <div class="field" style="grid-column: span 2;"><label>备注</label><textarea class="textarea" id="entryNote" placeholder="补充项目背景、目标、预期成果"></textarea></div>
+            </div>
+
+            <div class="section-lg">
+              <div class="toolbar">
+                <h3 class="card-title">预算分项</h3>
+                <p class="caption">按费用类别录入审批预算，后续自动计算执行率。</p>
+              </div>
+              <div class="table-wrap section-gap"><table class="table compact" id="entryBudgetTable"></table></div>
+            </div>
+
+            <div class="section-lg">
+              <div class="toolbar">
+                <h3 class="card-title">支出明细</h3>
+                <button class="btn secondary" id="addExpenseRow">新增支出行</button>
+              </div>
+              <div class="table-wrap section-gap"><table class="table compact" id="entryExpenseTable"></table></div>
+            </div>
+
+            <div class="section-gap inline">
+              <button class="btn primary" id="saveProjectBtn">保存项目</button>
+              <span class="status" id="entryStatusText"></span>
+            </div>
+          </section>
+
+          <section class="panel" data-panel="detail" id="detail">
+            <div class="toolbar">
+              <div class="inline">
+                <select class="select" id="detailProjectSelect" style="width: 290px;"></select>
+                <button class="btn secondary" id="detailRefreshBtn">刷新</button>
+              </div>
+              <div class="inline">
+                <button class="btn primary" id="detailRunAiBtn">运行 AI 分析</button>
+                <button class="btn secondary" id="detailPdfBtn">生成 PDF 报告</button>
+                <button class="btn danger" id="detailDeleteBtn">删除项目</button>
+              </div>
+            </div>
+            <div class="section-gap inline">
+              <span class="status" id="detailRunAiStatus"></span>
+              <span class="status" id="detailPdfStatus"></span>
+            </div>
+
+            <div class="key-value section-gap" id="detailSummary"></div>
+
+            <div class="layout-grid section-lg">
+              <article class="card span-12" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">预算分项</h3></div>
+                <div class="card-body"><div class="table-wrap"><table class="table compact" id="detailBudgetTable"></table></div></div>
+              </article>
+
+              <article class="card span-12" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">支出明细</h3></div>
+                <div class="card-body"><div class="table-wrap"><table class="table compact" id="detailExpenseTable"></table></div></div>
+              </article>
+
+              <article class="card span-6" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">执行率</h3></div>
+                <div class="card-body"><div class="table-wrap"><table class="table compact" id="detailExecTable"></table></div></div>
+              </article>
+
+              <article class="card span-6" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">AI 指标与异常</h3></div>
+                <div class="card-body">
+                  <div id="detailKpiView" class="insight-grid">
+                    <div class="empty">暂无 AI 分析数据</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card span-6" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">预算调整历史</h3></div>
+                <div class="card-body"><div class="table-wrap"><table class="table compact" id="detailAdjustHistoryTable"></table></div></div>
+              </article>
+
+              <article class="card span-6" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">审批备注历史</h3></div>
+                <div class="card-body"><div class="table-wrap"><table class="table compact" id="detailApprovalHistoryTable"></table></div></div>
+              </article>
+
+              <article class="card span-6" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">规则命中日志</h3></div>
+                <div class="card-body"><div class="table-wrap"><table class="table compact" id="detailRuleHitTable"></table></div></div>
+              </article>
+
+              <article class="card span-12" style="box-shadow:none;" data-tilt>
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">变更历史时间线</h3>
+                    <p class="card-subtitle">项目状态、追加支出、预算调整、上传凭证/证据、规则复核等，统一留痕可追溯</p>
+                  </div>
+                  <div class="action-filter">
+                    <select class="select" id="detailActionFilterMode">
+                      <option value="key">关键轨迹</option>
+                      <option value="all">全部事件</option>
+                    </select>
+                    <select class="select" id="detailActionFilterCategory">
+                      <option value="all">全部类别</option>
+                      <option value="life">生命周期</option>
+                      <option value="budget">预算</option>
+                      <option value="approve">审批</option>
+                      <option value="expense">支出</option>
+                      <option value="voucher">凭证</option>
+                      <option value="mm">多模态</option>
+                      <option value="review">复核</option>
+                      <option value="process">流程</option>
+                      <option value="sync">同步</option>
+                      <option value="admin">配置</option>
+                    </select>
+                    <select class="select" id="detailActionFilterRole">
+                      <option value="all">全部角色</option>
+                      <option value="auditor">auditor</option>
+                      <option value="dean">dean</option>
+                      <option value="owner">owner</option>
+                    </select>
+                    <input class="input" id="detailActionFilterQuery" placeholder="搜索ID/说明/字段..." />
+                    <button class="btn secondary" id="detailActionFilterReset">重置</button>
+                    <span class="status" id="detailActionLogStatus"></span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="table-wrap scroll-y" style="max-height: 320px;"><table class="table compact" id="detailActionLogTable"></table></div>
+                  <div class="soft-block section-gap action-detail" id="detailActionLogDetail" style="display:none;"></div>
+                </div>
+              </article>
+
+              <article class="card span-12" style="box-shadow:none;" data-tilt>
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">支出规则合规检查</h3>
+                    <p class="card-subtitle">按审批阈值 + 支出科目规则 + 证据完整性自动检查</p>
+                  </div>
+                  <span class="status" id="detailRuleCheckStatus"></span>
+                </div>
+                <div class="card-body"><div class="table-wrap"><table class="table compact" id="detailRuleCheckTable"></table></div></div>
+              </article>
+
+              <article class="card span-6" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">结构化多模态证据</h3></div>
+                <div class="card-body"><div class="table-wrap"><table class="table compact" id="detailStructuredEvidenceTable"></table></div></div>
+              </article>
+
+              <article class="card span-12" style="box-shadow:none;" data-tilt>
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">知识图谱风险画像</h3>
+                    <p class="card-subtitle">项目子图 + 风险解释路径 + 30天变化趋势</p>
+                  </div>
+                  <div class="inline">
+                    <button class="btn secondary" id="detailGraphCreateTaskBtn">生成整改任务</button>
+                    <span class="status" id="detailGraphStatus"></span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="metrics" id="detailGraphMetrics"></div>
+                  <div class="section-gap"><span class="status" id="detailGraphTaskStatus"></span></div>
+                </div>
+              </article>
+
+              <article class="card span-7" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">项目子图</h3></div>
+                <div class="card-body">
+                  <div class="graph-canvas" id="detailGraphCanvas"></div>
+                </div>
+              </article>
+
+              <article class="card span-5" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">图谱解释路径</h3></div>
+                <div class="card-body">
+                  <ul class="list" id="detailGraphPathList"></ul>
+                </div>
+              </article>
+
+              <article class="card span-12" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">30天图谱变化</h3></div>
+                <div class="card-body">
+                  <div class="table-wrap"><table class="table compact" id="detailGraphTimelineTable"></table></div>
+                </div>
+              </article>
+            </div>
+
+            <div class="soft-block section-gap" id="detailGovernance">暂无治理建议</div>
+          </section>
+
+          <section class="panel" data-panel="multimodal" id="multimodal">
+            <div class="layout-grid">
+              <article class="card span-12" style="box-shadow:none;" data-tilt>
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">项目信息追加与变更</h3>
+                    <p class="card-subtitle">当前项目：<span id="mmCurrentProject">未选择项目</span></p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="mutation-grid">
+                    <div class="mutation-panel">
+                      <h4 class="card-title">更新项目状态</h4>
+                      <div class="form-grid section-gap">
+                        <div class="field"><label>项目状态</label><select class="select" id="detailUpdateStatusSelect"></select></div>
+                        <div class="field"><label>结束日期</label><input class="input" id="detailUpdateEndDateInput" type="date" /></div>
+                        <div class="field wide"><label>项目备注</label><textarea class="textarea" id="detailUpdateNoteInput" placeholder="补充当前阶段说明、延期原因、验收结论等"></textarea></div>
+                      </div>
+                      <div class="section-gap inline">
+                        <button class="btn primary" id="detailUpdateProjectBtn">保存项目变更</button>
+                        <span class="status" id="detailUpdateProjectStatus"></span>
+                      </div>
+                    </div>
+
+                    <div class="mutation-panel">
+                      <h4 class="card-title">追加支出</h4>
+                      <div class="form-grid section-gap">
+                        <div class="field"><label>费用类别</label><select class="select" id="detailAppendCostCategory"></select></div>
+                        <div class="field"><label>支出金额</label><input class="input" id="detailAppendAmount" type="number" step="0.01" /></div>
+                        <div class="field"><label>支出日期</label><input class="input" id="detailAppendDate" type="date" /></div>
+                        <div class="field"><label>收款方</label><input class="input" id="detailAppendPayee" placeholder="供应商/个人" /></div>
+                        <div class="field"><label>支付方式</label><select class="select" id="detailAppendPayMethod"></select></div>
+                        <div class="field"><label>支出状态</label><select class="select" id="detailAppendStatus"></select></div>
+                      </div>
+                      <div class="section-gap inline">
+                        <button class="btn primary" id="detailAppendExpenseBtn">追加支出</button>
+                        <span class="status" id="detailAppendExpenseMsg"></span>
+                      </div>
+                    </div>
+
+                    <div class="mutation-panel">
+                      <h4 class="card-title">预算调整与审批备注</h4>
+                      <div class="form-grid section-gap">
+                        <div class="field"><label>调整金额（可正可负）</label><input class="input" id="detailAdjustDelta" type="number" step="0.01" /></div>
+                        <div class="field"><label>调整比例（可选）</label><input class="input" id="detailAdjustRatio" type="number" step="0.01" placeholder="例如 0.05" /></div>
+                        <div class="field"><label>审批人</label><input class="input" id="detailAdjustBy" placeholder="姓名/ID" /></div>
+                        <div class="field">
+                          <label>审批角色</label>
+                          <select class="select" id="detailAdjustRole">
+                            <option value="auditor">审计员</option>
+                            <option value="dean">院长</option>
+                            <option value="owner">项目负责人</option>
+                          </select>
+                        </div>
+                        <div class="field"><label>调整原因</label><input class="input" id="detailAdjustReason" placeholder="例如：实验设备升级增补预算" /></div>
+                        <div class="field"><label>审批备注</label><input class="input" id="detailAdjustApprovalNote" placeholder="填写审批结论或限制条件" /></div>
+                      </div>
+                      <div class="section-gap inline">
+                        <button class="btn primary" id="detailAdjustBudgetBtn">提交预算调整</button>
+                        <span class="status" id="detailAdjustBudgetStatus"></span>
+                      </div>
+                    </div>
+
+                    <div class="mutation-panel">
+                      <h4 class="card-title">审批备注追加</h4>
+                      <div class="form-grid section-gap">
+                        <div class="field"><label>阶段</label><select class="select" id="detailApprovalStage"></select></div>
+                        <div class="field"><label>决策标签</label><input class="input" id="detailApprovalDecision" placeholder="例如：通过/驳回/补件" /></div>
+                        <div class="field"><label>记录人</label><input class="input" id="detailApprovalActor" placeholder="姓名/ID" /></div>
+                        <div class="field">
+                          <label>角色</label>
+                          <select class="select" id="detailApprovalRole">
+                            <option value="auditor">审计员</option>
+                            <option value="dean">院长</option>
+                            <option value="owner">项目负责人</option>
+                          </select>
+                        </div>
+                        <div class="field wide"><label>备注内容</label><textarea class="textarea" id="detailApprovalNote" placeholder="补充审批意见、整改要求、复核结论"></textarea></div>
+                      </div>
+                      <div class="section-gap inline">
+                        <button class="btn primary" id="detailAddApprovalNoteBtn">保存审批备注</button>
+                        <span class="status" id="detailApprovalNoteStatus"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card span-6" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">多模态证据上传</h3></div>
+                <div class="card-body">
+                  <div class="form-grid">
+                    <div class="field"><label>关联支出</label><select class="select" id="mmExpenseSelect"></select></div>
+                    <div class="field" style="grid-column: span 2;"><label>上传文件（图片/音频/文本）</label><input class="input" id="mmFiles" type="file" multiple /></div>
+                  </div>
+                  <div class="section-gap inline">
+                    <button class="btn primary" id="mmUploadBtn">保存并入库</button>
+                    <span class="status" id="mmUploadStatus"></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card span-6" style="box-shadow:none;" data-tilt>
+                <div class="card-header"><h3 class="card-title">凭证上传</h3></div>
+                <div class="card-body">
+                  <div class="form-grid">
+                    <div class="field"><label>关联支出</label><select class="select" id="voucherExpenseSelect"></select></div>
+                    <div class="field"><label>凭证类型</label><select class="select" id="voucherType"></select></div>
+                    <div class="field"><label>金额</label><input class="input" id="voucherAmount" type="number" step="0.01" /></div>
+                    <div class="field"><label>开票日期</label><input class="input" id="voucherDate" type="date" /></div>
+                    <div class="field" style="grid-column: span 2;"><label>上传文件</label><input class="input" id="voucherFiles" type="file" multiple /></div>
+                  </div>
+                  <div class="section-gap inline">
+                    <button class="btn primary" id="voucherUploadBtn">上传凭证</button>
+                    <span class="status" id="voucherUploadStatus"></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card span-12" style="box-shadow:none;" data-tilt>
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">多模态批量评测</h3>
+                    <p class="card-subtitle">按项目批量评估证据质量，显示置信度与错误样例，并支持导出报告</p>
+                  </div>
+                  <div class="inline">
+                    <label class="caption">置信度阈值</label>
+                    <input class="input" id="mmEvalThreshold" type="number" step="0.01" min="0" max="1" value="0.75" style="width:110px;" />
+                    <button class="btn secondary" id="mmEvalRefreshBtn">刷新评测</button>
+                    <button class="btn secondary" id="mmEvalExportErrorBtn">导出错误样例</button>
+                    <button class="btn secondary" id="mmEvalExportAllBtn">导出全量JSON</button>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="metrics" id="mmEvalMetrics"></div>
+                  <ul class="list section-gap" id="mmEvalIssueList"></ul>
+                  <div class="table-wrap section-gap"><table class="table compact" id="mmEvalTable"></table></div>
+                  <details class="details-wrap section-gap">
+                    <summary>原始评测数据</summary>
+                    <pre class="code" id="mmEvalRaw"></pre>
+                  </details>
+                  <span class="status" id="mmEvalStatus"></span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./assets/gov_context.js?v=20260406a"></script>
+  <script>
+    const state = { projects: [], filteredProjects: [], meta: null, selectedPid: "", graphNetwork: null };
+
+    async function fetchJSON(url, options) {
+      try {
+        if (window.GOV && typeof window.GOV.fetchJSON === "function") {
+          return await window.GOV.fetchJSON(url, options);
+        }
+        const resp = await fetch(url, options);
+        if (!resp.ok) throw new Error(resp.statusText);
+        return await resp.json();
+      } catch {
+        return null;
+      }
+    }
+
+    function nowText() {
+      return new Date().toLocaleString("zh-CN", { hour12: false });
+    }
+
+    function delay(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function setStatus(id, text, cls = "") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `status ${cls}`;
+      el.textContent = text || "";
+    }
+
+    async function runAnalysisJobAndWait(statusId = "detailRunAiStatus") {
+      setStatus(statusId, "正在提交分析任务...", "warn");
+      const started = await fetchJSON("/api/analysis/jobs/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ run_ai: true }),
+      });
+      const job = started?.job || {};
+      const jobId = job?.job_id || "";
+      if (!jobId) {
+        setStatus(statusId, "任务提交失败。", "err");
+        return false;
+      }
+      setStatus(
+        statusId,
+        started?.ok ? `任务已提交（${String(jobId).slice(-6)}）` : `已有运行任务，已接管（${String(jobId).slice(-6)}）`,
+        "warn"
+      );
+
+      const begin = Date.now();
+      const timeoutMs = 15 * 60 * 1000;
+      while (Date.now() - begin < timeoutMs) {
+        const detail = await fetchJSON(`/api/analysis/jobs/${encodeURIComponent(jobId)}`);
+        const current = detail?.job || {};
+        const st = String(current?.status || "");
+        if (st === "queued") {
+          setStatus(statusId, "任务排队中...", "warn");
+        } else if (st === "running") {
+          const p = Number(current?.progress || 5);
+          setStatus(statusId, `任务运行中 ${Math.max(1, Math.min(99, p))}%`, "warn");
+        } else if (st === "succeeded") {
+          setStatus(statusId, "分析完成。", "ok");
+          return true;
+        } else if (st === "failed") {
+          const msg = current?.error || current?.message || "分析失败";
+          setStatus(statusId, `分析失败：${msg}`, "err");
+          return false;
+        }
+        await delay(2000);
+      }
+
+      setStatus(statusId, "分析超时，请稍后查看。", "err");
+      return false;
+    }
+
+    function setSelectOptions(selectEl, options, placeholder) {
+      if (!selectEl) return;
+      const opts = options || [];
+      selectEl.innerHTML = placeholder ? `<option value="">${placeholder}</option>` : "";
+      opts.forEach(opt => {
+        const option = document.createElement("option");
+        option.value = opt.value ?? opt;
+        option.textContent = opt.label ?? opt;
+        selectEl.appendChild(option);
+      });
+    }
+
+    function renderTable(tableId, headers, rows, keys, onRowClick) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      if (!rows || rows.length === 0) {
+        table.innerHTML = '<tbody><tr><td class="empty">暂无数据</td></tr></tbody>';
+        return;
+      }
+      table.innerHTML = `
+        <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map((r, idx) => `<tr data-idx="${idx}">${keys.map(k => `<td>${r[k] ?? ""}</td>`).join("")}</tr>`).join("")}</tbody>
+      `;
+      if (typeof onRowClick === "function") {
+        table.querySelectorAll("tbody tr").forEach(tr => {
+          tr.style.cursor = "pointer";
+          tr.addEventListener("click", () => {
+            const i = Number(tr.dataset.idx);
+            onRowClick(rows[i]);
+          });
+        });
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function shortText(text, maxLen = 20) {
+      const raw = String(text ?? "");
+      return raw.length > maxLen ? `${raw.slice(0, maxLen)}...` : raw;
+    }
+
+    function parseJsonSafe(raw) {
+      if (!raw) return null;
+      if (typeof raw === "object") return raw;
+      const t = String(raw || "").trim();
+      if (!t) return null;
+      try { return JSON.parse(t); } catch { return null; }
+    }
+
+    const ACTION_KEY_SET = new Set([
+      "update_project",
+      "append_expense",
+      "budget_adjustment",
+      "approval_note",
+      "upload_voucher",
+      "upload_multimodal",
+      "create_rule_review_task",
+      "decide_rule_review_task",
+      "process_event_create",
+      "process_deadline_scan",
+    ]);
+
+    function actionMeta(row) {
+      const action = String(row?.action || "");
+      const actor = String(row?.actor_role || "");
+      const targetType = String(row?.target_type || "");
+      const targetId = String(row?.target_id || "");
+      const note = String(row?.note || "");
+      const before = parseJsonSafe(row?.before_snapshot);
+      const after = parseJsonSafe(row?.after_snapshot);
+
+      const mk = (cat, label, chip, title) => ({ cat, label, chip, title, actor, action, targetType, targetId, note, before, after });
+
+      if (action === "create_project") return mk("life", "生命周期", "t-life", "创建项目");
+      if (action === "delete_project") return mk("life", "生命周期", "t-life", "删除项目");
+      if (action === "update_project") {
+        const keys = (note.includes("更新字段:") ? note.split("更新字段:")[1] : "").split(",").map(s => s.trim()).filter(Boolean);
+        const hasStatus = keys.includes("status");
+        return mk("life", "生命周期", "t-life", hasStatus ? "项目状态变更" : "项目信息变更");
+      }
+      if (action === "append_expense") return mk("expense", "支出", "t-expense", "追加支出");
+      if (action === "budget_adjustment") return mk("budget", "预算", "t-budget", "预算调整");
+      if (action === "approval_note") return mk("approve", "审批", "t-approve", "审批备注");
+      if (action === "upload_voucher") return mk("voucher", "凭证", "t-voucher", "上传凭证");
+      if (action === "upload_multimodal") return mk("mm", "多模态", "t-mm", "上传多模态证据");
+      if (action === "create_rule_review_task") return mk("review", "复核", "t-review", "创建人工复核任务");
+      if (action === "decide_rule_review_task") return mk("review", "复核", "t-review", "复核决策");
+      if (action === "run_analysis" || action === "run_analysis_async") return mk("admin", "配置", "t-admin", "触发分析任务");
+      if (action === "process_event_create" || action === "process_deadline_scan") return mk("process", "流程", "t-process", "流程事件");
+      if (action === "adapter_sync" || action === "import_table") return mk("sync", "同步", "t-sync", "数据同步/导入");
+      if (action.startsWith("update_") || action === "switch_ai_provider") return mk("admin", "配置", "t-admin", "配置/规则更新");
+      return mk("other", "其他", "t-admin", action || "事件");
+    }
+
+    function actionSummary(meta) {
+      // Build a human-readable one-liner for audit trail.
+      const { action, note, before, after, targetType, targetId } = meta;
+
+      const kv = (k, v) => `${k}=${String(v ?? "")}`;
+      if (action === "update_project" && before && after) {
+        const changes = [];
+        ["status", "end_date", "note"].forEach(k => {
+          if (before?.[k] !== undefined || after?.[k] !== undefined) {
+            if (String(before?.[k] ?? "") !== String(after?.[k] ?? "")) {
+              changes.push(`${k}:${String(before?.[k] ?? "")} -> ${String(after?.[k] ?? "")}`);
+            }
+          }
+        });
+        return changes.length ? changes.join("；") : (note || "项目字段更新");
+      }
+      if (action === "budget_adjustment") {
+        const b = Number(before?.approved_budget_total ?? NaN);
+        const a = Number(after?.approved_budget_total ?? NaN);
+        if (Number.isFinite(b) && Number.isFinite(a)) return `approved_budget_total: ${b.toFixed(2)} -> ${a.toFixed(2)}`;
+      }
+      if (action === "append_expense" && after) {
+        const ids = after?.expense_ids;
+        if (Array.isArray(ids) && ids.length) return `新增支出: ${ids.length} 条 (${ids.slice(0, 2).join(",")}${ids.length > 2 ? "..." : ""})`;
+      }
+      if (action === "upload_voucher" || action === "upload_multimodal") {
+        return `${note}${targetType === "expense" && targetId ? `；expense=${targetId}` : ""}`;
+      }
+      if (action === "approval_note" && after) {
+        const stage = after?.stage || "";
+        const decision = after?.decision || "";
+        const n = after?.note || "";
+        const head = [stage, decision].filter(Boolean).join("/");
+        return `${head}${n ? `；${String(n).slice(0, 40)}` : ""}` || note;
+      }
+      if (action === "decide_rule_review_task") {
+        return note || kv("review_id", targetId);
+      }
+      return note || `${action}${targetId ? ` (${targetId})` : ""}`;
+    }
+
+    function renderActionLogTimeline() {
+      const raw = Array.isArray(state.actionLogsRaw) ? state.actionLogsRaw : [];
+      const mode = document.getElementById("detailActionFilterMode")?.value || "key";
+      const cat = document.getElementById("detailActionFilterCategory")?.value || "all";
+      const role = document.getElementById("detailActionFilterRole")?.value || "all";
+      const q = String(document.getElementById("detailActionFilterQuery")?.value || "").trim().toLowerCase();
+
+      const detailBox = document.getElementById("detailActionLogDetail");
+      if (detailBox) detailBox.style.display = "none";
+
+      let rows = raw.slice();
+      if (mode === "key") rows = rows.filter(r => ACTION_KEY_SET.has(String(r?.action || "")));
+      if (cat !== "all") rows = rows.filter(r => actionMeta(r).cat === cat);
+      if (role !== "all") rows = rows.filter(r => String(r?.actor_role || "") === role);
+      if (q) {
+        rows = rows.filter(r => {
+          const blob = `${r?.action || ""} ${r?.note || ""} ${r?.target_id || ""} ${r?.target_type || ""} ${r?.before_snapshot || ""} ${r?.after_snapshot || ""}`.toLowerCase();
+          return blob.includes(q);
+        });
+      }
+
+      const tableRows = rows.slice(0, 80).map(r => {
+        const meta = actionMeta(r);
+        return {
+          t: escapeHtml(String(r.created_at || "").slice(0, 19)),
+          c: `<span class=\"chip mini ${meta.chip}\">${escapeHtml(meta.label)}</span>`,
+          e: escapeHtml(meta.title || meta.action || "--"),
+          a: escapeHtml(meta.actor || "--"),
+          x: escapeHtml(actionSummary(meta)),
+        };
+      });
+
+      renderTable("detailActionLogTable", ["时间", "类别", "事件", "角色", "摘要"], tableRows, ["t", "c", "e", "a", "x"], (clicked) => {
+        const idx = tableRows.indexOf(clicked);
+        const src = rows[idx] || null;
+        const box = document.getElementById("detailActionLogDetail");
+        if (!box || !src) return;
+        const meta = actionMeta(src);
+        const before = meta.before ? JSON.stringify(meta.before, null, 2) : "";
+        const after = meta.after ? JSON.stringify(meta.after, null, 2) : "";
+        box.style.display = "block";
+        box.textContent = [
+          `事件: ${meta.title} (${meta.action})`,
+          `时间: ${src.created_at || ""}`,
+          `角色: ${meta.actor || ""}`,
+          `目标: ${meta.targetType}:${meta.targetId}`,
+          `说明: ${meta.note || ""}`,
+          before ? `\nBefore:\n${before}` : "",
+          after ? `\nAfter:\n${after}` : "",
+        ].filter(Boolean).join("\n");
+      });
+
+      const statusEl = document.getElementById("detailActionLogStatus");
+      if (statusEl) statusEl.textContent = `显示 ${Math.min(rows.length, 80)}/${rows.length}（原始 ${raw.length}）`;
+      const detail = document.getElementById("detailActionLogDetail");
+      if (detail) {
+        if (rows.length === 0) detail.style.display = "none";
+      }
+    }
+
+    function toMeterPercent(key, value) {
+      const k = String(key || "");
+      const n = Number(value);
+      if (!Number.isFinite(n)) return null;
+      if (k.includes("比例") || k.toLowerCase().includes("ratio")) {
+        const p = n <= 1 ? n * 100 : n;
+        return Math.max(0, Math.min(100, p));
+      }
+      if (k.includes("评分") || k.toLowerCase().includes("score")) {
+        return Math.max(0, Math.min(100, n));
+      }
+      if (k.includes("偏离") || k.includes("Z") || k.toLowerCase().includes("z")) {
+        return Math.max(0, Math.min(100, n * 20));
+      }
+      return null;
+    }
+
+    function renderInsightList(title, rows) {
+      if (!rows.length) {
+        return `
+          <div class="insight-col">
+            <h4 class="insight-head">${title}</h4>
+            <div class="empty">暂无数据</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="insight-col">
+          <h4 class="insight-head">${title}</h4>
+          <ul class="insight-list">
+            ${rows.map(r => {
+              const meter = toMeterPercent(r.k, r.v);
+              const valueText = typeof r.v === "number" ? (Number.isInteger(r.v) ? String(r.v) : r.v.toFixed(3)) : String(r.v ?? "");
+              return `
+                <li class="insight-item">
+                  <div class="insight-key">${escapeHtml(r.k)}</div>
+                  <div class="insight-value">${escapeHtml(valueText)}</div>
+                  ${meter === null ? "" : `<div class="insight-meter"><span data-meter="${meter}"></span></div>`}
+                </li>
+              `;
+            }).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderKpiInsights(kpiRows, anomalyRows) {
+      const root = document.getElementById("detailKpiView");
+      if (!root) return;
+      root.innerHTML = `${renderInsightList("KPI 指标", kpiRows)}${renderInsightList("异常指标", anomalyRows)}`;
+      document.querySelectorAll("#detailKpiView [data-meter]").forEach((bar) => {
+        const val = Number(bar.getAttribute("data-meter") || 0);
+        const safe = Number.isFinite(val) ? Math.max(0, Math.min(100, val)) : 0;
+        bar.style.width = `${safe}%`;
+      });
+    }
+
+    function setMeterWidths(scopeSelector) {
+      document.querySelectorAll(`${scopeSelector} [data-meter]`).forEach((bar) => {
+        const val = Number(bar.getAttribute("data-meter") || 0);
+        const safe = Number.isFinite(val) ? Math.max(0, Math.min(100, val)) : 0;
+        bar.style.width = `${safe}%`;
+      });
+    }
+
+    function toPercentText(v, digits = 1) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return "--";
+      const p = n <= 1 ? n * 100 : n;
+      return `${p.toFixed(digits)}%`;
+    }
+
+    function graphStatusLabel(status) {
+      const s = String(status || "").toLowerCase();
+      if (s === "ok") return "正常";
+      if (s === "warn") return "预警";
+      if (s === "err") return "异常";
+      return "信息";
+    }
+
+    function graphStatusClass(status) {
+      const s = String(status || "").toLowerCase();
+      if (s === "ok") return "ok";
+      if (s === "warn") return "warn";
+      if (s === "err") return "err";
+      return "";
+    }
+
+    function clearProjectGraphView() {
+      const metrics = document.getElementById("detailGraphMetrics");
+      if (metrics) metrics.innerHTML = '<div class="empty">暂无图谱数据</div>';
+      const pathList = document.getElementById("detailGraphPathList");
+      if (pathList) pathList.innerHTML = '<li class="empty">暂无解释路径</li>';
+      renderTable("detailGraphTimelineTable", ["日期", "新增支出", "新增凭证", "新增证据", "规则命中", "风险信号"], [], ["d", "e", "v", "m", "r", "s"]);
+      const canvas = document.getElementById("detailGraphCanvas");
+      if (canvas) canvas.innerHTML = '<div class="empty" style="padding:10px;">暂无子图</div>';
+      if (state.graphNetwork) {
+        state.graphNetwork.destroy();
+        state.graphNetwork = null;
+      }
+      setStatus("detailGraphStatus", "");
+      setStatus("detailGraphTaskStatus", "");
+    }
+
+    function renderGraphMetrics(metrics) {
+      const root = document.getElementById("detailGraphMetrics");
+      if (!root) return;
+      const risk = Number(metrics?.graph_risk_score || 0);
+      const comp = Number(metrics?.completeness_score || 0);
+      const density = Number(metrics?.anomaly_density || 0);
+      const items = [
+        ["图谱风险分", risk.toFixed(1), risk],
+        ["完整度评分", comp.toFixed(1), comp],
+        ["异常密度", density.toFixed(1), density],
+        ["节点数", Number(metrics?.nodes_total || 0), Math.min(100, Number(metrics?.nodes_total || 0) * 4)],
+        ["关系数", Number(metrics?.edges_total || 0), Math.min(100, Number(metrics?.edges_total || 0) * 4)],
+      ];
+      root.innerHTML = items.map(([label, value, meter]) => `
+        <div class="metric">
+          <div class="metric-label">${label}</div>
+          <div class="metric-value">${value}</div>
+          <div class="metric-chart"><span data-meter="${Math.max(0, Math.min(100, Number(meter || 0)))}"></span></div>
+        </div>
+      `).join("");
+      setMeterWidths("#detail");
+    }
+
+    function renderGraphPaths(paths) {
+      const list = document.getElementById("detailGraphPathList");
+      if (!list) return;
+      const rows = Array.isArray(paths) ? paths : [];
+      if (!rows.length) {
+        list.innerHTML = '<li class="empty">暂无解释路径</li>';
+        return;
+      }
+      list.innerHTML = rows.slice(0, 6).map((p) => `
+        <li>
+          <div class="toolbar">
+            <strong>${escapeHtml(p.title || "异常链路")}</strong>
+            <span class="chip ${graphStatusClass(p.severity)}">${graphStatusLabel(p.severity)}</span>
+          </div>
+          <p class="caption" style="margin-top:6px;">${escapeHtml(Array.isArray(p.path) ? p.path.join(" -> ") : "")}</p>
+          <p class="caption" style="margin-top:4px;">${escapeHtml(p.reason || "")}</p>
+        </li>
+      `).join("");
+    }
+
+    function renderGraphTimeline(timeline) {
+      const rows = (Array.isArray(timeline) ? timeline : []).slice(-12).map((r) => ({
+        d: r.date || "",
+        e: r.new_expenses ?? 0,
+        v: r.new_vouchers ?? 0,
+        m: r.new_evidence ?? 0,
+        r: r.rule_hits ?? 0,
+        s: `${Number(r.risk_signal || 0).toFixed(1)} (${graphStatusLabel(r.status)})`,
+      }));
+      renderTable(
+        "detailGraphTimelineTable",
+        ["日期", "新增支出", "新增凭证", "新增证据", "规则命中", "风险信号"],
+        rows,
+        ["d", "e", "v", "m", "r", "s"]
+      );
+    }
+
+    function renderProjectGraphNetwork(payload) {
+      const canvas = document.getElementById("detailGraphCanvas");
+      if (!canvas) return;
+      const nodes = Array.isArray(payload?.nodes) ? payload.nodes : [];
+      const edges = Array.isArray(payload?.edges) ? payload.edges : [];
+      if (!nodes.length) {
+        canvas.innerHTML = '<div class="empty" style="padding:10px;">暂无子图</div>';
+        if (state.graphNetwork) {
+          state.graphNetwork.destroy();
+          state.graphNetwork = null;
+        }
+        return;
+      }
+      if (!window.vis || !window.vis.Network) {
+        canvas.innerHTML = '<div class="empty" style="padding:10px;">图谱库未加载</div>';
+        return;
+      }
+      canvas.innerHTML = "";
+      const visNodes = new window.vis.DataSet(nodes.map((n) => ({
+        id: n.id,
+        label: n.label || n.id,
+        color: {
+          background: n.color || "#3a7ca5",
+          border: "#dbe5f0",
+          highlight: { background: n.color || "#3a7ca5", border: "#0f172a" },
+        },
+        font: { color: "#0f172a", size: 12 },
+        title: n.title || "",
+        shape: n.node_type === "project" ? "box" : (n.node_type === "rule_hit" ? "diamond" : "dot"),
+        size: n.node_type === "project" ? 22 : 16,
+      })));
+      const visEdges = new window.vis.DataSet(edges.map((e) => ({
+        from: e.source,
+        to: e.target,
+        label: e.label || "",
+        color: {
+          color: e.status === "err" ? "#d14343" : (e.status === "warn" ? "#d97706" : "#89a5bf"),
+          highlight: "#0f172a",
+        },
+        arrows: "to",
+        smooth: { type: "dynamic" },
+        font: { size: 10, align: "middle", color: "#475569" },
+      })));
+      if (state.graphNetwork) {
+        state.graphNetwork.destroy();
+        state.graphNetwork = null;
+      }
+      state.graphNetwork = new window.vis.Network(
+        canvas,
+        { nodes: visNodes, edges: visEdges },
+        {
+          autoResize: true,
+          interaction: { hover: true, navigationButtons: true, keyboard: true },
+          physics: { stabilization: true, barnesHut: { springLength: 120, gravitationalConstant: -4000 } },
+          layout: { improvedLayout: true },
+        }
+      );
+    }
+
+    async function loadProjectGraph(pid) {
+      if (!pid) {
+        clearProjectGraphView();
+        return;
+      }
+      setStatus("detailGraphStatus", "图谱分析中...", "warn");
+      const payload = await fetchJSON(`/api/graph/project/${encodeURIComponent(pid)}?days=30`);
+      if (!payload) {
+        clearProjectGraphView();
+        setStatus("detailGraphStatus", "图谱加载失败。", "err");
+        return;
+      }
+      renderGraphMetrics(payload.metrics || {});
+      renderGraphPaths(payload.paths || []);
+      renderGraphTimeline(payload.timeline || []);
+      renderProjectGraphNetwork(payload);
+      const score = Number(payload?.metrics?.graph_risk_score || 0);
+      const st = String(payload?.metrics?.graph_status || "");
+      setStatus("detailGraphStatus", `图谱风险分 ${score.toFixed(1)}（${graphStatusLabel(st)}）`, graphStatusClass(st));
+    }
+
+    async function createGraphTasksFromPaths() {
+      const pid = getActiveProjectId();
+      if (!pid) {
+        setStatus("detailGraphTaskStatus", "请先选择项目。", "warn");
+        return;
+      }
+      setStatus("detailGraphTaskStatus", "正在生成整改任务...", "warn");
+      const resp = await fetchJSON(`/api/graph/project/${encodeURIComponent(pid)}/tasks/auto`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          limit: 5,
+          owner_role: "auditor",
+          assignee_role: "owner",
+          assignee_id: "",
+        }),
+      });
+      if (!resp?.ok) {
+        setStatus("detailGraphTaskStatus", "任务生成失败，请稍后重试。", "err");
+        return;
+      }
+      const created = Number(resp.created || 0);
+      const skipped = Number(resp.skipped || 0);
+      if (created > 0) {
+        const ids = (resp.cases || []).map((c) => c.case_id).slice(0, 3).join("、");
+        setStatus("detailGraphTaskStatus", `已生成 ${created} 条整改任务（跳过 ${skipped} 条）。${ids ? `案例: ${ids}` : ""}`, "ok");
+      } else {
+        setStatus("detailGraphTaskStatus", `未生成新任务（跳过 ${skipped} 条，可能已存在未关闭案例）。`, "warn");
+      }
+    }
+
+    function renderMultimodalEval(report) {
+      const summary = report?.summary || {};
+      const rows = report?.rows || [];
+      const threshold = Number(report?.threshold || 0.75);
+
+      const metricRoot = document.getElementById("mmEvalMetrics");
+      if (metricRoot) {
+        const total = Number(summary.total || 0);
+        const okCount = Number(summary.ok || 0);
+        const warnCount = Number(summary.warn || 0);
+        const errCount = Number(summary.error || 0);
+        const avgConf = Number(summary.avg_confidence || 0);
+        const lowConf = Number(summary.low_confidence || 0);
+        const invalid = Number(summary.invalid_info || 0);
+        metricRoot.innerHTML = `
+          <div class="metric"><div class="metric-label">证据总数</div><div class="metric-value">${total}</div><div class="metric-chart"><span data-meter="${Math.min(100, total * 8)}"></span></div></div>
+          <div class="metric"><div class="metric-label">通过</div><div class="metric-value">${okCount}</div><div class="metric-chart"><span data-meter="${total ? (okCount / total) * 100 : 0}"></span></div></div>
+          <div class="metric"><div class="metric-label">预警</div><div class="metric-value">${warnCount}</div><div class="metric-chart"><span data-meter="${total ? (warnCount / total) * 100 : 0}"></span></div></div>
+          <div class="metric"><div class="metric-label">错误</div><div class="metric-value">${errCount}</div><div class="metric-chart"><span data-meter="${total ? (errCount / total) * 100 : 0}"></span></div></div>
+          <div class="metric"><div class="metric-label">平均置信度</div><div class="metric-value">${toPercentText(avgConf)}</div><div class="metric-chart"><span data-meter="${avgConf * 100}"></span></div></div>
+          <div class="metric"><div class="metric-label">低置信度</div><div class="metric-value">${lowConf}</div><div class="metric-hint">阈值 ${threshold.toFixed(2)}</div><div class="metric-chart"><span data-meter="${total ? (lowConf / total) * 100 : 0}"></span></div></div>
+          <div class="metric"><div class="metric-label">异常解析</div><div class="metric-value">${invalid}</div><div class="metric-chart"><span data-meter="${total ? (invalid / total) * 100 : 0}"></span></div></div>
+        `;
+      }
+
+      const issueList = document.getElementById("mmEvalIssueList");
+      if (issueList) {
+        const issueRows = rows.filter(r => r.status !== "ok").slice(0, 8);
+        issueList.innerHTML = issueRows.length
+          ? issueRows.map(r => `<li><strong>${r.evidence_id}</strong> · ${r.evidence_type || "--"} · ${toPercentText(r.confidence)}<br /><span class="caption">${escapeHtml((r.issues || []).join("；") || "无")}</span></li>`).join("")
+          : '<li class="empty">暂无错误样例</li>';
+      }
+
+      renderTable(
+        "mmEvalTable",
+        ["证据ID", "类型", "置信度", "状态", "场景", "人数", "关键词数", "问题"],
+        rows.map(r => ({
+          id: r.evidence_id || "--",
+          t: r.evidence_type || "--",
+          c: toPercentText(r.confidence),
+          s: r.status || "--",
+          scene: shortText(r.scene_label || "--", 14),
+          p: r.people_count ?? "--",
+          k: r.keywords_count ?? 0,
+          i: shortText((r.issues || []).join("；"), 30),
+        })),
+        ["id", "t", "c", "s", "scene", "p", "k", "i"]
+      );
+      const raw = document.getElementById("mmEvalRaw");
+      if (raw) raw.textContent = JSON.stringify(report || {}, null, 2);
+      setMeterWidths("#multimodal");
+    }
+
+    async function loadMultimodalEval() {
+      const pid = getActiveProjectId();
+      const threshold = parseFloat(document.getElementById("mmEvalThreshold")?.value || "0.75");
+      const statusEl = document.getElementById("mmEvalStatus");
+      if (statusEl) setStatus("mmEvalStatus", "评测计算中...", "warn");
+      const query = new URLSearchParams();
+      if (pid) query.set("project_id", pid);
+      if (Number.isFinite(threshold)) query.set("threshold", String(threshold));
+      query.set("limit", "400");
+      const resp = await fetchJSON(`/api/multimodal/eval?${query.toString()}`);
+      renderMultimodalEval(resp || {});
+      if (resp) setStatus("mmEvalStatus", `评测完成：${resp?.summary?.total ?? 0} 条证据`, "ok");
+      else setStatus("mmEvalStatus", "评测失败，请稍后重试。", "err");
+    }
+
+    function exportMultimodalEval(format = "csv", onlyErrors = true) {
+      const pid = getActiveProjectId();
+      const threshold = parseFloat(document.getElementById("mmEvalThreshold")?.value || "0.75");
+      const query = new URLSearchParams();
+      query.set("format", format);
+      query.set("only_errors", onlyErrors ? "true" : "false");
+      if (pid) query.set("project_id", pid);
+      if (Number.isFinite(threshold)) query.set("threshold", String(threshold));
+      const link = document.createElement("a");
+      link.href = `/api/multimodal/eval/export?${query.toString()}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    function activateTab(tab) {
+      document.querySelectorAll("#workbenchTabs .tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.toggle("active", panel.dataset.panel === tab);
+      });
+      history.replaceState(null, "", `#${tab}`);
+    }
+
+    function updateHeaderChips() {
+      const pc = document.getElementById("projectCountChip");
+      const sel = document.getElementById("selectedProjectChip");
+      const up = document.getElementById("pcUpdatedChip");
+      if (pc) pc.textContent = `项目总数: ${state.projects.length}`;
+      if (sel) sel.textContent = `当前项目: ${state.selectedPid || "--"}`;
+      if (up) up.textContent = `更新时间: ${nowText()}`;
+      renderActiveProjectCard();
+    }
+
+    function renderActiveProjectCard() {
+      const el = document.getElementById("mmCurrentProject");
+      if (!el) return;
+      const pid = state.selectedPid || "";
+      if (!pid) {
+        el.textContent = "未选择项目";
+        return;
+      }
+      const project = (state.projects || []).find((p) => p.project_id === pid);
+      el.textContent = project ? `${project.project_name} (${project.project_id})` : pid;
+    }
+
+    function getActiveProjectId() {
+      return (
+        document.getElementById("detailProjectSelect")?.value ||
+        state.selectedPid ||
+        ""
+      );
+    }
+
+    function getActiveWorkbenchTab() {
+      const active = document.querySelector("#workbenchTabs .tab.active");
+      return active?.dataset?.tab || "detail";
+    }
+
+    function initEntryExpenseTable() {
+      const table = document.getElementById("entryExpenseTable");
+      if (!table) return;
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>费用类别</th><th class="right">支出金额</th><th>支出日期</th><th>收款方</th><th>支付方式</th><th>状态</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      `;
+      addExpenseRow();
+    }
+
+    function addExpenseRow() {
+      const tbody = document.querySelector("#entryExpenseTable tbody");
+      if (!tbody) return;
+      const catOpts = (state.meta?.cost_categories || []).map(c => `<option value="${c.value}">${c.label}</option>`).join("");
+      const payOpts = (state.meta?.pay_methods || []).map(c => `<option value="${c.value}">${c.label}</option>`).join("");
+      const statusOpts = (state.meta?.expense_status || []).map(c => `<option value="${c.value}">${c.label}</option>`).join("");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><select class="select" name="cost_category">${catOpts}</select></td>
+        <td><input class="input" name="amount" type="number" step="0.01" value="0" /></td>
+        <td><input class="input" name="expense_date" type="date" /></td>
+        <td><input class="input" name="payee" placeholder="收款方" /></td>
+        <td><select class="select" name="pay_method">${payOpts}</select></td>
+        <td><select class="select" name="status">${statusOpts}</select></td>
+        <td><button class="btn secondary" type="button">删除</button></td>
+      `;
+      tr.querySelector("button")?.addEventListener("click", () => tr.remove());
+      tbody.appendChild(tr);
+    }
+
+    function renderEntryBudgetTable() {
+      const table = document.getElementById("entryBudgetTable");
+      if (!table) return;
+      const cats = state.meta?.cost_categories || [];
+      table.innerHTML = `
+        <thead><tr><th>费用类别</th><th class="right">预算金额</th></tr></thead>
+        <tbody>
+          ${cats.map(c => `
+            <tr data-cat="${c.value}">
+              <td>${c.label}</td>
+              <td><input class="input" type="number" step="0.01" value="0" /></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      `;
+    }
+
+    function collectBudgetItems() {
+      const rows = [];
+      document.querySelectorAll("#entryBudgetTable tbody tr").forEach(tr => {
+        rows.push({
+          cost_category: tr.dataset.cat,
+          approved_amount: parseFloat(tr.querySelector("input")?.value || 0),
+        });
+      });
+      return rows;
+    }
+
+    function collectExpenses() {
+      const rows = [];
+      document.querySelectorAll("#entryExpenseTable tbody tr").forEach(tr => {
+        const get = (name) => tr.querySelector(`[name="${name}"]`)?.value || "";
+        rows.push({
+          cost_category: get("cost_category"),
+          amount: parseFloat(get("amount") || 0),
+          expense_date: get("expense_date"),
+          payee: get("payee"),
+          pay_method: get("pay_method"),
+          status: get("status"),
+        });
+      });
+      return rows;
+    }
+
+    function renderDetailSummary(project) {
+      const root = document.getElementById("detailSummary");
+      if (!root) return;
+      if (!project || Object.keys(project).length === 0) {
+        root.innerHTML = '<div class="empty">暂无项目详情</div>';
+        return;
+      }
+      const pairs = [
+        ["项目名称", project.project_name],
+        ["项目类型", project.project_type],
+        ["负责人", project.leader_id],
+        ["院系", project.dept_id],
+        ["状态", project.status],
+        ["风险等级", project.risk_level],
+        ["风险原因", project.risk_reason],
+      ];
+      root.innerHTML = pairs.map(([k, v]) => `
+        <div class="kv-item"><div class="kv-key">${k}</div><div class="kv-value">${v || "--"}</div></div>
+      `).join("");
+    }
+
+    function fillDetailEditForm(project) {
+      const statusSelect = document.getElementById("detailUpdateStatusSelect");
+      const endDate = document.getElementById("detailUpdateEndDateInput");
+      const noteInput = document.getElementById("detailUpdateNoteInput");
+      if (statusSelect) statusSelect.value = project?.status || "";
+      if (endDate) endDate.value = project?.end_date || "";
+      if (noteInput) noteInput.value = project?.note || "";
+
+      const appendDate = document.getElementById("detailAppendDate");
+      const appendAmount = document.getElementById("detailAppendAmount");
+      const appendPayee = document.getElementById("detailAppendPayee");
+      if (appendDate && !appendDate.value) appendDate.value = new Date().toISOString().slice(0, 10);
+      if (appendAmount) appendAmount.value = "";
+      if (appendPayee) appendPayee.value = "";
+
+      const adjustBy = document.getElementById("detailAdjustBy");
+      const adjustDelta = document.getElementById("detailAdjustDelta");
+      const adjustRatio = document.getElementById("detailAdjustRatio");
+      const adjustReason = document.getElementById("detailAdjustReason");
+      const adjustNote = document.getElementById("detailAdjustApprovalNote");
+      const approvalActor = document.getElementById("detailApprovalActor");
+      const approvalNote = document.getElementById("detailApprovalNote");
+      const approvalDecision = document.getElementById("detailApprovalDecision");
+      if (adjustBy) adjustBy.value = "";
+      if (adjustDelta) adjustDelta.value = "";
+      if (adjustRatio) adjustRatio.value = "";
+      if (adjustReason) adjustReason.value = "";
+      if (adjustNote) adjustNote.value = "";
+      if (approvalActor) approvalActor.value = "";
+      if (approvalNote) approvalNote.value = "";
+      if (approvalDecision) approvalDecision.value = "";
+
+      setStatus("detailUpdateProjectStatus", "");
+      setStatus("detailAppendExpenseMsg", "");
+      setStatus("detailAdjustBudgetStatus", "");
+      setStatus("detailApprovalNoteStatus", "");
+      setStatus("detailPdfStatus", "");
+    }
+
+    function renderProjectQuickList() {
+      const rows = state.filteredProjects.map((p, idx) => ({
+        seq: idx + 1,
+        id: p.project_id,
+        name: p.project_name,
+        owner: p.leader_id,
+      }));
+      renderTable("projectQuickTable", ["序号", "项目ID", "项目名称", "负责人"], rows, ["seq", "id", "name", "owner"], (row) => {
+        const activeTab = getActiveWorkbenchTab();
+        state.selectedPid = row.id;
+        const detailSel = document.getElementById("detailProjectSelect");
+        if (detailSel) detailSel.value = row.id;
+        loadProjectBundle(row.id);
+        loadExpensesForProject(row.id, "mmExpenseSelect");
+        loadExpensesForProject(row.id, "voucherExpenseSelect");
+        loadMultimodalEval();
+        activateTab(activeTab === "multimodal" ? "multimodal" : "detail");
+        renderProjectQuickList();
+        updateHeaderChips();
+      });
+      const table = document.getElementById("projectQuickTable");
+      table?.querySelectorAll("tbody tr").forEach((tr, idx) => {
+        const row = rows[idx] || {};
+        tr.classList.toggle("is-selected", row.id === state.selectedPid);
+      });
+    }
+
+    async function loadMeta() {
+      const data = await fetchJSON("/api/meta/options");
+      state.meta = data || {};
+      renderEntryBudgetTable();
+      initEntryExpenseTable();
+      setSelectOptions(document.getElementById("entryProjectType"), state.meta.project_types, "选择类型");
+      setSelectOptions(document.getElementById("entryStatus"), state.meta.project_status, "选择状态");
+      setSelectOptions(document.getElementById("voucherType"), state.meta.voucher_types, "选择凭证类型");
+      setSelectOptions(document.getElementById("detailUpdateStatusSelect"), state.meta.project_status, "选择状态");
+      setSelectOptions(document.getElementById("detailAppendCostCategory"), state.meta.cost_categories, "费用类别");
+      setSelectOptions(document.getElementById("detailAppendPayMethod"), state.meta.pay_methods, "支付方式");
+      setSelectOptions(document.getElementById("detailAppendStatus"), state.meta.expense_status, "支出状态");
+      setSelectOptions(document.getElementById("detailApprovalStage"), state.meta.audit_stages, "阶段");
+    }
+
+    function refreshProjectSelects() {
+      const opts = state.projects.map(p => ({ value: p.project_id, label: `${p.project_name} (${p.project_id})` }));
+      setSelectOptions(document.getElementById("detailProjectSelect"), opts, "选择项目");
+    }
+
+    async function loadProjects() {
+      const data = await fetchJSON("/api/projects?limit=500");
+      state.projects = data?.projects || [];
+      state.filteredProjects = state.projects;
+      refreshProjectSelects();
+      if (state.projects.length) {
+        const exists = state.projects.some((p) => p.project_id === state.selectedPid);
+        state.selectedPid = exists ? state.selectedPid : state.projects[0].project_id;
+        const detailSel = document.getElementById("detailProjectSelect");
+        if (detailSel) detailSel.value = state.selectedPid;
+        await loadProjectBundle(state.selectedPid);
+        await loadExpensesForProject(state.selectedPid, "mmExpenseSelect");
+        await loadExpensesForProject(state.selectedPid, "voucherExpenseSelect");
+        await loadMultimodalEval();
+      } else {
+        clearProjectGraphView();
+      }
+      renderProjectQuickList();
+      updateHeaderChips();
+    }
+
+    async function loadProjectBundle(pid) {
+      if (!pid) return;
+      const data = await fetchJSON(`/api/projects/${pid}/bundle`);
+      const project = data?.project?.[0] || {};
+      const budgetItems = data?.budget_item || [];
+      const expense = data?.expense_detail || [];
+      const execRate = data?.execution_rate || [];
+      const ai = data?.ai_analysis?.[0] || {};
+      const gov = data?.governance?.[0] || {};
+      const adjustHistory = data?.budget_adjustments || [];
+      const approvalHistory = data?.approval_notes || [];
+      const ruleHits = data?.rule_hits || [];
+      const ruleChecks = data?.rule_checks || { summary: {}, rows: [] };
+      const structuredEvidence = data?.evidence_structured || [];
+      const catMap = {};
+      (state.meta?.cost_categories || []).forEach(c => { catMap[c.value] = c.label; });
+      const labelCat = (v) => catMap[v] || v || "";
+
+      renderDetailSummary(project);
+      fillDetailEditForm(project);
+      renderTable("detailBudgetTable", ["费用类别", "预算金额"], budgetItems.map(b => ({ c: labelCat(b.cost_category), a: b.approved_amount })), ["c", "a"]);
+      renderTable("detailExpenseTable", ["费用类别", "支出金额", "日期", "收款方"], expense.map(e => ({ c: labelCat(e.cost_category), a: e.amount, d: e.expense_date, p: e.payee })), ["c", "a", "d", "p"]);
+      renderTable("detailExecTable", ["类别", "执行率", "状态"], execRate.map(r => ({ c: labelCat(r.cost_category), r: `${(parseFloat(r.execution_rate || 0) * 100).toFixed(1)}%`, s: r.status })), ["c", "r", "s"]);
+      renderTable(
+        "detailAdjustHistoryTable",
+        ["时间", "原预算", "调整额", "新预算", "审批人", "原因"],
+        adjustHistory.map(row => ({
+          t: row.created_at || "",
+          b: Number(row.prev_approved_budget || 0).toFixed(2),
+          d: Number(row.delta_budget || 0).toFixed(2),
+          n: Number(row.new_approved_budget || 0).toFixed(2),
+          p: row.approved_by || "--",
+          r: shortText(row.adjust_reason || "", 22),
+        })),
+        ["t", "b", "d", "n", "p", "r"]
+      );
+      renderTable(
+        "detailApprovalHistoryTable",
+        ["时间", "阶段", "决策", "角色", "记录人", "备注"],
+        approvalHistory.map(row => ({
+          t: row.created_at || "",
+          s: row.stage || "--",
+          d: row.decision || "--",
+          r: row.actor_role || "--",
+          a: row.actor_id || "--",
+          n: shortText(row.note || "", 26),
+        })),
+        ["t", "s", "d", "r", "a", "n"]
+      );
+      renderTable(
+        "detailRuleHitTable",
+        ["时间", "规则ID", "名称", "级别", "命中依据"],
+        ruleHits.map(row => ({
+          t: row.created_at || "",
+          i: row.rule_id || "--",
+          n: shortText(row.rule_name || "", 16),
+          s: row.severity || "--",
+          k: shortText(row.explain || row.matched_keywords || "", 34),
+        })),
+        ["t", "i", "n", "s", "k"]
+      );
+      const rcSummary = ruleChecks?.summary || {};
+      const redCnt = Number(rcSummary.red || 0);
+      const yellowCnt = Number(rcSummary.yellow || 0);
+      const passCnt = Number(rcSummary.pass || 0);
+      const totalCnt = Number(rcSummary.total || 0);
+      if (redCnt > 0) {
+        setStatus("detailRuleCheckStatus", `红灯 ${redCnt} · 黄灯 ${yellowCnt} · 通过 ${passCnt} / ${totalCnt}`, "err");
+      } else if (yellowCnt > 0) {
+        setStatus("detailRuleCheckStatus", `黄灯 ${yellowCnt} · 通过 ${passCnt} / ${totalCnt}`, "warn");
+      } else {
+        setStatus("detailRuleCheckStatus", `全部通过 ${passCnt} / ${totalCnt}`, "ok");
+      }
+      renderTable(
+        "detailRuleCheckTable",
+        ["支出ID", "科目", "金额", "审批要求", "检查级别", "问题清单"],
+        (ruleChecks?.rows || []).map(row => ({
+          i: row.expense_id || "--",
+          c: row.cost_category_label || row.cost_category || "--",
+          a: Number(row.amount || 0).toFixed(2),
+          r: row.required_approval || "--",
+          l: row.level || "--",
+          s: Array.isArray(row.issues) && row.issues.length ? row.issues.join("；") : "通过",
+        })),
+        ["i", "c", "a", "r", "l", "s"]
+      );
+      renderTable(
+        "detailStructuredEvidenceTable",
+        ["时间", "类型", "场景", "影响提示", "关联规则", "置信度"],
+        structuredEvidence.map(row => ({
+          t: row.created_at || "",
+          e: row.evidence_type || "--",
+          s: shortText(row.scene_label || "--", 14),
+          x: (() => {
+            try {
+              const arr = JSON.parse(row.impact_json || "[]");
+              return shortText(Array.isArray(arr) ? arr.join("；") : String(row.impact_json || ""), 32);
+            } catch {
+              return shortText(row.impact_json || "", 32);
+            }
+          })(),
+          r: shortText(row.linked_rule_hits || "", 24),
+          c: Number(row.confidence || 0).toFixed(2),
+        })),
+        ["t", "e", "s", "x", "r", "c"]
+      );
+
+      state.actionLogsRaw = Array.isArray(data?.action_logs) ? data.action_logs : [];
+      renderActionLogTimeline();
+
+      let kpiRows = [];
+      let anomalyRows = [];
+      try {
+        const kpi = JSON.parse(ai.kpi_breakdown || "{}");
+        kpiRows = Object.keys(kpi).map(k => ({ k, v: kpi[k] }));
+      } catch {}
+      try {
+        const anom = JSON.parse(ai.anomaly_detail || "{}");
+        anomalyRows = Object.keys(anom).map(k => ({ k, v: anom[k] }));
+      } catch {}
+      renderKpiInsights(kpiRows, anomalyRows);
+
+      const govEl = document.getElementById("detailGovernance");
+      if (govEl) {
+        govEl.textContent = gov?.decision ? `建议：${gov.decision}（评分 ${gov.score || "--"}）` : "暂无治理建议";
+      }
+      await loadProjectGraph(pid);
+
+      state.selectedPid = pid;
+      const detailSel = document.getElementById("detailProjectSelect");
+      if (detailSel && detailSel.value !== pid) detailSel.value = pid;
+      renderProjectQuickList();
+      updateHeaderChips();
+    }
+
+    async function loadExpensesForProject(pid, selectId) {
+      if (!pid) {
+        setSelectOptions(document.getElementById(selectId), [], "请先选择项目");
+        return;
+      }
+      const data = await fetchJSON(`/api/projects/${pid}/bundle`);
+      const expenses = data?.expense_detail || [];
+      const opts = expenses.map(e => ({ value: e.expense_id, label: `${e.expense_id} (${e.cost_category})` }));
+      setSelectOptions(document.getElementById(selectId), opts, "选择支出");
+    }
+
+    async function saveProject() {
+      setStatus("entryStatusText", "正在保存...", "warn");
+      const payload = {
+        project: {
+          project_name: document.getElementById("entryProjectName")?.value || "",
+          project_type: document.getElementById("entryProjectType")?.value || "research",
+          dept_id: document.getElementById("entryDeptId")?.value || "",
+          leader_id: document.getElementById("entryLeaderId")?.value || "",
+          start_date: document.getElementById("entryStartDate")?.value || "",
+          end_date: document.getElementById("entryEndDate")?.value || "",
+          status: document.getElementById("entryStatus")?.value || "ongoing",
+          note: document.getElementById("entryNote")?.value || "",
+        },
+        budget_items: collectBudgetItems(),
+        expenses: collectExpenses(),
+      };
+      const data = await fetchJSON("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (data?.project_id) {
+        state.selectedPid = data.project_id;
+        setStatus("entryStatusText", `已保存：${data.project_id}`, "ok");
+        await loadProjects();
+      } else {
+        setStatus("entryStatusText", "保存失败，请检查输入。", "err");
+      }
+    }
+
+    async function updateDetailProject() {
+      const pid = getActiveProjectId();
+      if (!pid) {
+        setStatus("detailUpdateProjectStatus", "请先选择项目。", "warn");
+        return;
+      }
+      const statusVal = document.getElementById("detailUpdateStatusSelect")?.value || "";
+      const endDate = document.getElementById("detailUpdateEndDateInput")?.value || "";
+      const note = document.getElementById("detailUpdateNoteInput")?.value || "";
+
+      setStatus("detailUpdateProjectStatus", "正在保存变更...", "warn");
+      const resp = await fetchJSON(`/api/projects/${pid}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          project: {
+            status: statusVal,
+            end_date: endDate,
+            note,
+          },
+        }),
+      });
+      if (resp?.ok) {
+        setStatus("detailUpdateProjectStatus", "项目信息已更新。", "ok");
+        await loadProjects();
+        await loadProjectBundle(pid);
+      } else {
+        setStatus("detailUpdateProjectStatus", "更新失败。", "err");
+      }
+    }
+
+    async function appendDetailExpense() {
+      const pid = getActiveProjectId();
+      if (!pid) {
+        setStatus("detailAppendExpenseMsg", "请先选择项目。", "warn");
+        return;
+      }
+      const amount = parseFloat(document.getElementById("detailAppendAmount")?.value || 0);
+      if (!Number.isFinite(amount) || amount <= 0) {
+        setStatus("detailAppendExpenseMsg", "请输入有效的支出金额。", "warn");
+        return;
+      }
+
+      const payload = {
+        submitted_role: "owner",
+        expenses: [
+          {
+            cost_category: document.getElementById("detailAppendCostCategory")?.value || "manual",
+            amount,
+            expense_date: document.getElementById("detailAppendDate")?.value || "",
+            payee: document.getElementById("detailAppendPayee")?.value || "",
+            pay_method: document.getElementById("detailAppendPayMethod")?.value || "manual",
+            status: document.getElementById("detailAppendStatus")?.value || "valid",
+          },
+        ],
+      };
+
+      setStatus("detailAppendExpenseMsg", "正在追加支出...", "warn");
+      const resp = await fetchJSON(`/api/projects/${pid}/expenses`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (resp?.ok && resp?.inserted > 0) {
+        const flagged = Number(resp?.compliance?.flagged_count || 0);
+        if (flagged > 0) {
+          setStatus("detailAppendExpenseMsg", `已追加 ${resp.inserted} 条支出；其中 ${flagged} 条需升级审批（已自动写入审批备注）。`, "warn");
+        } else {
+          setStatus("detailAppendExpenseMsg", `已追加 ${resp.inserted} 条支出。`, "ok");
+        }
+        await loadProjectBundle(pid);
+        await loadExpensesForProject(pid, "mmExpenseSelect");
+        await loadExpensesForProject(pid, "voucherExpenseSelect");
+      } else {
+        setStatus("detailAppendExpenseMsg", "追加失败，请检查输入。", "err");
+      }
+    }
+
+    async function adjustProjectBudget() {
+      const pid = getActiveProjectId();
+      if (!pid) {
+        setStatus("detailAdjustBudgetStatus", "请先选择项目。", "warn");
+        return;
+      }
+      const delta = parseFloat(document.getElementById("detailAdjustDelta")?.value || 0);
+      const ratioRaw = document.getElementById("detailAdjustRatio")?.value || "";
+      const ratio = ratioRaw === "" ? null : parseFloat(ratioRaw);
+      if ((!Number.isFinite(delta) || delta === 0) && !Number.isFinite(ratio)) {
+        setStatus("detailAdjustBudgetStatus", "请填写调整金额或调整比例。", "warn");
+        return;
+      }
+
+      const payload = {
+        delta_budget: Number.isFinite(delta) ? delta : 0,
+        adjustment_ratio: Number.isFinite(ratio) ? ratio : null,
+        adjust_reason: document.getElementById("detailAdjustReason")?.value || "",
+        approval_note: document.getElementById("detailAdjustApprovalNote")?.value || "",
+        approved_by: document.getElementById("detailAdjustBy")?.value || "",
+        approved_role: document.getElementById("detailAdjustRole")?.value || "auditor",
+      };
+
+      setStatus("detailAdjustBudgetStatus", "正在提交预算调整...", "warn");
+      const resp = await fetchJSON(`/api/projects/${pid}/budget-adjustments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (resp?.ok) {
+        setStatus("detailAdjustBudgetStatus", "预算调整已记录。", "ok");
+        await loadProjectBundle(pid);
+      } else {
+        setStatus("detailAdjustBudgetStatus", "预算调整失败。", "err");
+      }
+    }
+
+    async function appendApprovalNote() {
+      const pid = getActiveProjectId();
+      if (!pid) {
+        setStatus("detailApprovalNoteStatus", "请先选择项目。", "warn");
+        return;
+      }
+      const note = document.getElementById("detailApprovalNote")?.value || "";
+      if (!note.trim()) {
+        setStatus("detailApprovalNoteStatus", "请填写审批备注内容。", "warn");
+        return;
+      }
+      const payload = {
+        stage: document.getElementById("detailApprovalStage")?.value || "approval",
+        decision: document.getElementById("detailApprovalDecision")?.value || "comment",
+        note,
+        actor_id: document.getElementById("detailApprovalActor")?.value || "",
+        actor_role: document.getElementById("detailApprovalRole")?.value || "auditor",
+      };
+      setStatus("detailApprovalNoteStatus", "正在保存审批备注...", "warn");
+      const resp = await fetchJSON(`/api/projects/${pid}/approval-notes`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (resp?.ok) {
+        setStatus("detailApprovalNoteStatus", "审批备注已保存。", "ok");
+        await loadProjectBundle(pid);
+      } else {
+        setStatus("detailApprovalNoteStatus", "保存失败。", "err");
+      }
+    }
+
+    function downloadProjectPdfReport() {
+      const pid = getActiveProjectId();
+      if (!pid) {
+        setStatus("detailPdfStatus", "请先选择项目。", "warn");
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = `/api/projects/${encodeURIComponent(pid)}/report/pdf`;
+      link.download = `${pid}_audit_report.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setStatus("detailPdfStatus", "报告生成中，已开始下载。", "ok");
+    }
+
+    async function uploadMultimodal() {
+      const expenseId = document.getElementById("mmExpenseSelect")?.value;
+      const files = document.getElementById("mmFiles")?.files;
+      if (!expenseId || !files || files.length === 0) {
+        setStatus("mmUploadStatus", "请选择支出并上传文件。", "warn");
+        return;
+      }
+      const fd = new FormData();
+      fd.append("expense_id", expenseId);
+      Array.from(files).forEach(f => fd.append("files", f));
+      const resp = await fetchJSON("/api/multimodal/upload", { method: "POST", body: fd });
+      if (resp?.count >= 0) {
+        setStatus("mmUploadStatus", `已入库 ${resp.count} 条证据。`, "ok");
+        await loadMultimodalEval();
+      } else {
+        setStatus("mmUploadStatus", "上传失败。", "err");
+      }
+    }
+
+    async function uploadVoucher() {
+      const expenseId = document.getElementById("voucherExpenseSelect")?.value;
+      const files = document.getElementById("voucherFiles")?.files;
+      if (!expenseId || !files || files.length === 0) {
+        setStatus("voucherUploadStatus", "请选择支出并上传凭证。", "warn");
+        return;
+      }
+      const fd = new FormData();
+      fd.append("expense_id", expenseId);
+      fd.append("voucher_type", document.getElementById("voucherType")?.value || "upload");
+      fd.append("amount", document.getElementById("voucherAmount")?.value || "0");
+      fd.append("issue_date", document.getElementById("voucherDate")?.value || "");
+      Array.from(files).forEach(f => fd.append("files", f));
+      const resp = await fetchJSON("/api/voucher/upload", { method: "POST", body: fd });
+      if (resp?.count >= 0) {
+        setStatus("voucherUploadStatus", `已上传 ${resp.count} 个凭证。`, "ok");
+        await loadMultimodalEval();
+      } else {
+        setStatus("voucherUploadStatus", "上传失败。", "err");
+      }
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("#workbenchTabs .tab").forEach(btn => {
+        btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+      });
+
+      document.getElementById("addExpenseRow")?.addEventListener("click", addExpenseRow);
+      document.getElementById("saveProjectBtn")?.addEventListener("click", saveProject);
+      document.getElementById("detailUpdateProjectBtn")?.addEventListener("click", updateDetailProject);
+      document.getElementById("detailAppendExpenseBtn")?.addEventListener("click", appendDetailExpense);
+      document.getElementById("detailAdjustBudgetBtn")?.addEventListener("click", adjustProjectBudget);
+      document.getElementById("detailAddApprovalNoteBtn")?.addEventListener("click", appendApprovalNote);
+      document.getElementById("detailPdfBtn")?.addEventListener("click", downloadProjectPdfReport);
+      document.getElementById("detailGraphCreateTaskBtn")?.addEventListener("click", createGraphTasksFromPaths);
+
+      ["detailActionFilterMode", "detailActionFilterCategory", "detailActionFilterRole"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("change", renderActionLogTimeline);
+      });
+      document.getElementById("detailActionFilterQuery")?.addEventListener("input", () => {
+        // Debounce feel without timers: the table is small enough for immediate update.
+        renderActionLogTimeline();
+      });
+      document.getElementById("detailActionFilterReset")?.addEventListener("click", () => {
+        const mode = document.getElementById("detailActionFilterMode");
+        const cat = document.getElementById("detailActionFilterCategory");
+        const role = document.getElementById("detailActionFilterRole");
+        const q = document.getElementById("detailActionFilterQuery");
+        if (mode) mode.value = "key";
+        if (cat) cat.value = "all";
+        if (role) role.value = "all";
+        if (q) q.value = "";
+        const box = document.getElementById("detailActionLogDetail");
+        if (box) box.style.display = "none";
+        renderActionLogTimeline();
+      });
+
+      document.getElementById("detailProjectSelect")?.addEventListener("change", (e) => {
+        const pid = e.target.value;
+        if (pid) {
+          state.selectedPid = pid;
+          loadProjectBundle(pid);
+          loadExpensesForProject(pid, "mmExpenseSelect");
+          loadExpensesForProject(pid, "voucherExpenseSelect");
+          loadMultimodalEval();
+          renderProjectQuickList();
+          updateHeaderChips();
+        }
+      });
+
+      document.getElementById("detailRefreshBtn")?.addEventListener("click", () => {
+        const pid = document.getElementById("detailProjectSelect")?.value;
+        if (pid) loadProjectBundle(pid);
+      });
+
+      document.getElementById("detailRunAiBtn")?.addEventListener("click", async () => {
+        const run = await runAnalysisJobAndWait("detailRunAiStatus");
+        const pid = document.getElementById("detailProjectSelect")?.value;
+        if (run && pid) {
+          await loadProjectBundle(pid);
+          await loadProjects();
+        }
+      });
+
+      document.getElementById("detailDeleteBtn")?.addEventListener("click", async () => {
+        const pid = document.getElementById("detailProjectSelect")?.value;
+        if (!pid) return;
+        if (!confirm(`确认删除项目 ${pid} 吗？`)) return;
+        await fetchJSON(`/api/projects/${pid}`, { method: "DELETE" });
+        await loadProjects();
+      });
+
+      document.getElementById("mmUploadBtn")?.addEventListener("click", uploadMultimodal);
+      document.getElementById("voucherUploadBtn")?.addEventListener("click", uploadVoucher);
+      document.getElementById("mmEvalRefreshBtn")?.addEventListener("click", loadMultimodalEval);
+      document.getElementById("mmEvalExportErrorBtn")?.addEventListener("click", () => exportMultimodalEval("csv", true));
+      document.getElementById("mmEvalExportAllBtn")?.addEventListener("click", () => exportMultimodalEval("json", false));
+
+      document.getElementById("projectQuickSearch")?.addEventListener("input", (e) => {
+        const key = String(e.target.value || "").trim();
+        if (!key) {
+          state.filteredProjects = state.projects;
+        } else {
+          state.filteredProjects = state.projects.filter(p =>
+            String(p.project_name || "").includes(key) ||
+            String(p.leader_id || "").includes(key) ||
+            String(p.project_id || "").includes(key)
+          );
+        }
+        renderProjectQuickList();
+      });
+
+      window.addEventListener("hashchange", () => {
+        const hash = window.location.hash.replace("#", "");
+        if (["entry", "detail", "multimodal"].includes(hash)) activateTab(hash);
+      });
+    }
+
+    async function init() {
+      bindEvents();
+      const hash = window.location.hash.replace("#", "");
+      if (["entry", "detail", "multimodal"].includes(hash)) activateTab(hash);
+      await loadMeta();
+      await loadProjects();
+      updateHeaderChips();
+    }
+
+    init();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js"></script>
+  <script src="./assets/enterprise.js?v=20260213g"></script>
+</body>
+</html>

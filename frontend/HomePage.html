@@ -1,0 +1,620 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高校数智治理平台 · 首页</title>
+  <link rel="stylesheet" href="./assets/enterprise.css?v=20260304a" />
+</head>
+<body class="scene-home">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./HomePage.html">
+        <span class="brand-title">高校数智治理平台</span>
+        <span class="brand-subtitle">Campus Governance Intelligence</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link active" href="./HomePage.html">首页</a>
+        <a class="nav-link" href="./ProjectCenter.html">项目中心</a>
+        <a class="nav-link" href="./AuditFlow.html">审计流程</a>
+        <a class="nav-link" href="./DataGovernance.html">数据治理</a>
+        <a class="nav-link" href="./bigModel/AIpudding.html">AI 决策</a>
+        <a class="nav-link" href="./KnowledgeGraph.html">知识图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">高校治理驾驶舱</h1>
+          <p class="hero-subtitle">
+            面向预算编制、执行监控、审计闭环与规则治理的一体化决策平台。
+            数据来自统一后端 API，支持多角色协同与可追溯分析。
+          </p>
+          <div class="hero-meta">
+            <span class="pill" id="projectCountPill">项目数: --</span>
+            <span class="pill" id="healthPill">服务状态: 检测中</span>
+            <span class="pill" id="rolePill">角色: --</span>
+            <span class="pill" id="updatedPill">更新时间: --</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="gotoEntry">录入新项目</button>
+          <button class="btn secondary" id="gotoDetail">查看项目详情</button>
+          <button class="btn secondary" id="gotoSearch">全局检索</button>
+          <div class="role-console">
+            <div class="field"><label>角色</label>
+              <select class="select" id="roleSelect">
+                <option value="auditor">审计员</option>
+                <option value="dean">院系负责人</option>
+                <option value="owner">项目负责人</option>
+              </select>
+            </div>
+            <div class="field"><label>用户ID</label><input class="input" id="roleUserId" placeholder="owner 必填，如 U1001" /></div>
+            <div class="field"><label>院系ID</label><input class="input" id="roleDeptId" placeholder="dean 必填，如 D001" /></div>
+            <button class="btn secondary" id="applyRoleBtn">切换驾驶舱</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="image-ribbon section-gap">
+      <article class="image-tile" data-tilt style="--tile-img:url('/image/1.jpg');">
+        <span class="image-tile-label">教学空间与学习场景</span>
+      </article>
+      <article class="image-tile" data-tilt style="--tile-img:url('/image/2.jpg');">
+        <span class="image-tile-label">科研协同与项目推进</span>
+      </article>
+      <article class="image-tile" data-tilt style="--tile-img:url('/image/3.jpg');">
+        <span class="image-tile-label">审计流程与合规治理</span>
+      </article>
+      <article class="image-tile" data-tilt style="--tile-img:url('/image/4.jpg');">
+        <span class="image-tile-label">数据中台与资产管理</span>
+      </article>
+      <article class="image-tile" data-tilt style="--tile-img:url('/image/5.jpg');">
+        <span class="image-tile-label">智能决策与规则引擎</span>
+      </article>
+    </section>
+
+    <section class="layout-grid">
+      <article class="card span-12" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">关键指标</h2>
+            <p class="card-subtitle">基于最新分析结果的治理全景</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="metrics" id="kpiGrid"></div>
+        </div>
+      </article>
+
+      <article class="card span-12" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">角色驾驶舱</h2>
+            <p class="card-subtitle">按审计员 / 院系负责人 / 项目负责人视角聚合指标、待办和风险</p>
+          </div>
+          <span class="status" id="roleDashboardStatus"></span>
+        </div>
+        <div class="card-body">
+          <div class="metrics" id="roleKpiGrid"></div>
+          <div class="metrics section-gap" id="roleDistGrid"></div>
+          <div class="role-grid section-gap">
+            <div>
+              <h3 class="mini-title">本角色待办</h3>
+              <ul class="list" id="roleActionList"></ul>
+            </div>
+            <div>
+              <h3 class="mini-title">流程预警 / 案例队列</h3>
+              <ul class="list" id="roleProcessList"></ul>
+            </div>
+          </div>
+          <div class="table-wrap section-gap">
+            <table class="table compact" id="roleTopProjectTable"></table>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-8" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">项目总览</h2>
+            <p class="card-subtitle">点击行可切换右侧预算执行视图（窗口最多显示 8 条，更多请滚动）</p>
+          </div>
+          <div class="inline">
+            <input class="input" id="globalSearch" placeholder="按项目名 / 负责人 / 项目ID 搜索" style="width: 300px;" />
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap project-overview-wrap" id="projectOverviewWrap">
+            <table class="table" id="projectTable"></table>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-4" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">预算执行</h2>
+            <p class="card-subtitle" id="budgetTitle">未选择项目</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table class="table" id="budgetTable"></table>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-4" data-tilt>
+        <div class="card-header">
+          <h2 class="card-title">审计闭环</h2>
+        </div>
+        <div class="card-body">
+          <ul class="list" id="auditList"></ul>
+        </div>
+      </article>
+
+      <article class="card span-4" data-tilt>
+        <div class="card-header">
+          <h2 class="card-title">治理评分</h2>
+        </div>
+        <div class="card-body">
+          <ul class="list" id="governanceList"></ul>
+        </div>
+      </article>
+
+      <article class="card span-4" data-tilt>
+        <div class="card-header">
+          <h2 class="card-title">资源优化建议</h2>
+        </div>
+        <div class="card-body">
+          <ul class="list" id="optimizationList"></ul>
+        </div>
+      </article>
+
+      <article class="card span-12" data-tilt>
+        <div class="card-header">
+          <h2 class="card-title">多模态与凭证摘要</h2>
+        </div>
+        <div class="card-body">
+          <ul class="list" id="evidenceList"></ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      projects: [],
+      filteredProjects: [],
+      currentProjectId: "",
+      roleCtx: { role: "auditor", user_id: "", dept_id: "" },
+    };
+
+    function nowText() {
+      return new Date().toLocaleString("zh-CN", { hour12: false });
+    }
+
+    function riskBadgeClass(value) {
+      const v = String(value || "").toLowerCase();
+      if (v.includes("高") || v.includes("high")) return "danger";
+      if (v.includes("中") || v.includes("mid") || v.includes("medium")) return "warn";
+      return "ok";
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function scopedApiUrl(url) {
+      if (!String(url || "").startsWith("/api/")) return url;
+      const u = new URL(url, window.location.origin);
+      const role = String(state.roleCtx?.role || "").trim();
+      if (role) u.searchParams.set("role", role);
+      return `${u.pathname}${u.search}`;
+    }
+
+    function scopedOptions(options) {
+      const next = { ...(options || {}) };
+      const headers = new Headers(next.headers || {});
+      const role = String(state.roleCtx?.role || "").trim();
+      const userId = String(state.roleCtx?.user_id || "").trim();
+      const deptId = String(state.roleCtx?.dept_id || "").trim();
+      if (role) headers.set("x-role", role);
+      if (userId) headers.set("x-user-id", userId);
+      if (deptId) headers.set("x-dept-id", deptId);
+      next.headers = headers;
+      return next;
+    }
+
+    async function fetchJSON(url, options) {
+      try {
+        const resp = await fetch(scopedApiUrl(url), scopedOptions(options));
+        if (!resp.ok) throw new Error(resp.statusText);
+        return await resp.json();
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function renderKpiGrid(items) {
+      const root = document.getElementById("kpiGrid");
+      const rows = items && items.length ? items : [
+        { label: "在研项目", value: "0" },
+        { label: "高风险项目", value: "0" },
+        { label: "平均执行率", value: "0%" },
+        { label: "审计闭环率", value: "0%" }
+      ];
+      const toPercent = (v) => {
+        const text = String(v || "");
+        if (text.includes("%")) {
+          const n = Number(text.replace("%", ""));
+          return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 40;
+        }
+        const n = Number(text);
+        if (Number.isFinite(n)) return Math.max(8, Math.min(100, n));
+        return 36;
+      };
+      root.innerHTML = rows.map(item => `
+        <div class="metric">
+          <div class="metric-label">${escapeHtml(item.label)}</div>
+          <div class="metric-value">${escapeHtml(item.value)}</div>
+          <div class="metric-chart"><span data-meter="${toPercent(item.value)}"></span></div>
+        </div>
+      `).join("");
+      document.querySelectorAll("#kpiGrid [data-meter]").forEach((bar) => {
+        const val = Number(bar.getAttribute("data-meter") || 0);
+        bar.style.width = `${Math.max(0, Math.min(100, val))}%`;
+      });
+    }
+
+    function renderTable(tableId, headers, rows, keys, rowClick) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      if (!rows || rows.length === 0) {
+        table.innerHTML = `<tbody><tr><td class="empty">暂无数据</td></tr></tbody>`;
+        return;
+      }
+      table.innerHTML = `
+        <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${rows.map((row, idx) => `<tr data-idx="${idx}">${keys.map(k => `<td>${row[k] ?? ""}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+      `;
+      if (typeof rowClick === "function") {
+        table.querySelectorAll("tbody tr").forEach((tr) => {
+          tr.style.cursor = "pointer";
+          tr.addEventListener("click", () => {
+            const index = Number(tr.getAttribute("data-idx"));
+            rowClick(rows[index]);
+          });
+        });
+      }
+    }
+
+    function renderList(id, items) {
+      const ul = document.getElementById(id);
+      if (!ul) return;
+      if (!items || items.length === 0) {
+        ul.innerHTML = `<li class="empty">暂无数据</li>`;
+        return;
+      }
+      ul.innerHTML = items.map(it => `<li>${escapeHtml(it)}</li>`).join("");
+    }
+
+    function updateMetaPills() {
+      const projectCountPill = document.getElementById("projectCountPill");
+      const rolePill = document.getElementById("rolePill");
+      const updatedPill = document.getElementById("updatedPill");
+      if (projectCountPill) projectCountPill.textContent = `项目数: ${state.projects.length}`;
+      if (rolePill) rolePill.textContent = `角色: ${state.roleCtx.role || "--"} / 用户: ${state.roleCtx.user_id || "--"} / 院系: ${state.roleCtx.dept_id || "--"}`;
+      if (updatedPill) updatedPill.textContent = `更新时间: ${nowText()}`;
+    }
+
+    async function loadHealth() {
+      const pill = document.getElementById("healthPill");
+      const health = await fetchJSON("/api/health");
+      if (!pill) return;
+      pill.textContent = health?.ok ? "服务状态: 正常" : "服务状态: 异常";
+    }
+
+    async function loadProjects() {
+      const data = await fetchJSON("/api/projects?limit=500");
+      const list = data?.projects || [];
+      state.projects = list;
+      state.filteredProjects = list;
+      if (!state.currentProjectId && list.length) {
+        state.currentProjectId = list[0].project_id;
+      }
+      renderProjectsTable();
+      updateMetaPills();
+      if (state.currentProjectId) {
+        await loadBudget(state.currentProjectId);
+      }
+    }
+
+    function renderProjectsTable() {
+      const rows = state.filteredProjects.map(p => {
+        const cls = riskBadgeClass(p.risk_level);
+        return {
+          raw_project_id: p.project_id,
+          project_id: escapeHtml(p.project_id),
+          project_name: escapeHtml(p.project_name),
+          leader_id: escapeHtml(p.leader_id),
+          risk_level: `<span class="pill" style="border-color: transparent; background: ${cls === "danger" ? "rgba(209,67,67,.14)" : cls === "warn" ? "rgba(217,119,6,.14)" : "rgba(15,159,118,.14)"}; color:${cls === "danger" ? "#b42323" : cls === "warn" ? "#9a6409" : "#0a7e5d"};">${escapeHtml(p.risk_level || "--")}</span>`,
+          status: escapeHtml(p.status || "--")
+        };
+      });
+
+      renderTable(
+        "projectTable",
+        ["项目ID", "项目名称", "负责人", "风险等级", "状态"],
+        rows,
+        ["project_id", "project_name", "leader_id", "risk_level", "status"],
+        (row) => {
+          state.currentProjectId = row.raw_project_id || "";
+          loadBudget(state.currentProjectId);
+          renderProjectsTable();
+        }
+      );
+      const table = document.getElementById("projectTable");
+      table?.querySelectorAll("tbody tr").forEach((tr, idx) => {
+        const row = rows[idx] || {};
+        tr.classList.toggle("is-selected", String(row.raw_project_id || "") === String(state.currentProjectId || ""));
+      });
+    }
+
+    async function loadBudget(pid) {
+      const title = document.getElementById("budgetTitle");
+      if (title) title.textContent = `项目 ${pid} 的执行情况`;
+      const data = await fetchJSON(`/api/projects/${pid}/budget_overview`);
+      const rows = data?.rows || [];
+      renderTable(
+        "budgetTable",
+        ["类别", "预算", "支出", "执行率", "状态"],
+        rows,
+        ["item", "budget", "expense", "rate", "status"]
+      );
+    }
+
+    async function loadKpi() {
+      const data = await fetchJSON("/api/kpi");
+      renderKpiGrid(data?.kpis || []);
+    }
+
+    async function loadAudit() {
+      const data = await fetchJSON("/api/audit/cases?limit=5");
+      const items = (data?.cases || []).map(c => `${c.id} · ${c.status} · ${c.summary}`);
+      renderList("auditList", items);
+    }
+
+    async function loadGovernance() {
+      const data = await fetchJSON("/api/governance/summary");
+      const items = (data?.tables || []).map(t => `${t.name}：${Number(t.score || 0).toFixed(1)} 分`);
+      renderList("governanceList", items);
+    }
+
+    async function loadOptimization() {
+      const data = await fetchJSON("/api/optimization?limit=4");
+      renderList("optimizationList", data?.items || []);
+    }
+
+    async function loadEvidence() {
+      const data = await fetchJSON("/api/multimodal/summary");
+      renderList("evidenceList", data?.summary || []);
+    }
+
+    function readRoleContextFromControls() {
+      const role = String(document.getElementById("roleSelect")?.value || "auditor").trim();
+      const user_id = String(document.getElementById("roleUserId")?.value || "").trim();
+      const dept_id = String(document.getElementById("roleDeptId")?.value || "").trim();
+      return { role, user_id, dept_id };
+    }
+
+    function writeRoleContextToControls(ctx) {
+      const role = ctx?.role || "auditor";
+      const userId = ctx?.user_id || "";
+      const deptId = ctx?.dept_id || "";
+      const roleSel = document.getElementById("roleSelect");
+      const userInput = document.getElementById("roleUserId");
+      const deptInput = document.getElementById("roleDeptId");
+      if (roleSel) roleSel.value = role;
+      if (userInput) userInput.value = userId;
+      if (deptInput) deptInput.value = deptId;
+    }
+
+    function persistRoleContext() {
+      try {
+        localStorage.setItem("gov_role_ctx", JSON.stringify(state.roleCtx));
+      } catch {}
+    }
+
+    function restoreRoleContext() {
+      try {
+        const raw = localStorage.getItem("gov_role_ctx");
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return;
+        state.roleCtx = {
+          role: String(parsed.role || "auditor"),
+          user_id: String(parsed.user_id || ""),
+          dept_id: String(parsed.dept_id || ""),
+        };
+      } catch {}
+    }
+
+    function renderRoleKpiGrid(items) {
+      const root = document.getElementById("roleKpiGrid");
+      if (!root) return;
+      const rows = Array.isArray(items) ? items : [];
+      if (!rows.length) {
+        root.innerHTML = `<div class="metric"><div class="metric-label">暂无数据</div><div class="metric-value">--</div></div>`;
+        return;
+      }
+      root.innerHTML = rows.map((item) => `
+        <div class="metric">
+          <div class="metric-label">${escapeHtml(item.label || "--")}</div>
+          <div class="metric-value">${escapeHtml(item.value || "--")}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderRoleDistGrid(data) {
+      const root = document.getElementById("roleDistGrid");
+      if (!root) return;
+      const risk = data?.risk_distribution || {};
+      const stat = data?.status_distribution || {};
+      const proc = data?.process_priority_distribution || {};
+      const rows = [
+        { label: "\u98ce\u9669-\u9ad8", value: Number(risk.high || 0) },
+        { label: "\u98ce\u9669-\u4e2d", value: Number(risk.medium || 0) },
+        { label: "\u98ce\u9669-\u4f4e", value: Number(risk.low || 0) },
+        { label: "\u98ce\u9669-\u5f85\u8bc4\u4f30", value: Number(risk.pending || 0) },
+        { label: "\u72b6\u6001-\u5728\u7814", value: Number(stat.ongoing || 0) },
+        { label: "\u72b6\u6001-\u5df2\u7ed3\u9898", value: Number(stat.completed || 0) },
+        { label: "\u72b6\u6001-\u6682\u505c", value: Number(stat.paused || 0) },
+        { label: "\u6d41\u7a0b\u4f18\u5148\u7ea7-\u9ad8", value: Number(proc.high || 0) },
+        { label: "\u6d41\u7a0b\u4f18\u5148\u7ea7-\u4e2d", value: Number(proc.normal || 0) },
+        { label: "\u6d41\u7a0b\u4f18\u5148\u7ea7-\u4f4e", value: Number(proc.low || 0) },
+      ];
+      const maxVal = Math.max(1, ...rows.map(r => Number(r.value || 0)));
+      root.innerHTML = rows.map((item) => {
+        const meter = Math.max(6, Math.min(100, Number(item.value || 0) / maxVal * 100));
+        return `
+          <div class="metric">
+            <div class="metric-label">${escapeHtml(item.label)}</div>
+            <div class="metric-value">${escapeHtml(item.value)}</div>
+            <div class="metric-chart"><span data-meter="${meter.toFixed(2)}"></span></div>
+          </div>
+        `;
+      }).join("");
+      document.querySelectorAll("#roleDistGrid [data-meter]").forEach((bar) => {
+        const val = Number(bar.getAttribute("data-meter") || 0);
+        bar.style.width = `${Math.max(0, Math.min(100, val))}%`;
+      });
+    }
+
+async function loadRoleDashboard() {
+      const statusEl = document.getElementById("roleDashboardStatus");
+      if (statusEl) statusEl.textContent = "加载中...";
+      const data = await fetchJSON("/api/dashboard/role");
+      if (!data) {
+        renderRoleKpiGrid([]);
+        renderRoleDistGrid({});
+        renderList("roleActionList", []);
+        renderList("roleProcessList", []);
+        renderTable("roleTopProjectTable", ["项目ID", "项目名称", "风险等级", "状态"], [], ["project_id", "project_name", "risk_level", "status"]);
+        if (statusEl) statusEl.textContent = "加载失败";
+        return;
+      }
+
+      renderRoleKpiGrid(data.cards || []);
+      renderRoleDistGrid(data || {});
+      renderList("roleActionList", data.action_items || []);
+      const processItems = (data.process_alerts && data.process_alerts.length ? data.process_alerts : data.queue) || [];
+      renderList("roleProcessList", processItems);
+      renderTable(
+        "roleTopProjectTable",
+        ["项目ID", "项目名称", "风险等级", "状态"],
+        data.top_projects || [],
+        ["project_id", "project_name", "risk_level", "status"]
+      );
+      if (statusEl) {
+        statusEl.className = `status ${data.missing_scope ? "warn" : "ok"}`;
+        statusEl.textContent = data.missing_scope
+          ? `当前为 ${data.role_label || data.role} 视角，请补全用户ID/院系ID以获取准确范围`
+          : `${data.role_label || data.role} 视角已加载（${data.updated_at || nowText()}）`;
+      }
+    }
+
+    async function applyRoleContextAndReload() {
+      state.roleCtx = readRoleContextFromControls();
+      if (state.roleCtx.role === "owner" && !state.roleCtx.user_id) state.roleCtx.user_id = "U1001";
+      if (state.roleCtx.role === "dean" && !state.roleCtx.dept_id) state.roleCtx.dept_id = "D001";
+      writeRoleContextToControls(state.roleCtx);
+      persistRoleContext();
+      state.currentProjectId = "";
+      await Promise.all([
+        loadHealth(),
+        loadProjects(),
+        loadKpi(),
+        loadAudit(),
+        loadGovernance(),
+        loadOptimization(),
+        loadEvidence(),
+        loadRoleDashboard(),
+      ]);
+      updateMetaPills();
+    }
+
+    function bindEvents() {
+      document.getElementById("gotoEntry")?.addEventListener("click", () => {
+        window.location.href = "./ProjectCenter.html#entry";
+      });
+
+      document.getElementById("gotoDetail")?.addEventListener("click", () => {
+        window.location.href = "./ProjectCenter.html#detail";
+      });
+
+      document.getElementById("gotoSearch")?.addEventListener("click", () => {
+        document.getElementById("globalSearch")?.focus();
+      });
+
+      document.getElementById("globalSearch")?.addEventListener("input", (e) => {
+        const key = String(e.target.value || "").trim();
+        if (!key) {
+          state.filteredProjects = state.projects;
+        } else {
+          state.filteredProjects = state.projects.filter(p =>
+            String(p.project_name || "").includes(key) ||
+            String(p.leader_id || "").includes(key) ||
+            String(p.project_id || "").includes(key)
+          );
+        }
+        renderProjectsTable();
+      });
+
+      document.getElementById("applyRoleBtn")?.addEventListener("click", () => {
+        applyRoleContextAndReload();
+      });
+
+      document.getElementById("roleSelect")?.addEventListener("change", () => {
+        const role = String(document.getElementById("roleSelect")?.value || "auditor");
+        const userInput = document.getElementById("roleUserId");
+        const deptInput = document.getElementById("roleDeptId");
+        if (role === "owner" && userInput && !userInput.value) userInput.value = "U1001";
+        if (role === "dean" && deptInput && !deptInput.value) deptInput.value = "D001";
+      });
+    }
+
+    async function init() {
+      restoreRoleContext();
+      writeRoleContextToControls(state.roleCtx);
+      bindEvents();
+      await Promise.all([
+        loadHealth(),
+        loadProjects(),
+        loadKpi(),
+        loadAudit(),
+        loadGovernance(),
+        loadOptimization(),
+        loadEvidence(),
+        loadRoleDashboard(),
+      ]);
+      updateMetaPills();
+    }
+
+    init();
+  </script>
+  <script src="./assets/enterprise.js?v=20260213g"></script>
+</body>
+</html>

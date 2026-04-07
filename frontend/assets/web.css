@@ -1,0 +1,54 @@
+body {
+    font-family: "HarmonyOS Sans", "Source Han Sans SC", "Noto Sans SC", "Alibaba PuHuiTi", "PingFang SC",
+        "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.1px
+}
+
+body[arco-theme=dark] {
+    --bg: #0b1114;
+    --active: #48d6c8;
+    --color-bg-1: #121a22;
+    --color-bg-2: #161f29;
+    --color-fill-1: rgba(255, 255, 255, .03);
+    --color-fill-2: rgba(255, 255, 255, .06);
+    --color-fill-3: rgba(255, 255, 255, .1);
+    --color-text-1: rgba(255, 255, 255, .92);
+    --color-text-2: rgba(255, 255, 255, .72);
+    --color-text-3: rgba(255, 255, 255, .52);
+    --color-text-4: rgba(255, 255, 255, .36)
+}
+
+.web_view {
+    position: relative;
+    min-height: 100vh;
+    background:
+        radial-gradient(900px circle at 12% 6%, rgba(43, 114, 123, 0.22), transparent 55%),
+        radial-gradient(700px circle at 88% 8%, rgba(255, 180, 87, 0.12), transparent 55%),
+        linear-gradient(180deg, #0b1114 0%, #0c1014 35%, #0a0f12 100%)
+}
+
+.web_view::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(600px circle at 50% 0%, rgba(255, 255, 255, 0.04), transparent 45%);
+    pointer-events: none;
+    z-index: 0
+}
+
+.web_view > * {
+    position: relative;
+    z-index: 1
+}
+
+@media screen and (min-width: 1400px) and (max-width: 1800px) {
+    body {
+        --container_width: 1200px
+    }
+}
+
+@media screen and (min-width: 1200px) and (max-width: 1400px) {
+    body {
+        --container_width: 1000px
+    }
+}

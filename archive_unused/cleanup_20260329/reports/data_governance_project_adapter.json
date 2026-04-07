@@ -1,0 +1,18 @@
+[
+  {
+    "table": "projects",
+    "row_count": 0,
+    "quality_score": 90.0,
+    "issues": [],
+    "profile": {
+      "rows": 0,
+      "columns": 13,
+      "null_ratio": {},
+      "distinct_count": {},
+      "numeric_stats": {},
+      "date_stats": {}
+    },
+    "created_at": "2026-02-15 17:09:23",
+    "source": "projects_csv"
+  }
+]

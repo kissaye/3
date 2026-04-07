@@ -1,0 +1,664 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高校数智治理平台 · 数据治理</title>
+  <link rel="stylesheet" href="./assets/enterprise.css?v=20260304a" />
+</head>
+<body class="scene-governance">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./HomePage.html">
+        <span class="brand-title">高校数智治理平台</span>
+        <span class="brand-subtitle">Campus Governance Intelligence</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="./HomePage.html">首页</a>
+        <a class="nav-link" href="./ProjectCenter.html">项目中心</a>
+        <a class="nav-link" href="./AuditFlow.html">审计流程</a>
+        <a class="nav-link active" href="./DataGovernance.html">数据治理</a>
+        <a class="nav-link" href="./bigModel/AIpudding.html">AI 决策</a>
+        <a class="nav-link" href="./KnowledgeGraph.html">知识图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">数据治理与规则编排中枢</h1>
+          <p class="hero-subtitle">覆盖数据导入导出、质量监测、适配器同步、规则库版本管理与命中追踪，支撑治理闭环可追溯。</p>
+          <div class="chip-row section-gap">
+            <span class="chip" id="dgUpdatedChip">更新时间: --</span>
+            <span class="chip" id="dgTableChip">可管理数据表: --</span>
+            <span class="chip" id="dgRowsChip">治理记录: --</span>
+            <span class="chip" id="dgSyncChip">最近同步: --</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-grid">
+      <article class="card span-4" data-tilt>
+        <div class="card-header"><h2 class="card-title">数据资产操作</h2></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field">
+              <label>选择数据表</label>
+              <select class="select" id="dataTableSelect"></select>
+            </div>
+            <div class="field">
+              <label>导入 CSV</label>
+              <input class="input" id="dataImportFile" type="file" accept=".csv" />
+            </div>
+          </div>
+
+          <div class="section-gap inline">
+            <button class="btn secondary" id="dataExportBtn">导出 CSV</button>
+            <button class="btn primary" id="dataImportBtn">导入覆盖</button>
+          </div>
+
+          <div class="divider"></div>
+          <h3 class="card-title">适配器同步</h3>
+          <p class="caption section-gap">对应 P0 的“项目系统 + 财务系统”两类适配器，可单独执行或全量执行。</p>
+          <div class="section-gap inline">
+            <button class="btn secondary" id="runProjectAdapterBtn">项目系统同步</button>
+            <button class="btn secondary" id="runFinanceAdapterBtn">财务系统同步</button>
+            <button class="btn primary" id="syncAllAdapterBtn">一键全量同步</button>
+          </div>
+
+          <div class="section-gap"><span class="status" id="dataImportStatus"></span></div>
+        </div>
+      </article>
+
+      <article class="card span-8" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">治理质量热区</h2>
+            <p class="card-subtitle">按数据表展示质量分、缺失/重复比例与最近治理时间</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="showcase-grid" id="dgQualityDeck"></div>
+          <div class="section-gap">
+            <div class="table-wrap"><table class="table compact" id="dgQualityTable"></table></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-12" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">预算与执行率阈值工作台</h2>
+            <p class="card-subtitle">用于预算调整、异常预警与治理触发判断</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="split-layout">
+            <div class="soft-block">
+              <h3 class="card-title">预算调整参数</h3>
+              <div class="form-grid section-gap">
+                <div class="field"><label>科研预算调整系数</label><input class="input" id="cfgAdjResearch" type="number" step="0.01" /></div>
+                <div class="field"><label>教学预算调整系数</label><input class="input" id="cfgAdjTeaching" type="number" step="0.01" /></div>
+                <div class="field"><label>创新预算调整系数</label><input class="input" id="cfgAdjInnovation" type="number" step="0.01" /></div>
+                <div class="field"><label>其他预算调整系数</label><input class="input" id="cfgAdjOther" type="number" step="0.01" /></div>
+                <div class="field"><label>统筹储备比例</label><input class="input" id="cfgReserve" type="number" step="0.01" /></div>
+              </div>
+            </div>
+
+            <div class="soft-block">
+              <h3 class="card-title">执行率阈值</h3>
+              <div class="form-grid section-gap">
+                <div class="field"><label>整体正常下限</label><input class="input" id="cfgExecOverallMin" type="number" step="0.01" /></div>
+                <div class="field"><label>整体正常上限</label><input class="input" id="cfgExecOverallMax" type="number" step="0.01" /></div>
+                <div class="field"><label>整体预警下限</label><input class="input" id="cfgWarnOverallMin" type="number" step="0.01" /></div>
+                <div class="field"><label>整体预警上限</label><input class="input" id="cfgWarnOverallMax" type="number" step="0.01" /></div>
+                <div class="field"><label>分项正常下限</label><input class="input" id="cfgExecItemMin" type="number" step="0.01" /></div>
+                <div class="field"><label>分项正常上限</label><input class="input" id="cfgExecItemMax" type="number" step="0.01" /></div>
+                <div class="field"><label>分项预警下限</label><input class="input" id="cfgWarnItemMin" type="number" step="0.01" /></div>
+                <div class="field"><label>分项预警上限</label><input class="input" id="cfgWarnItemMax" type="number" step="0.01" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-gap inline">
+            <button class="btn primary" id="saveConfigBtn">保存阈值配置</button>
+            <span class="status" id="saveConfigStatus"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-7" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">规则库版本（YAML）</h2>
+            <p class="card-subtitle">支持版本号、启停与规则命中追溯</p>
+          </div>
+          <input class="input" id="ruleLibraryVersion" placeholder="版本号，例如 v1.0.1" style="width: 170px;" />
+        </div>
+        <div class="card-body">
+          <textarea class="textarea" id="ruleLibraryEditor" style="min-height: 280px;"></textarea>
+          <div class="section-gap inline">
+            <button class="btn primary" id="saveRuleLibraryBtn">保存规则库</button>
+            <span class="status" id="ruleLibStatus"></span>
+          </div>
+
+          <div class="divider"></div>
+          <h3 class="card-title">治理规则 YAML</h3>
+          <textarea class="textarea section-gap" id="govYaml" style="min-height: 220px;"></textarea>
+          <div class="section-gap inline">
+            <button class="btn secondary" id="saveGovYamlBtn">保存治理 YAML</button>
+            <span class="status" id="saveGovStatus"></span>
+          </div>
+
+          <div class="divider"></div>
+          <h3 class="card-title">高校规则参考库 JSON</h3>
+          <textarea class="textarea section-gap" id="policyRefEditor" style="min-height: 220px;"></textarea>
+          <div class="section-gap inline">
+            <button class="btn secondary" id="savePolicyRefBtn">保存参考库</button>
+            <span class="status" id="savePolicyRefStatus"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-5" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">同步与命中日志</h2>
+            <p class="card-subtitle">适配器任务与规则命中记录</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">适配器同步日志</h3>
+          <div class="table-wrap section-gap"><table class="table compact" id="dgSyncTable"></table></div>
+
+          <div class="divider"></div>
+          <h3 class="card-title">规则命中日志</h3>
+          <div class="table-wrap section-gap"><table class="table compact" id="ruleHitTable"></table></div>
+        </div>
+      </article>
+
+      <article class="card span-12" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">高校规则参考库</h2>
+            <p class="card-subtitle">来自调研材料：审批阈值、流程时限、支出审计规则、算法阈值</p>
+          </div>
+          <span class="status" id="policyRefStatus"></span>
+        </div>
+        <div class="card-body">
+          <div class="split-layout">
+            <div class="soft-block">
+              <h3 class="card-title">分级审批阈值</h3>
+              <div class="table-wrap section-gap"><table class="table compact" id="policyApprovalTable"></table></div>
+            </div>
+            <div class="soft-block">
+              <h3 class="card-title">流程时限规则</h3>
+              <div class="table-wrap section-gap"><table class="table compact" id="policyProcessTable"></table></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h3 class="card-title">支出项目审计规则（参考）</h3>
+          <div class="table-wrap section-gap"><table class="table compact" id="policyExpenseTable"></table></div>
+
+          <div class="divider"></div>
+          <div class="split-layout">
+            <div class="soft-block">
+              <h3 class="card-title">算法阈值建议</h3>
+              <div class="table-wrap section-gap"><table class="table compact" id="policyAlgoTable"></table></div>
+            </div>
+            <div class="soft-block">
+              <h3 class="card-title">高校案例要点</h3>
+              <ul class="list section-gap" id="policyCaseList"></ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./assets/gov_context.js?v=20260406a"></script>
+  <script>
+    const state = {
+      tableCount: 0,
+      governanceRows: [],
+      config: null,
+      ruleLibrary: null,
+    };
+
+    async function fetchJSON(url, options) {
+      try {
+        if (window.GOV && typeof window.GOV.fetchJSON === "function") {
+          return await window.GOV.fetchJSON(url, options);
+        }
+        const resp = await fetch(url, options);
+        if (!resp.ok) throw new Error(resp.statusText);
+        return await resp.json();
+      } catch {
+        return null;
+      }
+    }
+
+    function setStatus(id, text, cls = "") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `status ${cls}`;
+      el.textContent = text || "";
+    }
+
+    function setSelectOptions(selectEl, options, placeholder) {
+      if (!selectEl) return;
+      selectEl.innerHTML = placeholder ? `<option value="">${placeholder}</option>` : "";
+      (options || []).forEach((opt) => {
+        const option = document.createElement("option");
+        option.value = opt?.value ?? opt?.name ?? String(opt);
+        option.textContent = opt?.label ?? opt?.name ?? String(opt);
+        selectEl.appendChild(option);
+      });
+    }
+
+    function renderTable(tableId, headers, rows, keys) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      if (!rows || rows.length === 0) {
+        table.innerHTML = '<tbody><tr><td class="empty">暂无数据</td></tr></tbody>';
+        return;
+      }
+      table.innerHTML = `
+        <thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map((r) => `<tr>${keys.map((k) => `<td>${r[k] ?? ""}</td>`).join("")}</tr>`).join("")}</tbody>
+      `;
+    }
+
+    function updateChips(tableCount, rowCount, latestSync) {
+      document.getElementById("dgUpdatedChip").textContent = `更新时间: ${new Date().toLocaleString("zh-CN", { hour12: false })}`;
+      document.getElementById("dgTableChip").textContent = `可管理数据表: ${tableCount}`;
+      document.getElementById("dgRowsChip").textContent = `治理记录: ${rowCount}`;
+      document.getElementById("dgSyncChip").textContent = `最近同步: ${latestSync || "--"}`;
+    }
+
+    function renderQualityDeck(rows) {
+      const root = document.getElementById("dgQualityDeck");
+      if (!root) return;
+      const list = rows || [];
+      const scores = list.map((r) => Number(r.quality_score || 0));
+      const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+      const low = scores.filter((s) => s < 80).length;
+      const high = scores.filter((s) => s >= 90).length;
+
+      const cards = [
+        { label: "平均质量分", value: avg.toFixed(1), note: `治理表数 ${scores.length}`, meter: avg },
+        { label: "高质量表", value: String(high), note: "质量分 >= 90", meter: scores.length ? (high / scores.length) * 100 : 0 },
+        { label: "待整改表", value: String(low), note: "质量分 < 80", meter: scores.length ? (low / scores.length) * 100 : 0 },
+      ];
+      root.innerHTML = cards.map((card) => `
+        <div class="showcase-stat">
+          <div class="showcase-label">${card.label}</div>
+          <div class="showcase-value">${card.value}</div>
+          <div class="showcase-note">${card.note}</div>
+          <div class="metric-chart"><span data-meter="${Math.max(0, Math.min(100, card.meter))}"></span></div>
+        </div>
+      `).join("");
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    async function loadDataTables() {
+      const data = await fetchJSON("/api/data/tables");
+      const raw = data?.tables || [];
+      const tables = raw.map((t) => ({ value: t.value ?? t.name ?? t, label: t.label ?? t.name ?? t }));
+      setSelectOptions(document.getElementById("dataTableSelect"), tables, "选择数据表");
+      state.tableCount = tables.length;
+      return tables.length;
+    }
+
+    async function loadGovernanceDetail() {
+      const data = await fetchJSON("/api/data/governance");
+      const rows = data?.rows || [];
+      const syncLogs = data?.sync_logs || [];
+      state.governanceRows = rows;
+      renderQualityDeck(rows);
+
+      renderTable(
+        "dgQualityTable",
+        ["数据表", "质量分", "问题数", "更新时间"],
+        rows.map((r) => ({
+          t: r.table_label || r.table_name || "--",
+          s: Number(r.quality_score || 0).toFixed(1),
+          i: Array.isArray(r.issues) ? r.issues.length : 0,
+          c: r.created_at || "",
+        })),
+        ["t", "s", "i", "c"]
+      );
+
+      renderTable(
+        "dgSyncTable",
+        ["开始时间", "适配器", "状态", "尝试", "说明"],
+        syncLogs.map((r) => ({
+          s: r.started_at || "",
+          a: r.adapter_name || "--",
+          st: r.status || "--",
+          at: r.attempts ?? "--",
+          m: r.message || "",
+        })),
+        ["s", "a", "st", "at", "m"]
+      );
+
+      const latestSync = syncLogs?.[0]?.started_at || data?.etl_state?.[0]?.last_sync || "--";
+      updateChips(state.tableCount, rows.length, latestSync);
+      return rows.length;
+    }
+
+    async function loadRuleHits() {
+      const data = await fetchJSON("/api/rules/hits?limit=20");
+      const rows = data?.hits || [];
+      renderTable(
+        "ruleHitTable",
+        ["时间", "规则ID", "项目", "级别", "关键词"],
+        rows.map((r) => ({
+          t: r.created_at || "",
+          id: r.rule_id || "--",
+          p: r.project_id || "--",
+          s: r.severity || "--",
+          k: String(r.matched_keywords || "").slice(0, 24),
+        })),
+        ["t", "id", "p", "s", "k"]
+      );
+    }
+
+    async function loadPolicyReference() {
+      const data = await fetchJSON("/api/policy/reference");
+      const ref = data?.reference || {};
+      const approvalRows = Array.isArray(ref.approval_thresholds) ? ref.approval_thresholds : [];
+      const processRows = Array.isArray(ref.process_rules) ? ref.process_rules : [];
+      const expenseRows = Array.isArray(ref.expense_rules) ? ref.expense_rules : [];
+      const algoRows = Array.isArray(ref.algorithm_thresholds) ? ref.algorithm_thresholds : [];
+      const caseRows = Array.isArray(ref.university_cases) ? ref.university_cases : [];
+
+      renderTable(
+        "policyApprovalTable",
+        ["金额区间", "审批层级", "来源"],
+        approvalRows.map((r) => ({
+          a: `${Number(r.min_amount ?? 0).toLocaleString()} - ${r.max_amount === null || r.max_amount === undefined || r.max_amount === "" ? "∞" : Number(r.max_amount).toLocaleString()}`,
+          b: r.required_role_label || r.required_role || "--",
+          c: r.source || "--",
+        })),
+        ["a", "b", "c"]
+      );
+
+      renderTable(
+        "policyProcessTable",
+        ["流程规则", "阈值", "来源"],
+        processRows.map((r) => ({
+          a: r.rule || "--",
+          b: r.threshold || "--",
+          c: r.source || "--",
+        })),
+        ["a", "b", "c"]
+      );
+
+      renderTable(
+        "policyExpenseTable",
+        ["支出科目", "核心核验", "红线"],
+        expenseRows.map((r) => ({
+          a: r.cost_category_label || r.cost_category || "--",
+          b: r.audit_focus || "--",
+          c: r.redline || "--",
+        })),
+        ["a", "b", "c"]
+      );
+
+      renderTable(
+        "policyAlgoTable",
+        ["指标阈值", "级别", "说明"],
+        algoRows.map((r) => ({
+          a: r.metric || "--",
+          b: r.level || "--",
+          c: r.note || "--",
+        })),
+        ["a", "b", "c"]
+      );
+
+      const caseEl = document.getElementById("policyCaseList");
+      if (caseEl) {
+        if (!caseRows.length) {
+          caseEl.innerHTML = '<li class="empty">暂无案例</li>';
+        } else {
+          caseEl.innerHTML = caseRows.map((v) => `<li>${v}</li>`).join("");
+        }
+      }
+      const editor = document.getElementById("policyRefEditor");
+      if (editor) editor.value = JSON.stringify(ref, null, 2);
+      setStatus("policyRefStatus", `版本 ${ref.version || "--"} · 更新时间 ${ref.updated_at || "--"}`, "ok");
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    async function savePolicyReference() {
+      const raw = document.getElementById("policyRefEditor")?.value || "{}";
+      let reference = null;
+      try {
+        reference = JSON.parse(raw);
+      } catch {
+        setStatus("savePolicyRefStatus", "参考库 JSON 格式错误。", "err");
+        return;
+      }
+      const data = await fetchJSON("/api/policy/reference", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reference, updated_by: "auditor" }),
+      });
+      if (data?.ok) {
+        setStatus("savePolicyRefStatus", "参考库已保存。", "ok");
+        await loadPolicyReference();
+      } else {
+        setStatus("savePolicyRefStatus", "保存失败。", "err");
+      }
+    }
+
+    async function loadConfig() {
+      const data = await fetchJSON("/api/rules/app_config");
+      const cfg = data?.config || {};
+      state.config = cfg;
+
+      const budget = cfg.budget || {};
+      const adj = budget.adjustment_ratio || {};
+      const exec = cfg.execution_rate || {};
+      const normal = exec.normal_range || {};
+      const warn = exec.warning_range || {};
+
+      document.getElementById("cfgAdjResearch").value = adj.research ?? 0;
+      document.getElementById("cfgAdjTeaching").value = adj.teaching ?? 0;
+      document.getElementById("cfgAdjInnovation").value = adj.innovation ?? 0;
+      document.getElementById("cfgAdjOther").value = adj.other ?? 0;
+      document.getElementById("cfgReserve").value = budget.reserve_ratio ?? 0;
+      document.getElementById("cfgExecOverallMin").value = normal.overall?.[0] ?? 0;
+      document.getElementById("cfgExecOverallMax").value = normal.overall?.[1] ?? 1;
+      document.getElementById("cfgWarnOverallMin").value = warn.overall?.[0] ?? 0;
+      document.getElementById("cfgWarnOverallMax").value = warn.overall?.[1] ?? 1.5;
+      document.getElementById("cfgExecItemMin").value = normal.item?.[0] ?? 0;
+      document.getElementById("cfgExecItemMax").value = normal.item?.[1] ?? 1.2;
+      document.getElementById("cfgWarnItemMin").value = warn.item?.[0] ?? 0;
+      document.getElementById("cfgWarnItemMax").value = warn.item?.[1] ?? 1.5;
+    }
+
+    async function saveConfig() {
+      const patch = {
+        budget: {
+          adjustment_ratio: {
+            research: parseFloat(document.getElementById("cfgAdjResearch").value || 0),
+            teaching: parseFloat(document.getElementById("cfgAdjTeaching").value || 0),
+            innovation: parseFloat(document.getElementById("cfgAdjInnovation").value || 0),
+            other: parseFloat(document.getElementById("cfgAdjOther").value || 0),
+          },
+          reserve_ratio: parseFloat(document.getElementById("cfgReserve").value || 0),
+        },
+        execution_rate: {
+          normal_range: {
+            overall: [
+              parseFloat(document.getElementById("cfgExecOverallMin").value || 0),
+              parseFloat(document.getElementById("cfgExecOverallMax").value || 1),
+            ],
+            item: [
+              parseFloat(document.getElementById("cfgExecItemMin").value || 0),
+              parseFloat(document.getElementById("cfgExecItemMax").value || 1),
+            ],
+          },
+          warning_range: {
+            overall: [
+              parseFloat(document.getElementById("cfgWarnOverallMin").value || 0),
+              parseFloat(document.getElementById("cfgWarnOverallMax").value || 1),
+            ],
+            item: [
+              parseFloat(document.getElementById("cfgWarnItemMin").value || 0),
+              parseFloat(document.getElementById("cfgWarnItemMax").value || 1.5),
+            ],
+          },
+        },
+      };
+
+      const data = await fetchJSON("/api/rules/app_config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ patch }),
+      });
+
+      if (data?.ok) {
+        setStatus("saveConfigStatus", "阈值配置已保存。", "ok");
+      } else {
+        setStatus("saveConfigStatus", "保存失败。", "err");
+      }
+    }
+
+    async function loadRuleLibrary() {
+      const data = await fetchJSON("/api/rules/library");
+      const lib = data?.library || {};
+      state.ruleLibrary = lib;
+      document.getElementById("ruleLibraryVersion").value = lib?.version || "";
+      document.getElementById("ruleLibraryEditor").value = JSON.stringify(lib, null, 2);
+    }
+
+    async function saveRuleLibrary() {
+      const raw = document.getElementById("ruleLibraryEditor")?.value || "{}";
+      const version = document.getElementById("ruleLibraryVersion")?.value || "";
+      let library = null;
+      try {
+        library = JSON.parse(raw);
+      } catch {
+        setStatus("ruleLibStatus", "规则库 JSON 格式错误。", "err");
+        return;
+      }
+      const data = await fetchJSON("/api/rules/library", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ library, version, updated_by: "auditor" }),
+      });
+      if (data?.ok) {
+        setStatus("ruleLibStatus", "规则库已保存。", "ok");
+        await loadRuleLibrary();
+      } else {
+        setStatus("ruleLibStatus", "规则库保存失败。", "err");
+      }
+    }
+
+    async function loadGovernanceYaml() {
+      try {
+        const resp = await fetch("/api/rules/governance");
+        const text = await resp.text();
+        const el = document.getElementById("govYaml");
+        if (el) el.value = text || "";
+      } catch {
+        const el = document.getElementById("govYaml");
+        if (el) el.value = "";
+      }
+    }
+
+    async function saveGovernanceYaml() {
+      const yaml = document.getElementById("govYaml")?.value || "";
+      const data = await fetchJSON("/api/rules/governance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ yaml }),
+      });
+      if (data?.ok) {
+        setStatus("saveGovStatus", "治理 YAML 已保存。", "ok");
+      } else {
+        setStatus("saveGovStatus", "保存失败。", "err");
+      }
+    }
+
+    async function runAdapter(adapter) {
+      setStatus("dataImportStatus", `正在执行 ${adapter} 同步...`, "warn");
+      const data = await fetchJSON("/api/sync/adapters/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ adapter, retries: 2 }),
+      });
+      if (data?.ok) {
+        setStatus("dataImportStatus", "同步完成。", "ok");
+        await loadGovernanceDetail();
+        await loadRuleHits();
+      } else {
+        setStatus("dataImportStatus", "同步失败。", "err");
+      }
+    }
+
+    async function importCsv() {
+      const table = document.getElementById("dataTableSelect")?.value;
+      const file = document.getElementById("dataImportFile")?.files?.[0];
+      if (!table || !file) {
+        setStatus("dataImportStatus", "请选择数据表和 CSV 文件。", "warn");
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append("table", table);
+      fd.append("file", file);
+      const resp = await fetchJSON("/api/data/import", { method: "POST", body: fd });
+
+      if (resp?.rows !== undefined) {
+        setStatus("dataImportStatus", `导入成功：${resp.rows} 行。`, "ok");
+        await loadGovernanceDetail();
+      } else {
+        setStatus("dataImportStatus", "导入失败。", "err");
+      }
+    }
+
+    function exportCsv() {
+      const table = document.getElementById("dataTableSelect")?.value;
+      if (!table) {
+        setStatus("dataImportStatus", "请选择要导出的数据表。", "warn");
+        return;
+      }
+      window.open(`/api/data/export?table=${encodeURIComponent(table)}`, "_blank");
+    }
+
+    function bindEvents() {
+      document.getElementById("saveConfigBtn")?.addEventListener("click", saveConfig);
+      document.getElementById("saveGovYamlBtn")?.addEventListener("click", saveGovernanceYaml);
+      document.getElementById("saveRuleLibraryBtn")?.addEventListener("click", saveRuleLibrary);
+      document.getElementById("savePolicyRefBtn")?.addEventListener("click", savePolicyReference);
+      document.getElementById("dataImportBtn")?.addEventListener("click", importCsv);
+      document.getElementById("dataExportBtn")?.addEventListener("click", exportCsv);
+      document.getElementById("runProjectAdapterBtn")?.addEventListener("click", () => runAdapter("project_adapter"));
+      document.getElementById("runFinanceAdapterBtn")?.addEventListener("click", () => runAdapter("finance_adapter"));
+      document.getElementById("syncAllAdapterBtn")?.addEventListener("click", () => runAdapter("all"));
+    }
+
+    async function init() {
+      bindEvents();
+      await loadDataTables();
+      await loadGovernanceDetail();
+      await loadConfig();
+      await loadRuleLibrary();
+      await loadGovernanceYaml();
+      await loadRuleHits();
+      await loadPolicyReference();
+    }
+
+    init();
+  </script>
+  <script src="./assets/enterprise.js?v=20260215a"></script>
+</body>
+</html>

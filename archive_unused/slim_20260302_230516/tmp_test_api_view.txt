@@ -1,0 +1,61 @@
+﻿"""
+One-click API diagnosis for NVIDIA chat/completions.
+It prints clear guidance for common failures.
+"""
+from __future__ import annotations
+
+import os
+
+import requests
+
+
+def explain_status(status: int) -> str:
+    if status == 200:
+        return "OK: API call succeeded."
+    if status == 401:
+        return "Unauthorized: API key invalid or expired."
+    if status == 403:
+        return "Forbidden: key lacks access to this model or endpoint."
+    if status == 404:
+        return "Not Found: endpoint URL is incorrect."
+    if status == 429:
+        return "Too Many Requests: rate limit exceeded."
+    if 500 <= status < 600:
+        return "Server Error: NVIDIA service issue. Try later."
+    return "Unknown status. Check response body for details."
+
+
+def main() -> None:
+    api_key = os.getenv("NVIDIA_API_KEY")
+    if not api_key:
+        print("[ERROR] Missing NVIDIA_API_KEY env var.")
+        print("Set it first: set NVIDIA_API_KEY=YOUR_KEY")
+        return
+
+    endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
+    model = "meta/llama-4-maverick-17b-128e-instruct"
+
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": "Say hello in one short sentence."},
+        ],
+        "temperature": 0.2,
+    }
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+
+    try:
+        resp = requests.post(endpoint, json=payload, headers=headers, timeout=30)
+        print("Status:", resp.status_code)
+        print("Hint:", explain_status(resp.status_code))
+        print("Body (first 1000 chars):", resp.text[:1000])
+    except Exception as e:
+        print("[ERROR]", e)
+
+
+if __name__ == "__main__":
+    main()

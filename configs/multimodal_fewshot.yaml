@@ -1,0 +1,20 @@
+# Few-shot examples for image evidence extraction.
+# Add your own samples to improve stability for campus finance/governance scenarios.
+examples:
+  - title: 发票/票据图片
+    user_hint: "图片为票据或发票拍照/扫描"
+    output_json:
+      scene: "票据"
+      people_count: 0
+      has_invoice: "yes"
+      key_objects: ["发票", "金额", "抬头", "税号"]
+      summary: "图片包含票据/发票信息，可用于凭证核验与金额一致性校验。"
+  - title: 会议现场合照
+    user_hint: "图片为会议现场/评审/答辩"
+    output_json:
+      scene: "会议"
+      people_count: 6
+      has_invoice: "unknown"
+      key_objects: ["投影", "桌椅", "人员", "会议材料"]
+      summary: "图片为会议场景，能作为活动开展的辅助证据；是否包含票据信息无法确定。"
+

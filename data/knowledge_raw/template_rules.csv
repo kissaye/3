@@ -1,0 +1,3 @@
+﻿title,content,category,tags,applies_to,source
+预算执行异常规则,"预算执行率低于60%且已过项目周期70%时触发中高风险预警。",budget_control,"预算,执行率,预警","research_competition",样例规则表.csv
+凭证缺失规则,"支出金额超过5000且无合规发票或审批截图时，需转人工复核。",evidence,"凭证,发票,人工复核","research_competition,operations",样例规则表.csv

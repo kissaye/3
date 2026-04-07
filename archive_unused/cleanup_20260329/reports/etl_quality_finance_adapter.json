@@ -1,0 +1,37 @@
+[
+  {
+    "table": "budget_total",
+    "rows": 0,
+    "passed": true,
+    "issues": [],
+    "source": "budget_total_csv"
+  },
+  {
+    "table": "budget_item",
+    "rows": 35,
+    "passed": true,
+    "issues": [],
+    "source": "budget_item_csv"
+  },
+  {
+    "table": "expense_detail",
+    "rows": 0,
+    "passed": true,
+    "issues": [],
+    "source": "expense_detail_csv"
+  },
+  {
+    "table": "voucher",
+    "rows": 4,
+    "passed": true,
+    "issues": [],
+    "source": "voucher_csv"
+  },
+  {
+    "table": "multimodal_evidence",
+    "rows": 0,
+    "passed": true,
+    "issues": [],
+    "source": "multimodal_csv"
+  }
+]

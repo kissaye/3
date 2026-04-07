@@ -1,0 +1,2 @@
+﻿expense_id,project_id,cost_category,amount,expense_date,payee,pay_method,budget_item_id,status,change_doc_id
+E202604071521292283400,P20260407152129218871,travel,880.0,2026-03-03,??,card,BI202604071521292260741,valid,

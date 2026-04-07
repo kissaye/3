@@ -1,0 +1,1325 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高校数智治理平台 · AI 决策</title>
+  <link rel="stylesheet" href="../assets/enterprise.css?v=20260304a" />
+</head>
+<body class="scene-ai">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../HomePage.html">
+        <span class="brand-title">高校数智治理平台</span>
+        <span class="brand-subtitle">Campus Governance Intelligence</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="../HomePage.html">首页</a>
+        <a class="nav-link" href="../ProjectCenter.html">项目中心</a>
+        <a class="nav-link" href="../AuditFlow.html">审计流程</a>
+        <a class="nav-link" href="../DataGovernance.html">数据治理</a>
+        <a class="nav-link active" href="./AIpudding.html">AI 决策</a>
+        <a class="nav-link" href="../KnowledgeGraph.html">知识图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">AI 治理推理控制台</h1>
+          <p class="hero-subtitle">将风险评估、KPI 异常、融合决策、规则引擎与命中日志放在同一界面，形成可解释、可追踪、可复核的闭环。</p>
+          <div class="chip-row section-gap">
+            <span class="chip strong">当前项目: <strong id="currentProjectId">--</strong></span>
+            <span class="chip">最后刷新: <strong id="aiLastRefresh">--</strong></span>
+            <span class="chip" id="aiModelChip">模型: --</span>
+            <span class="chip" id="ruleVersionChip">规则库: --</span>
+            <span class="chip" id="analysisJobChip">任务: 空闲</span>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="inline" style="gap:10px; align-items:center; flex-wrap: wrap;">
+            <select class="select" id="aiRuleProviderSelect" style="min-width: 210px;">
+              <option value="zhipu">规则/风险：智谱 GLM</option>
+              <option value="nvidia">规则/风险：NVIDIA NIM</option>
+              <option value="off">规则/风险：关闭</option>
+            </select>
+            <select class="select" id="aiMMProviderSelect" style="min-width: 210px;">
+              <option value="nvidia">多模态/视觉：NVIDIA NIM</option>
+              <option value="off">多模态/视觉：关闭</option>
+            </select>
+            <button class="btn secondary" id="aiProviderApplyBtn">应用</button>
+          </div>
+          <button class="btn primary" id="refreshAllBtn">刷新全量分析</button>
+          <button class="btn secondary" id="scrollRuleBtn">跳转规则问答</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-grid">
+      <article class="card span-12" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">决策快照</h2>
+            <p class="card-subtitle">实时汇聚风险、异常、融合决策与证据完整度</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="showcase-grid" id="aiSummaryStrip"></div>
+        </div>
+      </article>
+
+      <article class="card span-4" data-tilt>
+        <div class="card-header"><h2 class="card-title">模型状态</h2></div>
+        <div class="card-body">
+          <div class="chip-row">
+            <span class="chip" id="ruleEngineChip">规则引擎: --</span>
+            <span class="chip" id="riskAiChip">风险 AI: --</span>
+            <span class="chip" id="mmAiChip">多模态 AI: --</span>
+            <span class="chip" id="visionAiChip">视觉 AI: --</span>
+          </div>
+          <div class="section-gap"><pre class="code" id="statusOutput"></pre></div>
+        </div>
+      </article>
+
+      <article class="card span-8" data-tilt>
+        <div class="card-header">
+          <h2 class="card-title">风险-绩效-整改闭环摘要</h2>
+        </div>
+        <div class="card-body">
+          <div class="metrics" id="closureMetrics"></div>
+          <ul class="list section-gap" id="closureNarrative"></ul>
+        </div>
+      </article>
+
+      <article class="card span-12" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">知识图谱风险视图</h2>
+            <p class="card-subtitle">图谱风险分、解释路径与30天变化信号</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="metrics" id="graphRiskMetrics"></div>
+          <ul class="list section-gap" id="graphRiskPathList"></ul>
+          <div class="table-wrap section-gap"><table class="table compact" id="graphRiskTimelineTable"></table></div>
+          <details class="details-wrap section-gap">
+            <summary>原始图谱数据</summary>
+            <pre class="code" id="graphRawOutput"></pre>
+          </details>
+        </div>
+      </article>
+
+      <article class="card span-6" data-tilt>
+        <div class="card-header"><h2 class="card-title">风险画像</h2></div>
+        <div class="card-body">
+          <div class="stack" id="riskFactorsList"></div>
+          <div class="soft-block section-gap">
+            <p class="caption">AI 风险摘要</p>
+            <p class="timeline-title" id="riskSummaryText">暂无风险摘要</p>
+          </div>
+          <details class="details-wrap section-gap">
+            <summary>原始风险数据</summary>
+            <pre class="code" id="riskRawOutput"></pre>
+          </details>
+        </div>
+      </article>
+
+      <article class="card span-6" data-tilt>
+        <div class="card-header"><h2 class="card-title">KPI 与异常指标</h2></div>
+        <div class="card-body">
+          <div class="insight-grid">
+            <div class="insight-col">
+              <h3 class="insight-head">核心 KPI</h3>
+              <ul class="insight-list" id="kpiInsightList"></ul>
+            </div>
+            <div class="insight-col">
+              <h3 class="insight-head">异常项</h3>
+              <ul class="insight-list" id="anomalyInsightList"></ul>
+            </div>
+          </div>
+          <p class="caption section-gap" id="kpiSummaryText">暂无 KPI 总结。</p>
+          <details class="details-wrap section-gap">
+            <summary>原始 KPI 数据</summary>
+            <pre class="code" id="kpiRawOutput"></pre>
+          </details>
+        </div>
+      </article>
+
+      <article class="card span-7" data-tilt>
+        <div class="card-header"><h2 class="card-title">融合决策视图</h2></div>
+        <div class="card-body">
+          <div class="split-layout">
+            <div class="showcase-stat">
+              <div class="showcase-label">综合决策</div>
+              <div class="showcase-value" id="fusionDecisionText">--</div>
+              <div class="showcase-note" id="fusionPrecedenceText">规则优先级: --</div>
+            </div>
+            <div class="showcase-stat">
+              <div class="showcase-label">综合评分</div>
+              <div class="showcase-value" id="fusionScoreText">--</div>
+              <div class="metric-chart"><span id="fusionScoreMeter" data-meter="0"></span></div>
+            </div>
+          </div>
+          <div class="section-gap">
+            <h3 class="card-title">证据链</h3>
+            <ul class="list" id="fusionEvidenceList"></ul>
+          </div>
+          <details class="details-wrap section-gap">
+            <summary>原始融合数据</summary>
+            <pre class="code" id="fusionRawOutput"></pre>
+          </details>
+        </div>
+      </article>
+
+      <article class="card span-5" data-tilt>
+        <div class="card-header"><h2 class="card-title">多模态证据摘要</h2></div>
+        <div class="card-body">
+          <ul class="timeline" id="mmSummaryList"></ul>
+          <details class="details-wrap section-gap">
+            <summary>原始多模态数据</summary>
+            <pre class="code" id="mmRawOutput"></pre>
+          </details>
+        </div>
+      </article>
+
+      <article class="card span-12" id="twinCard" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Digital Twin Scenario</h2>
+            <p class="card-subtitle">Compare conservative / balanced / aggressive governance strategies and get a recommended plan.</p>
+          </div>
+          <div class="inline">
+            <label class="chip" style="cursor:pointer;">
+              <input id="twinProjectScope" type="checkbox" checked style="margin-right:6px;" />
+              Current project only
+            </label>
+            <button class="btn secondary" id="twinRefreshBtn">Refresh Simulation</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chip-row">
+            <span class="chip strong" id="twinScopeChip">Recommended Strategy: --</span>
+            <span class="chip" id="twinStatusChip">Simulation Status: --</span>
+          </div>
+          <div class="metrics section-gap" id="twinBaselineMetrics"></div>
+          <div class="showcase-grid section-gap" id="twinStrategyGrid"></div>
+          <div class="section-gap">
+            <div class="table-wrap"><table class="table compact" id="twinStrategyTable"></table></div>
+          </div>
+          <details class="details-wrap section-gap">
+            <summary>Raw Twin Output</summary>
+            <pre class="code" id="twinRawOutput"></pre>
+          </details>
+        </div>
+      </article>
+
+      <article class="card span-12" id="evidenceCard" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Evidence Chain Validation</h2>
+            <p class="card-subtitle">Validate vouchers, multimodal evidence, and chain integrity. Support JSON/CSV export.</p>
+          </div>
+          <div class="inline">
+            <label class="chip" style="cursor:pointer;">
+              <input id="evidenceProjectScope" type="checkbox" checked style="margin-right:6px;" />
+              Current project only
+            </label>
+            <button class="btn secondary" id="evidenceRefreshBtn">Refresh Validation</button>
+            <button class="btn secondary" id="evidenceExportJsonBtn">Export JSON</button>
+            <button class="btn secondary" id="evidenceExportCsvBtn">Export CSV</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="metrics" id="evidenceMetrics"></div>
+          <ul class="list section-gap" id="evidenceNarrative"></ul>
+          <div class="section-gap">
+            <div class="table-wrap"><table class="table compact" id="evidenceTable"></table></div>
+          </div>
+          <details class="details-wrap section-gap">
+            <summary>Raw Evidence Output</summary>
+            <pre class="code" id="evidenceRawOutput"></pre>
+          </details>
+        </div>
+      </article>
+
+      <article class="card span-12" id="ruleCard" data-tilt>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Rule Engine Assistant</h2>
+            <p class="card-subtitle">Input governance questions and get structured audit steps with rule hit traceability.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="split-layout">
+            <div class="stack">
+              <div class="field">
+                <label>Governance Question</label>
+                <textarea class="textarea" id="ruleInput" placeholder="Example: execution rate is low and voucher evidence is missing. How to design a rectification loop?"></textarea>
+              </div>
+              <div class="chip-row" id="rulePresets">
+                <button class="btn secondary" data-q="Please analyze low execution rate with missing vouchers">Budget + Voucher Risk</button>
+                <button class="btn secondary" data-q="Provide a closed-loop rectification audit process">Rectification Loop</button>
+                <button class="btn secondary" data-q="How to evaluate multimodal evidence consistency with vouchers">Evidence Consistency</button>
+              </div>
+              <div class="inline">
+                <label class="chip" for="ruleWorkflowPresetSelect">Workflow Type</label>
+                <select class="select" id="ruleWorkflowPresetSelect" style="min-width: 220px;">
+                  <option value="">Auto Match (Project)</option>
+                </select>
+                <button class="btn secondary" id="ruleWorkflowPersistBtn">Save to Project</button>
+                <span class="status" id="ruleWorkflowPersistStatus"></span>
+                <label class="chip" style="cursor:pointer;">
+                  <input id="ruleRequireReview" type="checkbox" style="margin-right:6px;" />
+                  Require human review
+                </label>
+                <button class="btn primary" id="ruleBtn">Generate</button>
+                <span class="status" id="ruleStatus"></span>
+                <span class="status" id="ruleReviewStatus"></span>
+                <span class="chip" id="ruleConfidenceChip">Confidence: --</span>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="soft-block">
+                <p class="caption">Problem Recognition</p>
+                <p class="timeline-title" id="ruleProblemText">--</p>
+                <p class="caption section-gap" id="ruleSummaryText">--</p>
+              </div>
+              <div class="insight-grid">
+                <div class="insight-col">
+                  <h3 class="insight-head">Audit Steps</h3>
+                  <ol class="timeline" id="ruleStepsList"></ol>
+                </div>
+                <div class="insight-col">
+                  <h3 class="insight-head">Risk & Evidence</h3>
+                  <ul class="list" id="ruleRiskList"></ul>
+                  <div class="divider"></div>
+                  <ul class="list" id="ruleEvidenceList"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-gap">
+            <h3 class="card-title">Rule Hit Trace</h3>
+            <div class="table-wrap"><table class="table compact" id="ruleTraceTable"></table></div>
+          </div>
+
+          <div class="section-gap">
+            <h3 class="card-title">Workflow Profile</h3>
+            <div class="chip-row">
+              <span class="chip strong" id="ruleWorkflowProfileChip">Profile: --</span>
+              <span class="chip" id="ruleWorkflowThresholdChip">SLA: --</span>
+              <span class="chip" id="ruleWorkflowEvidenceChip">Evidence: --</span>
+            </div>
+            <div class="metrics section-gap" id="ruleWorkflowControlMetrics"></div>
+            <div class="table-wrap section-gap"><table class="table compact" id="ruleWorkflowTable"></table></div>
+          </div>
+
+          <div class="section-gap">
+            <h3 class="card-title">Knowledge References (RAG)</h3>
+            <div class="chip-row">
+              <span class="chip" id="ruleKnowledgeUsedChip">RAG: --</span>
+              <span class="chip" id="ruleKnowledgeCountChip">Hits: --</span>
+            </div>
+            <div class="soft-block section-gap" id="ruleKnowledgeExplain" style="padding: 10px 12px; font-size: 13px;">
+              命中依据: --
+            </div>
+            <div class="table-wrap section-gap"><table class="table compact" id="ruleKnowledgeTable"></table></div>
+          </div>
+
+          <details class="details-wrap section-gap">
+            <summary>Raw Rule Output</summary>
+            <pre class="code" id="ruleRawOutput"></pre>
+          </details>
+        </div>
+      </article>
+
+<article class="card span-12" data-tilt>
+        <div class="card-header">
+          <h2 class="card-title">项目规则命中日志</h2>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap"><table class="table" id="ruleHitTable"></table></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../assets/gov_context.js?v=20260406a"></script>
+  <script>
+    const state = {
+      projectId: "",
+      status: {},
+      risk: {},
+      kpi: {},
+      anomaly: {},
+      fusion: {},
+      multimodal: [],
+      rule: {},
+      workflowPlan: {},
+      workflowOptions: [],
+      ruleWorkflowPreset: "",
+      closure: {},
+      ruleHits: [],
+      twin: {},
+      evidence: {},
+      graph: {},
+    };
+
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function safeNum(v, fallback = NaN) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function formatValue(v) {
+      if (v === null || v === undefined || v === "") return "--";
+      if (typeof v === "number") return Number.isInteger(v) ? String(v) : v.toFixed(2);
+      return String(v);
+    }
+
+    function formatPercent(v, digits = 1) {
+      const n = safeNum(v);
+      if (!Number.isFinite(n)) return "--";
+      const pct = n <= 1 ? n * 100 : n;
+      return `${pct.toFixed(digits)}%`;
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function delay(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function fetchJSON(url, options) {
+      try {
+        if (window.GOV && typeof window.GOV.fetchJSON === "function") {
+          return await window.GOV.fetchJSON(url, options);
+        }
+        const resp = await fetch(url, options);
+        if (!resp.ok) throw new Error(resp.statusText);
+        return await resp.json();
+      } catch {
+        return null;
+      }
+    }
+
+    function setChip(id, text, stateKey) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = "chip";
+      if (stateKey === "ok") el.classList.add("ok");
+      if (stateKey === "warn") el.classList.add("warn");
+      if (stateKey === "err") el.classList.add("err");
+      el.textContent = text;
+    }
+
+    function setStatus(id, text, stateKey) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = "status";
+      if (stateKey === "ok") el.classList.add("ok");
+      if (stateKey === "warn") el.classList.add("warn");
+      if (stateKey === "err") el.classList.add("err");
+      el.textContent = text || "";
+    }
+
+    function mapWorkflowToProjectType(profileId) {
+      const key = String(profileId || "").trim();
+      if (key === "infrastructure") return "infrastructure";
+      if (key === "operations") return "operations";
+      return "research";
+    }
+
+    function renderTable(tableId, headers, rows, keys) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      if (!rows || rows.length === 0) {
+        table.innerHTML = '<tbody><tr><td class="empty">暂无数据</td></tr></tbody>';
+        return;
+      }
+      table.innerHTML = `
+        <thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map((r) => `<tr>${keys.map((k) => `<td>${r[k] ?? ""}</td>`).join("")}</tr>`).join("")}</tbody>
+      `;
+    }
+
+    function toMeterPercent(key, value) {
+      const n = safeNum(value);
+      if (!Number.isFinite(n)) return 0;
+      const k = String(key || "");
+      if (k.includes("比例") || k.includes("占比") || k.includes("率") || (n >= 0 && n <= 1)) {
+        return clamp(n <= 1 ? n * 100 : n, 0, 100);
+      }
+      if (k.toLowerCase().includes("z")) return clamp(Math.abs(n) * 20, 0, 100);
+      if (n >= 0 && n <= 10) return clamp(n * 10, 0, 100);
+      return clamp(n, 0, 100);
+    }
+
+    function renderInsightList(targetId, data, emptyText) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const entries = Object.entries(data || {}).filter(([, v]) => v !== null && v !== undefined && v !== "");
+      if (!entries.length) {
+        el.innerHTML = `<li class="empty">${emptyText}</li>`;
+        return;
+      }
+      el.innerHTML = entries.map(([k, v]) => `
+        <li class="insight-item">
+          <div class="insight-key">${escapeHtml(k)}</div>
+          <div class="insight-value">${escapeHtml(formatValue(v))}</div>
+          <div class="insight-meter"><span data-meter="${toMeterPercent(k, v)}"></span></div>
+        </li>
+      `).join("");
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    function updateSummaryStrip() {
+      const root = document.getElementById("aiSummaryStrip");
+      if (!root) return;
+      const riskScore = safeNum(state.risk.score, 0);
+      const anomalyValues = Object.values(state.anomaly || {}).map((v) => safeNum(v)).filter((n) => Number.isFinite(n));
+      const anomalyPressure = anomalyValues.length ? Math.max(...anomalyValues.map((n) => (n <= 1 ? n * 100 : n))) : 0;
+      const fusionScore = safeNum(state.fusion.score, 0);
+      const mmCount = Array.isArray(state.multimodal) ? state.multimodal.length : 0;
+      const coverage = safeNum(state.evidence?.summary?.coverage_score, 0);
+      const graphRisk = safeNum(state.graph?.metrics?.graph_risk_score, 0);
+      const recId = state.twin?.recommended_id || "";
+      const recName = (Array.isArray(state.twin?.strategies) ? state.twin.strategies : []).find((x) => x?.id === recId)?.name || "--";
+
+      const cards = [
+        { label: "风险评分", value: riskScore.toFixed(1), note: `等级: ${state.risk.level || '--'}`, meter: riskScore },
+        { label: "异常压力", value: anomalyPressure.toFixed(1), note: "异常指标最大值", meter: anomalyPressure },
+        { label: "融合决策", value: state.fusion.decision || "--", note: `融合评分 ${fusionScore.toFixed(1)}`, meter: fusionScore * 10 },
+        { label: "证据摘要", value: String(mmCount), note: "多模态摘要条目", meter: clamp(mmCount * 12, 0, 100) },
+        { label: "核验覆盖分", value: coverage.toFixed(1), note: "证据链完整度", meter: coverage },
+        { label: "图谱风险分", value: graphRisk.toFixed(1), note: "子图结构风险评分", meter: graphRisk },
+        { label: "推荐策略", value: recName, note: recId ? `策略ID ${recId}` : "沙盘尚未推演", meter: clamp(coverage, 0, 100) },
+      ];
+
+      root.innerHTML = cards.map((card) => `
+        <div class="showcase-stat">
+          <div class="showcase-label">${escapeHtml(card.label)}</div>
+          <div class="showcase-value">${escapeHtml(card.value)}</div>
+          <div class="showcase-note">${escapeHtml(card.note)}</div>
+          <div class="metric-chart"><span data-meter="${clamp(card.meter, 0, 100)}"></span></div>
+        </div>
+      `).join("");
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    function renderClosure(data) {
+      state.closure = data || {};
+      const metricsRoot = document.getElementById("closureMetrics");
+      const risk = data?.risk || {};
+      const perf = data?.performance || {};
+      const rect = data?.rectification || {};
+
+      const items = [
+        ["项目总数", risk.total_projects ?? 0, clamp((Number(risk.total_projects || 0) / 30) * 100, 0, 100)],
+        ["高风险比例", `${((risk.high_risk_ratio || 0) * 100).toFixed(0)}%`, (risk.high_risk_ratio || 0) * 100],
+        ["平均异常分", (perf.avg_anomaly_score ?? 0).toFixed(1), perf.avg_anomaly_score || 0],
+        ["平均绩效分", (perf.avg_performance_score ?? 0).toFixed(1), perf.avg_performance_score || 0],
+        ["整改闭环率", `${((rect.close_rate || 0) * 100).toFixed(0)}%`, (rect.close_rate || 0) * 100],
+      ];
+
+      if (metricsRoot) {
+        metricsRoot.innerHTML = items.map(([label, value, meter]) => `
+          <div class="metric">
+            <div class="metric-label">${label}</div>
+            <div class="metric-value">${value}</div>
+            <div class="metric-chart"><span data-meter="${clamp(Number(meter || 0), 0, 100)}"></span></div>
+          </div>
+        `).join("");
+      }
+
+      const narrative = document.getElementById("closureNarrative");
+      const rows = data?.narrative || [];
+      if (narrative) {
+        narrative.innerHTML = rows.length ? rows.map((txt) => `<li>${escapeHtml(txt)}</li>`).join("") : '<li class="empty">暂无闭环摘要</li>';
+      }
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    function renderRisk(risk) {
+      const reasons = Array.isArray(risk?.reasons) ? risk.reasons : [];
+      const list = document.getElementById("riskFactorsList");
+      if (list) {
+        list.innerHTML = reasons.length
+          ? reasons.map((text, idx) => `
+              <div class="stack-item">
+                <div class="kv-key">风险因子 ${idx + 1}</div>
+                <div class="kv-value">${escapeHtml(text)}</div>
+              </div>
+            `).join("")
+          : '<div class="empty">暂无风险因子</div>';
+      }
+      document.getElementById("riskSummaryText").textContent = risk?.summary || "暂无风险摘要";
+      document.getElementById("riskRawOutput").textContent = JSON.stringify(risk || {}, null, 2);
+    }
+
+    function renderKpiAndAnomaly(kpi, anomaly, summary) {
+      renderInsightList("kpiInsightList", kpi, "暂无 KPI 数据");
+      renderInsightList("anomalyInsightList", anomaly, "暂无异常数据");
+      document.getElementById("kpiSummaryText").textContent = summary || kpi?.ai_summary || "暂无 KPI 总结。";
+      document.getElementById("kpiRawOutput").textContent = JSON.stringify({ kpi: kpi || {}, anomaly: anomaly || {}, summary: summary || "" }, null, 2);
+    }
+
+    function renderFusion(fusion) {
+      document.getElementById("fusionDecisionText").textContent = fusion?.decision || "--";
+      document.getElementById("fusionScoreText").textContent = fusion?.score !== undefined ? formatValue(fusion.score) : "--";
+      document.getElementById("fusionPrecedenceText").textContent = `规则优先级: ${fusion?.precedence || '--'}`;
+
+      const score = safeNum(fusion?.score, 0);
+      const meter = document.getElementById("fusionScoreMeter");
+      if (meter) meter.setAttribute("data-meter", clamp(score * 10, 0, 100));
+
+      const evidenceList = document.getElementById("fusionEvidenceList");
+      const evidence = Array.isArray(fusion?.evidence) ? fusion.evidence : [];
+      if (evidenceList) {
+        evidenceList.innerHTML = evidence.length
+          ? evidence.map((item, idx) => {
+              const source = item?.来源 || item?.source || `证据 ${idx + 1}`;
+              const metric = item?.指标 || item?.metric || "--";
+              const value = item?.值 || item?.value || "--";
+              const note = item?.说明 || item?.note || "";
+              return `
+                <li>
+                  <div class="toolbar">
+                    <strong>${escapeHtml(source)}</strong>
+                    <span>${escapeHtml(String(metric))}: ${escapeHtml(String(value))}</span>
+                  </div>
+                  <p class="caption" style="margin-top:6px;">${escapeHtml(note)}</p>
+                </li>
+              `;
+            }).join("")
+          : '<li class="empty">暂无融合证据</li>';
+      }
+
+      document.getElementById("fusionRawOutput").textContent = JSON.stringify(fusion || {}, null, 2);
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    function renderMultimodal(rows) {
+      const list = document.getElementById("mmSummaryList");
+      const data = Array.isArray(rows) ? rows : [];
+      if (!list) return;
+      list.innerHTML = data.length
+        ? data.map((text, idx) => `
+            <li>
+              <p class="timeline-title">摘要 ${idx + 1}</p>
+              <p class="timeline-text">${escapeHtml(text)}</p>
+            </li>
+          `).join("")
+        : '<li class="empty">暂无多模态摘要</li>';
+      document.getElementById("mmRawOutput").textContent = JSON.stringify(rows || [], null, 2);
+    }
+
+    function renderTwin(data) {
+      state.twin = data || {};
+      const baseline = data?.baseline || {};
+      const strategies = Array.isArray(data?.strategies) ? data.strategies : [];
+      const recommendedId = data?.recommended_id || "";
+      const recommended = strategies.find((s) => s?.id === recommendedId) || {};
+
+      const baseRoot = document.getElementById("twinBaselineMetrics");
+      if (baseRoot) {
+        const items = [
+          ["项目数", baseline.project_count ?? 0, clamp((Number(baseline.project_count || 0) / 30) * 100, 0, 100)],
+          ["预算总额", formatValue(baseline.total_budget), clamp((safeNum(baseline.total_budget, 0) / 100000) * 100, 0, 100)],
+          ["平均执行率", formatPercent(baseline.avg_execution_rate), clamp((safeNum(baseline.avg_execution_rate, 0) * 100), 0, 100)],
+          ["平均异常分", formatValue(baseline.avg_anomaly_score), clamp(safeNum(baseline.avg_anomaly_score, 0), 0, 100)],
+          ["平均绩效分", formatValue(baseline.avg_performance_score), clamp(safeNum(baseline.avg_performance_score, 0), 0, 100)],
+          ["闭环率", formatPercent(baseline.close_rate), clamp(safeNum(baseline.close_rate, 0) * 100, 0, 100)],
+        ];
+        baseRoot.innerHTML = items.map(([label, value, meter]) => `
+          <div class="metric">
+            <div class="metric-label">${label}</div>
+            <div class="metric-value">${value}</div>
+            <div class="metric-chart"><span data-meter="${meter}"></span></div>
+          </div>
+        `).join("");
+      }
+
+      const strategyRoot = document.getElementById("twinStrategyGrid");
+      if (strategyRoot) {
+        strategyRoot.innerHTML = strategies.length ? strategies.map((s, idx) => {
+          const m = s?.metrics || {};
+          const top = s?.id === recommendedId;
+          return `
+            <div class="showcase-stat">
+              <div class="showcase-label">${top ? "推荐" : "备选"}策略 ${idx + 1}</div>
+              <div class="showcase-value">${escapeHtml(s?.name || s?.id || "--")}</div>
+              <div class="showcase-note">评分 ${formatValue(s?.rank_score)} · 执行率 ${formatPercent(m.avg_execution_rate)}</div>
+              <div class="metric-chart"><span data-meter="${clamp((safeNum(s?.rank_score, 0) + 30), 0, 100)}"></span></div>
+            </div>
+          `;
+        }).join("") : '<div class="empty">暂无策略结果</div>';
+      }
+
+      const rows = strategies.map((s) => {
+        const m = s?.metrics || {};
+        return {
+          name: s?.name || s?.id || "--",
+          rank: formatValue(s?.rank_score),
+          budget: formatValue(m.total_budget),
+          budget_change: formatPercent(m.budget_change_pct),
+          exec: formatPercent(m.avg_execution_rate),
+          anomaly: formatValue(m.avg_anomaly_score),
+          perf: formatValue(m.avg_performance_score),
+          close: formatPercent(m.close_rate),
+          risk: m.high_risk_projects ?? 0,
+          note: s?.note || "",
+        };
+      });
+      renderTable(
+        "twinStrategyTable",
+        ["策略", "评分", "预算总额", "预算变动", "执行率", "异常分", "绩效分", "闭环率", "高风险项目", "说明"],
+        rows,
+        ["name", "rank", "budget", "budget_change", "exec", "anomaly", "perf", "close", "risk", "note"]
+      );
+
+      const scopeChip = document.getElementById("twinScopeChip");
+      if (scopeChip) {
+        scopeChip.textContent = `推荐策略: ${recommended?.name || "--"}`;
+      }
+      const statusChip = document.getElementById("twinStatusChip");
+      if (statusChip) {
+        statusChip.textContent = `推演状态: ${strategies.length ? "已完成" : "暂无数据"}`;
+      }
+      document.getElementById("twinRawOutput").textContent = JSON.stringify(data || {}, null, 2);
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    function renderEvidence(report) {
+      state.evidence = report || {};
+      const summary = report?.summary || {};
+      const rows = Array.isArray(report?.rows) ? report.rows : [];
+
+      const metricsRoot = document.getElementById("evidenceMetrics");
+      if (metricsRoot) {
+        const items = [
+          ["支出总数", summary.total_expenses ?? 0, clamp((safeNum(summary.total_expenses, 0) / 40) * 100, 0, 100)],
+          ["通过", summary.passed ?? 0, clamp((safeNum(summary.passed, 0) / Math.max(safeNum(summary.total_expenses, 1), 1)) * 100, 0, 100)],
+          ["预警", summary.warning ?? 0, clamp((safeNum(summary.warning, 0) / Math.max(safeNum(summary.total_expenses, 1), 1)) * 100, 0, 100)],
+          ["失败", summary.failed ?? 0, clamp((safeNum(summary.failed, 0) / Math.max(safeNum(summary.total_expenses, 1), 1)) * 100, 0, 100)],
+          ["覆盖分", formatValue(summary.coverage_score), clamp(safeNum(summary.coverage_score, 0), 0, 100)],
+        ];
+        metricsRoot.innerHTML = items.map(([label, value, meter]) => `
+          <div class="metric">
+            <div class="metric-label">${label}</div>
+            <div class="metric-value">${value}</div>
+            <div class="metric-chart"><span data-meter="${meter}"></span></div>
+          </div>
+        `).join("");
+      }
+
+      const narrative = document.getElementById("evidenceNarrative");
+      if (narrative) {
+        const lines = [
+          `核验覆盖分 ${formatValue(summary.coverage_score)}，通过 ${summary.passed ?? 0} / ${summary.total_expenses ?? 0}。`,
+          `预警 ${summary.warning ?? 0} 条，失败 ${summary.failed ?? 0} 条。`,
+          `可导出 JSON/CSV 作为答辩现场证据链核验报告。`,
+        ];
+        narrative.innerHTML = lines.map((line) => `<li>${escapeHtml(line)}</li>`).join("");
+      }
+
+      renderTable(
+        "evidenceTable",
+        ["支出ID", "项目ID", "金额", "日期", "收款方", "核验分", "状态", "问题"],
+        rows.map((r) => ({
+          expense_id: r.expense_id || "--",
+          project_id: r.project_id || "--",
+          amount: formatValue(r.amount),
+          expense_date: r.expense_date || "--",
+          payee: r.payee || "--",
+          verify_score: formatValue(r.verify_score),
+          status: r.status || "--",
+          issues: Array.isArray(r.issues) ? r.issues.join("；") : (r.issues || ""),
+        })),
+        ["expense_id", "project_id", "amount", "expense_date", "payee", "verify_score", "status", "issues"]
+      );
+      document.getElementById("evidenceRawOutput").textContent = JSON.stringify(report || {}, null, 2);
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    function graphStatusLabel(status) {
+      const s = String(status || "").toLowerCase();
+      if (s === "ok") return "正常";
+      if (s === "warn") return "预警";
+      if (s === "err") return "异常";
+      return "信息";
+    }
+
+    function renderGraphPanel(payload) {
+      state.graph = payload || {};
+      const metrics = payload?.metrics || {};
+      const paths = Array.isArray(payload?.paths) ? payload.paths : [];
+      const timeline = Array.isArray(payload?.timeline) ? payload.timeline : [];
+
+      const root = document.getElementById("graphRiskMetrics");
+      if (root) {
+        const items = [
+          ["图谱风险分", formatValue(metrics.graph_risk_score), safeNum(metrics.graph_risk_score, 0)],
+          ["结构完整度", formatValue(metrics.completeness_score), safeNum(metrics.completeness_score, 0)],
+          ["异常密度", formatValue(metrics.anomaly_density), safeNum(metrics.anomaly_density, 0)],
+          ["节点数", metrics.nodes_total ?? 0, clamp((safeNum(metrics.nodes_total, 0) / 80) * 100, 0, 100)],
+          ["关系数", metrics.edges_total ?? 0, clamp((safeNum(metrics.edges_total, 0) / 120) * 100, 0, 100)],
+        ];
+        root.innerHTML = items.map(([label, value, meter]) => `
+          <div class="metric">
+            <div class="metric-label">${label}</div>
+            <div class="metric-value">${value}</div>
+            <div class="metric-chart"><span data-meter="${clamp(safeNum(meter, 0), 0, 100)}"></span></div>
+          </div>
+        `).join("");
+      }
+
+      const list = document.getElementById("graphRiskPathList");
+      if (list) {
+        list.innerHTML = paths.length
+          ? paths.slice(0, 5).map((p) => `
+            <li>
+              <div class="toolbar">
+                <strong>${escapeHtml(p.title || "异常链路")}</strong>
+                <span class="chip">${graphStatusLabel(p.severity)}</span>
+              </div>
+              <p class="caption" style="margin-top:6px;">${escapeHtml(Array.isArray(p.path) ? p.path.join(" -> ") : "")}</p>
+              <p class="caption" style="margin-top:4px;">${escapeHtml(p.reason || "")}</p>
+            </li>
+          `).join("")
+          : '<li class="empty">暂无图谱解释路径</li>';
+      }
+
+      renderTable(
+        "graphRiskTimelineTable",
+        ["日期", "新增支出", "新增凭证", "新增证据", "规则命中", "风险信号"],
+        timeline.slice(-12).map((r) => ({
+          d: r.date || "--",
+          e: r.new_expenses ?? 0,
+          v: r.new_vouchers ?? 0,
+          m: r.new_evidence ?? 0,
+          h: r.rule_hits ?? 0,
+          s: `${formatValue(r.risk_signal)} (${graphStatusLabel(r.status)})`,
+        })),
+        ["d", "e", "v", "m", "h", "s"]
+      );
+      const raw = document.getElementById("graphRawOutput");
+      if (raw) raw.textContent = JSON.stringify(payload || {}, null, 2);
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    function normalizeSteps(rawSteps) {
+      const base = Array.isArray(rawSteps) ? rawSteps : [];
+      const lines = [];
+      base.forEach((item) => {
+        String(item || "").split(/\n+/).forEach((line) => {
+          const text = line.trim();
+          if (!text) return;
+          lines.push(text.replace(/^[-*]\s*/, ""));
+        });
+      });
+      return lines.slice(0, 24);
+    }
+
+    function renderSimpleList(id, values, emptyText, titlePrefix) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const rows = Array.isArray(values) ? values : [];
+      el.innerHTML = rows.length
+        ? rows.map((item, idx) => `
+            <li>
+              <strong>${escapeHtml(titlePrefix)} ${idx + 1}</strong>
+              <p class="caption" style="margin-top:6px;">${escapeHtml(item)}</p>
+            </li>
+          `).join("")
+        : `<li class="empty">${emptyText}</li>`;
+    }
+
+    function renderRuleAux(result, extra) {
+      const workflowPlan = extra?.workflow_plan || {};
+      state.workflowPlan = workflowPlan || {};
+
+      if (workflowPlan && Object.keys(workflowPlan).length) {
+        setChip(
+          "ruleWorkflowProfileChip",
+          `Profile: ${workflowPlan.profile_label || workflowPlan.profile_id || "--"}`,
+          "ok"
+        );
+        const th = workflowPlan.process_thresholds || {};
+        setChip(
+          "ruleWorkflowThresholdChip",
+          `SLA: notice>=${th.notice_min_days ?? "--"}d | feedback<=${th.feedback_max_days ?? "--"}d`,
+          "warn"
+        );
+
+        const controlsRoot = document.getElementById("ruleWorkflowControlMetrics");
+        if (controlsRoot) {
+          const required = Array.isArray(workflowPlan.required_controls) ? workflowPlan.required_controls : [];
+          const focus = Array.isArray(workflowPlan.ai_focus) ? workflowPlan.ai_focus : [];
+          const voucherReq = Array.isArray(workflowPlan.required_voucher_types) ? workflowPlan.required_voucher_types : [];
+          const mmReq = Array.isArray(workflowPlan.required_multimodal_types) ? workflowPlan.required_multimodal_types : [];
+          const items = [
+            ["Control Points", required.length, clamp((required.length / 8) * 100, 0, 100)],
+            ["AI Focus", focus.length, clamp((focus.length / 8) * 100, 0, 100)],
+            ["Voucher Requirements", voucherReq.length, clamp((voucherReq.length / 4) * 100, 0, 100)],
+            ["Multimodal Requirements", mmReq.length, clamp((mmReq.length / 4) * 100, 0, 100)],
+          ];
+          controlsRoot.innerHTML = items
+            .map(([label, value, meter]) => `
+              <article class="metric-card">
+                <p class="metric-label">${escapeHtml(label)}</p>
+                <p class="metric-value">${escapeHtml(String(value))}</p>
+                <div class="metric-chart"><span data-meter="${meter}"></span></div>
+              </article>
+            `)
+            .join("");
+        }
+
+        const stageRows = (workflowPlan.stage_plan || []).map((row) => ({
+          s: row.stage_label || row.stage || "--",
+          d: row.sla_days ?? "--",
+          n: (row.stage || "") === "closed" ? "Archive after closure" : "SLA-driven deadline control",
+        }));
+        renderTable("ruleWorkflowTable", ["Stage", "SLA(d)", "Notes"], stageRows, ["s", "d", "n"]);
+
+        const evidenceCheck = extra?.workflow_evidence_check || {};
+        const coverage = Number(evidenceCheck?.overall_coverage_score);
+        const eStatus = String(evidenceCheck?.status || "").toLowerCase();
+        const eState = eStatus === "ok" ? "ok" : (eStatus === "warn" ? "warn" : (eStatus ? "err" : undefined));
+        if (Number.isFinite(coverage)) {
+          setChip("ruleWorkflowEvidenceChip", `Evidence: ${coverage.toFixed(1)} (${eStatus || "--"})`, eState);
+        } else {
+          setChip("ruleWorkflowEvidenceChip", "Evidence: --");
+        }
+      } else {
+        setChip("ruleWorkflowProfileChip", "Profile: --");
+        setChip("ruleWorkflowThresholdChip", "SLA: --");
+        setChip("ruleWorkflowEvidenceChip", "Evidence: --");
+        const controlsRoot = document.getElementById("ruleWorkflowControlMetrics");
+        if (controlsRoot) {
+          controlsRoot.innerHTML = '<article class="metric-card"><p class="metric-label">No workflow profile</p><p class="metric-value">--</p></article>';
+        }
+        renderTable("ruleWorkflowTable", ["Stage", "SLA(d)", "Notes"], [], ["s", "d", "n"]);
+      }
+
+      const trace = Array.isArray(result?.knowledge_trace) ? result.knowledge_trace : [];
+      const knowledgeUsed = Boolean(result?.knowledge_used);
+      setChip("ruleKnowledgeUsedChip", `RAG: ${knowledgeUsed ? "Enabled" : "Not matched"}`, knowledgeUsed ? "ok" : "warn");
+      setChip("ruleKnowledgeCountChip", `Hits: ${trace.length}`, trace.length ? "ok" : "warn");
+      const explainEl = document.getElementById("ruleKnowledgeExplain");
+      if (explainEl) explainEl.textContent = `命中依据: ${result?.knowledge_explain || "--"}`;
+      const kRows = trace.map((row) => ({
+        id: row.id || "--",
+        t: row.title || "--",
+        src: row.source || "--",
+        score: row.score ?? "--",
+      }));
+      renderTable("ruleKnowledgeTable", ["ID", "Title", "Source", "Score"], kRows, ["id", "t", "src", "score"]);
+
+      if (window.__enterpriseRefresh) window.__enterpriseRefresh();
+    }
+
+    function renderRuleResult(result, extra) {
+      state.rule = result || {};
+      document.getElementById("ruleProblemText").textContent = result?.problem || "--";
+      document.getElementById("ruleSummaryText").textContent = result?.summary || result?.suggestion || "--";
+
+      const steps = normalizeSteps(result?.steps);
+      const stepEl = document.getElementById("ruleStepsList");
+      if (stepEl) {
+        stepEl.innerHTML = steps.length
+          ? steps.map((step) => `<li><p class="timeline-text">${escapeHtml(step)}</p></li>`).join("")
+          : '<li class="empty">暂无步骤</li>';
+      }
+
+      renderSimpleList("ruleRiskList", result?.risk_points, "暂无风险点。", "风险点");
+      renderSimpleList("ruleEvidenceList", result?.evidence, "暂无证据建议。", "证据");
+      const conf = Number(result?.rule_confidence_score);
+      const confLevel = String(result?.rule_confidence_level || "").toLowerCase();
+      const confState = confLevel === "high" ? "ok" : confLevel === "medium" ? "warn" : confLevel ? "err" : undefined;
+      if (Number.isFinite(conf)) {
+        setChip("ruleConfidenceChip", `Confidence: ${conf.toFixed(1)} (${confLevel || "--"})`, confState);
+      } else {
+        setChip("ruleConfidenceChip", "Confidence: --");
+      }
+      document.getElementById("ruleRawOutput").textContent = JSON.stringify({ result: result || {}, workflow_plan: extra?.workflow_plan || {} }, null, 2);
+
+      const traceRows = (result?.rule_trace?.hit_rules || []).map((r) => ({
+        id: r.rule_id || "--",
+        n: r.rule_name || "--",
+        s: r.severity || "--",
+        k: Array.isArray(r.matched_keywords) ? r.matched_keywords.join(",") : "--",
+      }));
+      renderTable("ruleTraceTable", ["规则ID", "名称", "级别", "命中关键词"], traceRows, ["id", "n", "s", "k"]);
+      renderRuleAux(result, extra);
+    }
+
+    async function loadProjectId() {
+      const data = await fetchJSON("/api/projects?limit=1");
+      const list = data?.projects || [];
+      const pid = list.length ? list[0].project_id : "";
+      state.projectId = pid;
+      document.getElementById("currentProjectId").textContent = pid || "暂无项目";
+      return pid;
+    }
+
+    async function loadWorkflowOptions() {
+      const select = document.getElementById("ruleWorkflowPresetSelect");
+      if (!select) return;
+      const data = await fetchJSON("/api/meta/options");
+      const options = Array.isArray(data?.workflow_profiles) ? data.workflow_profiles : [];
+      state.workflowOptions = options;
+      const current = state.ruleWorkflowPreset || "";
+      select.innerHTML = '<option value="">Auto Match (Project)</option>';
+      options.forEach((row) => {
+        const opt = document.createElement("option");
+        opt.value = String(row?.value || "").trim();
+        opt.textContent = String(row?.label || row?.value || "");
+        select.appendChild(opt);
+      });
+      if (current) select.value = current;
+      state.ruleWorkflowPreset = String(select.value || "");
+    }
+
+    async function refreshRuleWorkflowPlanPreview() {
+      const pid = state.projectId;
+      if (!pid) return;
+      const preset = String(state.ruleWorkflowPreset || "").trim();
+      const query = new URLSearchParams();
+      if (preset) query.set("profile_id", preset);
+      const suffix = query.toString() ? `?${query.toString()}` : "";
+      const data = await fetchJSON(`/api/workflow/evidence_check/${encodeURIComponent(pid)}${suffix}`);
+      const plan = data?.plan || {};
+      const evidenceCheck = data?.evidence_check || {};
+      if (plan && Object.keys(plan).length) {
+        state.workflowPlan = plan;
+        renderRuleAux(state.rule || {}, { workflow_plan: plan, workflow_evidence_check: evidenceCheck });
+      }
+    }
+
+    async function persistWorkflowTypeToProject() {
+      const pid = state.projectId;
+      if (!pid) {
+        setStatus("ruleWorkflowPersistStatus", "Select a project first", "warn");
+        return;
+      }
+      const chosen = String(state.ruleWorkflowPreset || "").trim();
+      const fallback = String(state.workflowPlan?.profile_id || "").trim();
+      const profileId = chosen || fallback;
+      if (!profileId) {
+        setStatus("ruleWorkflowPersistStatus", "Select workflow type first", "warn");
+        return;
+      }
+
+      const projectType = mapWorkflowToProjectType(profileId);
+      setStatus("ruleWorkflowPersistStatus", "Saving...", "warn");
+      const resp = await fetchJSON(`/api/projects/${encodeURIComponent(pid)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ project: { project_type: projectType } }),
+      });
+
+      if (!resp?.ok) {
+        setStatus("ruleWorkflowPersistStatus", "Save failed", "err");
+        return;
+      }
+
+      state.ruleWorkflowPreset = profileId;
+      const select = document.getElementById("ruleWorkflowPresetSelect");
+      if (select) select.value = profileId;
+      await refreshRuleWorkflowPlanPreview();
+      setStatus("ruleWorkflowPersistStatus", `Saved: ${profileId}`, "ok");
+    }
+
+    async function loadStatus() {
+      const data = await fetchJSON("/api/ai/status");
+      state.status = data || {};
+      document.getElementById("statusOutput").textContent = JSON.stringify(data || {}, null, 2);
+      const ruleModel = data?.rule_engine?.model || "--";
+      const mmModel = data?.vision_ai?.model || "--";
+      document.getElementById("aiModelChip").textContent = `规则模型: ${ruleModel} / 视觉: ${mmModel}`;
+      document.getElementById("ruleVersionChip").textContent = `规则库: ${data?.rule_library_version || '--'}`;
+
+      const selRule = document.getElementById("aiRuleProviderSelect");
+      const selMM = document.getElementById("aiMMProviderSelect");
+      if (selRule && data?.active_profiles?.rule) selRule.value = String(data.active_profiles.rule);
+      if (selMM && data?.active_profiles?.multimodal) selMM.value = String(data.active_profiles.multimodal);
+
+      const isOn = (v) => String(v || "").includes("启用") || String(v || "").toLowerCase().includes("enabled");
+      setChip("ruleEngineChip", `规则引擎: ${data?.rule_engine?.status || '--'}`, isOn(data?.rule_engine?.status) ? "ok" : "warn");
+      setChip("riskAiChip", `风险 AI: ${data?.risk_ai?.status || '--'}`, isOn(data?.risk_ai?.status) ? "ok" : "warn");
+      setChip("mmAiChip", `多模态 AI: ${data?.multimodal_ai?.status || '--'}`, isOn(data?.multimodal_ai?.status) ? "ok" : "warn");
+      setChip("visionAiChip", `视觉 AI: ${data?.vision_ai?.status || '--'}`, isOn(data?.vision_ai?.status) ? "ok" : "warn");
+    }
+
+    async function loadRisk(pid) {
+      const data = await fetchJSON(`/api/ai/risk/${encodeURIComponent(pid)}`);
+      state.risk = data?.risk || {};
+      renderRisk(state.risk);
+    }
+
+    async function loadKpi(pid) {
+      const data = await fetchJSON(`/api/ai/kpi/${encodeURIComponent(pid)}`);
+      state.kpi = data?.kpi || {};
+      state.anomaly = data?.anomaly || {};
+      renderKpiAndAnomaly(state.kpi, state.anomaly, data?.summary || "");
+    }
+
+    async function loadFusion(pid) {
+      const data = await fetchJSON(`/api/ai/fusion/${encodeURIComponent(pid)}`);
+      state.fusion = data?.fusion || {};
+      renderFusion(state.fusion);
+    }
+
+    async function loadMultimodal() {
+      const data = await fetchJSON("/api/multimodal/summary");
+      state.multimodal = data?.summary || [];
+      renderMultimodal(state.multimodal);
+    }
+
+    async function loadClosure() {
+      const data = await fetchJSON("/api/demo/closure");
+      renderClosure(data || {});
+    }
+
+    async function loadTwin(pid) {
+      const scoped = Boolean(document.getElementById("twinProjectScope")?.checked);
+      const qs = scoped && pid ? `?project_id=${encodeURIComponent(pid)}` : "";
+      const data = await fetchJSON(`/api/twin/scenario${qs}`);
+      renderTwin(data || {});
+    }
+
+    async function loadEvidence(pid) {
+      const scoped = Boolean(document.getElementById("evidenceProjectScope")?.checked);
+      const qs = scoped && pid ? `?project_id=${encodeURIComponent(pid)}` : "";
+      const data = await fetchJSON(`/api/evidence/verify${qs}`);
+      renderEvidence(data || {});
+    }
+
+    async function loadRuleHits(pid) {
+      const data = await fetchJSON(`/api/rules/hits?project_id=${encodeURIComponent(pid || "")}&limit=30`);
+      const rows = data?.hits || [];
+      state.ruleHits = rows;
+      renderTable(
+        "ruleHitTable",
+        ["时间", "规则ID", "规则名称", "级别", "问题"],
+        rows.map((r) => ({
+          t: r.created_at || "",
+          id: r.rule_id || "--",
+          n: r.rule_name || "--",
+          s: r.severity || "--",
+          q: String(r.question || "").slice(0, 28),
+        })),
+        ["t", "id", "n", "s", "q"]
+      );
+    }
+
+    async function loadGraph(pid) {
+      if (!pid) {
+        renderGraphPanel({});
+        return;
+      }
+      const data = await fetchJSON(`/api/graph/project/${encodeURIComponent(pid)}?days=30`);
+      renderGraphPanel(data || {});
+    }
+
+    async function runAnalysis() {
+      setChip("analysisJobChip", "任务: 提交中", "warn");
+      const started = await fetchJSON("/api/analysis/jobs/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ run_ai: true }),
+      });
+      const job = started?.job || {};
+      const jobId = job?.job_id || "";
+      if (!jobId) {
+        setChip("analysisJobChip", "任务: 提交失败", "err");
+        return false;
+      }
+
+      setChip(
+        "analysisJobChip",
+        started?.ok ? `任务: 已提交 ${String(jobId).slice(-6)}` : `任务: 复用中 ${String(jobId).slice(-6)}`,
+        "warn"
+      );
+
+      const timeoutMs = 15 * 60 * 1000;
+      const begin = Date.now();
+      while (Date.now() - begin < timeoutMs) {
+        const detail = await fetchJSON(`/api/analysis/jobs/${encodeURIComponent(jobId)}`);
+        const current = detail?.job || {};
+        const status = String(current?.status || "");
+        if (status === "queued") {
+          setChip("analysisJobChip", "任务: 排队中", "warn");
+        } else if (status === "running") {
+          const p = Number(current?.progress || 5);
+          setChip("analysisJobChip", `任务: 运行中 ${Math.max(1, Math.min(99, p))}%`, "warn");
+        } else if (status === "succeeded") {
+          setChip("analysisJobChip", "任务: 已完成", "ok");
+          return true;
+        } else if (status === "failed") {
+          setChip("analysisJobChip", "任务: 失败", "err");
+          return false;
+        }
+        await delay(2000);
+      }
+
+      setChip("analysisJobChip", "任务: 超时", "err");
+      return false;
+    }
+
+    async function refreshAll() {
+      const btn = document.getElementById("refreshAllBtn");
+      if (btn) btn.disabled = true;
+
+      await runAnalysis();
+      const pid = await loadProjectId();
+      if (pid) {
+        await Promise.all([loadRisk(pid), loadKpi(pid), loadFusion(pid), loadRuleHits(pid), loadGraph(pid), refreshRuleWorkflowPlanPreview()]);
+      }
+      await Promise.all([loadMultimodal(), loadStatus(), loadClosure(), loadTwin(pid), loadEvidence(pid)]);
+      updateSummaryStrip();
+      document.getElementById("aiLastRefresh").textContent = new Date().toLocaleString("zh-CN", { hour12: false });
+
+      if (btn) btn.disabled = false;
+    }
+
+    function exportEvidenceReport(fmt) {
+      const pid = state.projectId;
+      const scoped = Boolean(document.getElementById("evidenceProjectScope")?.checked);
+      const query = new URLSearchParams({ format: fmt || "json" });
+      if (scoped && pid) query.set("project_id", pid);
+      const link = document.createElement("a");
+      link.href = `/api/evidence/report/export?${query.toString()}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    async function askRule() {
+      const input = document.getElementById("ruleInput");
+      const question = input?.value?.trim() || "请给出治理建议";
+      const requireReview = Boolean(document.getElementById("ruleRequireReview")?.checked);
+      const status = document.getElementById("ruleStatus");
+      const reviewStatus = document.getElementById("ruleReviewStatus");
+      if (status) {
+        status.className = "status";
+        status.textContent = "规则生成中...";
+      }
+      if (reviewStatus) {
+        reviewStatus.className = "status";
+        reviewStatus.textContent = "";
+      }
+
+      const data = await fetchJSON("/api/rule_engine", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          project_id: state.projectId,
+          workflow_profile: state.ruleWorkflowPreset || "",
+          require_human_review: requireReview,
+        }),
+      });
+
+      renderRuleResult(data?.result || {}, data || {});
+      if (status) {
+        status.className = "status ok";
+        status.textContent = data?.result ? `规则建议已更新（命中 ${data?.hits_logged ?? 0} 条）。` : "未获得规则结果。";
+      }
+      if (reviewStatus) {
+        const taskId = data?.review_task?.review_id;
+        if (taskId) {
+          reviewStatus.className = "status warn";
+          reviewStatus.textContent = `人工复核任务已创建：${taskId}`;
+        } else if (requireReview) {
+          reviewStatus.className = "status";
+          reviewStatus.textContent = "未创建人工复核任务。";
+        }
+      }
+      if (state.projectId) await loadRuleHits(state.projectId);
+    }
+
+    function bindEvents() {
+      document.getElementById("refreshAllBtn")?.addEventListener("click", refreshAll);
+      document.getElementById("scrollRuleBtn")?.addEventListener("click", () => {
+        document.getElementById("ruleCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      document.getElementById("aiProviderApplyBtn")?.addEventListener("click", async () => {
+        const selRule = document.getElementById("aiRuleProviderSelect");
+        const selMM = document.getElementById("aiMMProviderSelect");
+        const ruleProfile = String(selRule?.value || "zhipu").trim();
+        const mmProfile = String(selMM?.value || "nvidia").trim();
+        const btn = document.getElementById("aiProviderApplyBtn");
+        if (btn) btn.disabled = true;
+        setChip("analysisJobChip", `任务: 应用切换`, "warn");
+        await fetchJSON("/api/ai/providers/switch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rule_profile: ruleProfile, multimodal_profile: mmProfile }),
+        });
+        await loadStatus();
+        setChip("analysisJobChip", "任务: 空闲", "ok");
+        if (btn) btn.disabled = false;
+      });
+      document.getElementById("twinRefreshBtn")?.addEventListener("click", async () => {
+        await loadTwin(state.projectId);
+        updateSummaryStrip();
+      });
+      document.getElementById("evidenceRefreshBtn")?.addEventListener("click", async () => {
+        await loadEvidence(state.projectId);
+        updateSummaryStrip();
+      });
+      document.getElementById("twinProjectScope")?.addEventListener("change", async () => {
+        await loadTwin(state.projectId);
+        updateSummaryStrip();
+      });
+      document.getElementById("evidenceProjectScope")?.addEventListener("change", async () => {
+        await loadEvidence(state.projectId);
+        updateSummaryStrip();
+      });
+      document.getElementById("evidenceExportJsonBtn")?.addEventListener("click", () => exportEvidenceReport("json"));
+      document.getElementById("evidenceExportCsvBtn")?.addEventListener("click", () => exportEvidenceReport("csv"));
+      document.getElementById("ruleBtn")?.addEventListener("click", askRule);
+      document.getElementById("ruleWorkflowPresetSelect")?.addEventListener("change", async (e) => {
+        state.ruleWorkflowPreset = String(e?.target?.value || "").trim();
+        await refreshRuleWorkflowPlanPreview();
+      });
+      document.getElementById("ruleWorkflowPersistBtn")?.addEventListener("click", persistWorkflowTypeToProject);
+      document.querySelectorAll("#rulePresets [data-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const q = btn.getAttribute("data-q") || "";
+          const input = document.getElementById("ruleInput");
+          if (input) input.value = q;
+        });
+      });
+    }
+
+    async function init() {
+      bindEvents();
+      await loadWorkflowOptions();
+      await refreshAll();
+    }
+
+    init();
+  </script>
+  <script src="../assets/enterprise.js?v=20260215a"></script>
+</body>
+</html>
+

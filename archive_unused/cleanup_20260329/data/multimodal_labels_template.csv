@@ -1,0 +1,3 @@
+sample_id,evidence_id,expense_id,project_id,file_path,modality,scene_label,people_count,keywords,transcript_gt,quality_tag
+S0001,MM202602150001,E202602150001,P202602150001,data/uploads/E202602150001/photo_01.jpg,image,meeting_room,6,"预算;报销;会议",,ok
+S0002,MM202602150002,E202602150002,P202602150001,data/uploads/E202602150002/audio_01.wav,audio,,, "整改;审计;凭证","今天讨论了整改计划和凭证补齐安排。",warn

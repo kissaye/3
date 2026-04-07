@@ -1,0 +1,151 @@
+[
+  {
+    "table": "budget_total",
+    "row_count": 0,
+    "quality_score": 90.0,
+    "issues": [],
+    "profile": {
+      "rows": 0,
+      "columns": 9,
+      "null_ratio": {},
+      "distinct_count": {},
+      "numeric_stats": {},
+      "date_stats": {}
+    },
+    "created_at": "2026-02-15 17:09:24",
+    "source": "budget_total_csv"
+  },
+  {
+    "table": "budget_item",
+    "row_count": 35,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 35,
+      "columns": 7,
+      "null_ratio": {
+        "budget_item_id": 0.0,
+        "budget_id": 0.0,
+        "cost_category": 0.0,
+        "base_amount": 0.0,
+        "approved_amount": 0.0,
+        "calc_formula": 0.0,
+        "data_source": 0.0
+      },
+      "distinct_count": {
+        "budget_item_id": 35,
+        "budget_id": 7,
+        "cost_category": 5,
+        "base_amount": 9,
+        "approved_amount": 9,
+        "calc_formula": 1,
+        "data_source": 1
+      },
+      "numeric_stats": {
+        "base_amount": {
+          "min": 0.0,
+          "max": 5600.0,
+          "mean": 833.4
+        },
+        "approved_amount": {
+          "min": 0.0,
+          "max": 5600.0,
+          "mean": 833.4
+        }
+      },
+      "date_stats": {}
+    },
+    "created_at": "2026-02-15 17:09:24",
+    "source": "budget_item_csv"
+  },
+  {
+    "table": "expense_detail",
+    "row_count": 0,
+    "quality_score": 90.0,
+    "issues": [],
+    "profile": {
+      "rows": 0,
+      "columns": 10,
+      "null_ratio": {},
+      "distinct_count": {},
+      "numeric_stats": {},
+      "date_stats": {}
+    },
+    "created_at": "2026-02-15 17:09:24",
+    "source": "expense_detail_csv"
+  },
+  {
+    "table": "voucher",
+    "row_count": 4,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 4,
+      "columns": 12,
+      "null_ratio": {
+        "voucher_id": 0.0,
+        "expense_id": 0.0,
+        "voucher_type": 0.0,
+        "file_hash": 0.0,
+        "file_path": 0.0,
+        "issue_date": 0.0,
+        "amount": 0.0,
+        "ai_raw": 0.75,
+        "ai_items": 0.75,
+        "ai_total": 0.75,
+        "ai_reasonable": 0.75,
+        "ai_reason": 0.75
+      },
+      "distinct_count": {
+        "voucher_id": 4,
+        "expense_id": 2,
+        "voucher_type": 1,
+        "file_hash": 2,
+        "file_path": 2,
+        "issue_date": 2,
+        "amount": 1,
+        "ai_raw": 1,
+        "ai_items": 1,
+        "ai_total": 1,
+        "ai_reasonable": 1,
+        "ai_reason": 1
+      },
+      "numeric_stats": {
+        "amount": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        },
+        "ai_total": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0
+        }
+      },
+      "date_stats": {
+        "issue_date": {
+          "min": "2026-02-04",
+          "max": "2026-02-07"
+        }
+      }
+    },
+    "created_at": "2026-02-15 17:09:24",
+    "source": "voucher_csv"
+  },
+  {
+    "table": "multimodal_evidence",
+    "row_count": 0,
+    "quality_score": 90.0,
+    "issues": [],
+    "profile": {
+      "rows": 0,
+      "columns": 7,
+      "null_ratio": {},
+      "distinct_count": {},
+      "numeric_stats": {},
+      "date_stats": {}
+    },
+    "created_at": "2026-02-15 17:09:24",
+    "source": "multimodal_csv"
+  }
+]

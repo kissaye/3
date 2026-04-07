@@ -1,0 +1,3 @@
+﻿adjust_id,project_id,budget_id,prev_approved_budget,delta_budget,new_approved_budget,adjustment_ratio,adjust_reason,approval_note,approved_by,approved_role,created_at
+ADJ20260407153019162981,P20260407152129218871,B20260407152129222871,25000.0,1500.0,26500.0,0.06,??????,??????????,A01,auditor,2026-04-07 15:30:19
+ADJ20260407153126101340,P20260407152129218871,B20260407152129222871,26500.0,-500.0,26000.0,0.04,????,???????,A01,auditor,2026-04-07 15:31:26

@@ -1,0 +1,14 @@
+# Few-shot examples for invoice recognition from voucher images.
+examples:
+  - title: 增值税电子普通发票
+    user_hint: "电子发票截图/拍照"
+    output_json:
+      items:
+        - name: "办公用品"
+          qty: 1
+          unit_price: 120.0
+      total: 120.0
+      currency: "CNY"
+      reasonable: "unknown"
+      reason: "需结合项目预算科目与审批链判断合理性。"
+

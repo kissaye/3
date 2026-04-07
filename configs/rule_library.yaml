@@ -1,0 +1,185 @@
+﻿version: v1.2.0
+updated_at: '2026-03-04 23:10:00'
+updated_by: system
+rules:
+- rule_id: R_EXECUTION_DEVIATION
+  name: 执行率偏离预警
+  enabled: true
+  severity: medium
+  keywords:
+  - 执行率
+  - 偏离
+  - 超支
+  - 预算不足
+  - 预算超支
+  steps:
+  - 核对预算与执行率
+  - 核验近期支出峰值
+  - 输出整改计划与复核节点
+  risk_points:
+  - 预算偏离
+  - 超支风险
+  evidence:
+  - budget_total
+  - budget_item
+  - expense_detail
+  - execution_rate
+  suggestion: 触发预算复核，并将异常分项纳入整改工单。
+- rule_id: R_VOUCHER_INTEGRITY
+  name: 凭证完整性核验
+  enabled: true
+  severity: high
+  keywords:
+  - 凭证
+  - 发票
+  - 缺失
+  - 票据
+  - 报销
+  steps:
+  - 统计缺失率
+  - 关联审批链
+  - 补证后再发起结项
+  risk_points:
+  - 凭证缺失
+  - 审批链断裂
+  evidence:
+  - voucher
+  - expense_detail
+  - audit_hash
+  suggestion: 缺失凭证项需先整改后复核。
+- rule_id: R_MULTIMODAL_CONSISTENCY
+  name: 多模态一致性核验
+  enabled: true
+  severity: medium
+  keywords:
+  - 多模态
+  - 图片
+  - 音频
+  - 会议
+  - 证据
+  steps:
+  - 校验证据覆盖
+  - 提取关键词比对主题
+  - 记录核验结论
+  risk_points:
+  - 活动证据不足
+  - 证据与支出不一致
+  evidence:
+  - multimodal_evidence
+  - evidence_structured
+  - expense_detail
+  suggestion: 补充现场证据并形成结构化条目。
+- rule_id: R_EXECUTION_PROGRESS_MISMATCH
+  name: 执行率与进度偏离
+  enabled: true
+  severity: high
+  keywords:
+  - 执行进度
+  - 项目周期
+  - 滞后
+  - 突击花钱
+  - 偏差20
+  steps:
+  - 计算时间进度
+  - 比对执行率与进度偏差
+  - 触发阶段预警
+  risk_points:
+  - 执行期>=75%且执行率<30%
+  - 执行期<50%且执行率>90%
+  - 偏差>20个百分点
+  evidence:
+  - projects
+  - budget_total
+  - expense_detail
+  - execution_rate
+  suggestion: 要求提交阶段说明，必要时冻结非必要支出。
+- rule_id: R_AMOUNT_APPROVAL_TIER
+  name: 分级审批金额阈值
+  enabled: true
+  severity: high
+  keywords:
+  - 50万
+  - 100万
+  - 分级审批
+  - 审批权限
+  - 升级审批
+  steps:
+  - 按单笔金额匹配审批层级
+  - 校验提交角色
+  - 不满足时写入升级备注
+  risk_points:
+  - 50-100万元未升级审批
+  - '>=100万元缺少校级审批'
+  evidence:
+  - expense_detail
+  - project_approval_note
+  - audit_case
+  suggestion: 触发升级审批流程并进入跟踪。
+- rule_id: R_COST_CATEGORY_REDLINE
+  name: 支出科目红线规则
+  enabled: true
+  severity: medium
+  keywords:
+  - 设备费
+  - 差旅费
+  - 劳务费
+  - 合作费
+  - 红线
+  steps:
+  - 按科目核验合规性
+  - 命中红线自动打标
+  - 输出科目整改清单
+  risk_points:
+  - 与任务书无关支出
+  - 虚构会议/差旅
+  - 无资质外协
+  evidence:
+  - expense_detail
+  - voucher
+  - multimodal_evidence
+  - evidence_structured
+  suggestion: 未完成整改前不得关闭案例。
+- rule_id: R_DYNAMIC_SIGMA_ANOMALY
+  name: 动态波动阈值
+  enabled: true
+  severity: medium
+  keywords:
+  - sigma
+  - 动态阈值
+  - 月度支出
+  - 波动
+  steps:
+  - 按月聚合支出
+  - 计算均值与标准差
+  - 识别2σ/3σ异常
+  risk_points:
+  - 月支出>均值+3σ
+  - 月支出>均值+2σ
+  evidence:
+  - expense_detail
+  - execution_rate
+  suggestion: 要求补充阶段说明并执行复核。
+- rule_id: R_CHAIN_INTEGRITY
+  name: 存证链完整性
+  enabled: true
+  severity: high
+  keywords:
+  - 链路
+  - 哈希
+  - 篡改
+  - 区块
+  - 完整性
+  steps:
+  - 重算区块哈希
+  - 校验高度连续
+  - 失败时禁止结项
+  risk_points:
+  - 前向哈希不一致
+  - 区块哈希不一致
+  - 缺失链事件
+  evidence:
+  - audit_hash
+  - audit_chain_event
+  - voucher
+  - multimodal_evidence
+  suggestion: 链路失败时自动进入整改工单。

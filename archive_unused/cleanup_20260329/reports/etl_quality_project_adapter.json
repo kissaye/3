@@ -1,0 +1,9 @@
+[
+  {
+    "table": "projects",
+    "rows": 0,
+    "passed": true,
+    "issues": [],
+    "source": "projects_csv"
+  }
+]

@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local secrets (never commit)
+.env
+.env.local
+configs/.env.local
+
+# Local runtime data
+data/uploads/
+data/app.db
+

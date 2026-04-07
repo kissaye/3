@@ -1,0 +1,84 @@
+﻿version: v1.2.0
+updated_at: '2026-03-04 23:10:00'
+updated_by: system
+approval_thresholds:
+- min_amount: 0
+  max_amount: 500000
+  required_role: owner
+  required_role_label: 项目负责人审批
+  source: 高校制度对照
+- min_amount: 500000
+  max_amount: 1000000
+  required_role: dean
+  required_role_label: 院系负责人审批
+  source: 高校制度对照
+- min_amount: 1000000
+  max_amount: null
+  required_role: auditor
+  required_role_label: 校级审批
+  source: 高校制度对照
+process_rules:
+- rule: 审计通知书提前送达
+  threshold: '>=3个工作日'
+  source: 华中科技大学/西南大学
+- rule: 审计报告征求意见反馈
+  threshold: <=10个工作日
+  source: 华中科技大学/西南大学
+- rule: 结题决算审签提前报送
+  threshold: '>=10个工作日'
+  source: 华中科技大学
+expense_rules:
+- cost_category: equipment
+  cost_category_label: 设备费
+  audit_focus: 任务书相关、采购验收、凭证齐全
+  redline: 未验收报销/虚构采购
+- cost_category: office
+  cost_category_label: 材料/耗材
+  audit_focus: 入库领用记录、与课题相关
+  redline: 生活用品列支
+- cost_category: manual
+  cost_category_label: 测试加工/合作/其他
+  audit_focus: 合同、资质、成果支撑
+  redline: 无资质外协/虚假合同
+- cost_category: personnel
+  cost_category_label: 劳务/专家费
+  audit_focus: 对象合规、银行转账、工作量证明
+  redline: 在职违规领劳务/冒名套取
+- cost_category: travel
+  cost_category_label: 差旅/会议费
+  audit_focus: 人员真实性、标准合规、会议证据链
+  redline: 虚构差旅/会议
+- cost_category: meeting
+  cost_category_label: 会议活动费
+  audit_focus: 参会真实性、议程一致性、证据链完整
+  redline: 虚构会议、重复报销
+algorithm_thresholds:
+- metric: 执行期>=75% 且执行率<30%
+  level: red
+  note: 严重滞后
+- metric: 执行期<50% 且执行率>90%
+  level: red
+  note: 突击花钱
+- metric: '|执行率-时间进度|>20个百分点'
+  level: yellow
+  note: 进度偏离
+- metric: '|实际-预算|/预算>=30%'
+  level: red
+  note: 预算重大偏离
+- metric: '|实际-预算|/预算>=15%'
+  level: yellow
+  note: 预算一般偏离
+- metric: 设备费执行率>110%
+  level: red
+  note: 设备从严控制
+- metric: 当月支出>均值+3σ
+  level: red
+  note: 小概率异常波动
+- metric: 当月支出>均值+2σ
+  level: yellow
+  note: 波动预警
+university_cases:
+- 西北大学：50万/100万分级审批
+- 华中科技大学：审计通知3日、反馈10日
+- 西南大学：科研审计协同与程序化
+- 浙江大学：风险指标库与前置预警

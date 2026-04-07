@@ -1,0 +1,4 @@
+﻿stat_id,project_id,cost_category,period_type,period_start,period_end,budget_amount,valid_expense,execution_rate,status,anomaly_reason
+ER::P20260407152129218871::equipment,P20260407152129218871,equipment,project,,,20800.0,0.0,0.0,warning,budget_deviation_red
+ER::P20260407152129218871::travel,P20260407152129218871,travel,project,,,5200.0,880.0,0.1692,warning,budget_deviation_red
+ER::P20260407152129218871::overall,P20260407152129218871,overall,project,,,26000.0,880.0,0.0338,warning,budget_deviation_red;late_stage_lagging;progress_execution_gap

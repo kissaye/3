@@ -1,0 +1,73 @@
+[
+  {
+    "table": "projects",
+    "rows": 30,
+    "passed": false,
+    "issues": [
+      {
+        "level": "error",
+        "message": "missing required columns: risk_score, risk_reason, ai_summary, note"
+      }
+    ],
+    "source": "projects_csv"
+  },
+  {
+    "table": "budget_total",
+    "rows": 30,
+    "passed": true,
+    "issues": [],
+    "source": "budget_total_csv"
+  },
+  {
+    "table": "budget_item",
+    "rows": 150,
+    "passed": true,
+    "issues": [],
+    "source": "budget_item_csv"
+  },
+  {
+    "table": "expense_detail",
+    "rows": 500,
+    "passed": true,
+    "issues": [],
+    "source": "expense_detail_csv"
+  },
+  {
+    "table": "voucher",
+    "rows": 500,
+    "passed": false,
+    "issues": [
+      {
+        "level": "error",
+        "message": "missing required columns: ai_raw, ai_items, ai_total, ai_reasonable, ai_reason"
+      }
+    ],
+    "source": "voucher_csv"
+  },
+  {
+    "table": "multimodal_evidence",
+    "rows": 171,
+    "passed": false,
+    "issues": [
+      {
+        "level": "error",
+        "message": "missing required columns: ai_summary"
+      }
+    ],
+    "source": "multimodal_csv"
+  },
+  {
+    "table": "audit_hash",
+    "rows": 397,
+    "passed": true,
+    "issues": [],
+    "source": "audit_hash_csv"
+  },
+  {
+    "table": "execution_rate",
+    "rows": 180,
+    "passed": true,
+    "issues": [],
+    "source": "execution_rate_csv"
+  }
+]

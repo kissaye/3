@@ -1,0 +1,115 @@
+﻿structured_id,evidence_id,expense_id,project_id,evidence_type,scene_label,people_count,transcript,keywords_json,confidence,source,created_at
+STFC0000001,MMFC0000001,EFC0000001,DV2026001,image,travel_site,13,,"[""travel_site"", ""讨论""]",0.8587,generated_fullchain_v2,2026-10-24 09:35:21
+STFC0000002,MMFC0000002,EFC0000001,DV2026001,image,classroom,12,,"[""classroom"", ""验收""]",0.8472,generated_fullchain_v2,2026-10-21 08:35:21
+STFC0000003,MMFC0000003,EFC0000002,DV2026001,image,classroom,11,,"[""classroom"", ""讨论""]",0.9556,generated_fullchain_v2,2026-08-21 16:34:46
+STFC0000004,MMFC0000004,EFC0000002,DV2026001,image,travel_site,33,,"[""travel_site"", ""验收""]",0.8111,generated_fullchain_v2,2026-08-17 13:34:46
+STFC0000005,MMFC0000005,EFC0000003,DV2026001,audio,,,讨论报销进度和审计复核节点。,"[""审计"", ""预算""]",0.7418,generated_fullchain_v2,2026-10-27 11:31:33
+STFC0000006,MMFC0000006,EFC0000004,DV2026001,audio,,,讨论报销进度和审计复核节点。,"[""报销"", ""核验""]",0.8202,generated_fullchain_v2,2026-06-03 06:10:53
+STFC0000007,MMFC0000007,EFC0000005,DV2026001,image,office,3,,"[""office"", ""评审""]",0.7627,generated_fullchain_v2,2026-10-07 15:57:12
+STFC0000008,MMFC0000008,EFC0000005,DV2026001,audio,,,说明阶段性成果与差旅安排。,"[""审计"", ""执行""]",0.6905,generated_fullchain_v2,2026-10-10 00:57:12
+STFC0000009,MMFC0000009,EFC0000006,DV2026001,audio,,,讨论报销进度和审计复核节点。,"[""采购"", ""核验""]",0.7604,generated_fullchain_v2,2026-01-25 17:25:08
+STFC0000010,MMFC0000010,EFC0000011,DV2026002,image,office,3,,"[""office"", ""活动""]",0.6729,generated_fullchain_v2,2026-09-28 11:14:08
+STFC0000011,MMFC0000011,EFC0000011,DV2026002,image,meeting_room,17,,"[""meeting_room"", ""验收""]",0.8875,generated_fullchain_v2,2026-09-28 15:14:08
+STFC0000012,MMFC0000012,EFC0000013,DV2026003,audio,,,说明阶段性成果与差旅安排。,"[""采购"", ""核验""]",0.7454,generated_fullchain_v2,2026-03-30 03:16:38
+STFC0000013,MMFC0000013,EFC0000014,DV2026003,image,lab,22,,"[""lab"", ""验收""]",0.7314,generated_fullchain_v2,2026-03-03 21:11:53
+STFC0000014,MMFC0000014,EFC0000015,DV2026003,text,,,,"[""风险说明""]",0.649,generated_fullchain_v2,2026-07-12 12:00:44
+STFC0000015,MMFC0000015,EFC0000016,DV2026003,image,meeting_room,13,,"[""meeting_room"", ""活动""]",0.8299,generated_fullchain_v2,2026-05-10 10:47:44
+STFC0000016,MMFC0000016,EFC0000017,DV2026003,image,lab,23,,"[""lab"", ""评审""]",0.6527,generated_fullchain_v2,2026-06-22 01:43:26
+STFC0000017,MMFC0000017,EFC0000017,DV2026003,audio,,,说明阶段性成果与差旅安排。,"[""整改"", ""预算""]",0.6456,generated_fullchain_v2,2026-06-24 08:43:26
+STFC0000018,MMFC0000018,EFC0000018,DV2026003,audio,,,会议确认采购执行与预算调整计划。,"[""整改"", ""核验""]",0.6919,generated_fullchain_v2,2026-05-20 05:54:05
+STFC0000019,MMFC0000019,EFC0000019,DV2026003,image,lab,21,,"[""lab"", ""验收""]",0.7184,generated_fullchain_v2,2026-05-24 15:43:56
+STFC0000020,MMFC0000020,EFC0000019,DV2026003,audio,,,说明阶段性成果与差旅安排。,"[""采购"", ""预算""]",0.7729,generated_fullchain_v2,2026-05-25 08:43:56
+STFC0000021,MMFC0000021,EFC0000021,DV2026004,image,office,17,,"[""office"", ""活动""]",0.6508,generated_fullchain_v2,2025-04-25 02:00:00
+STFC0000022,MMFC0000022,EFC0000022,DV2026004,image,meeting_room,11,,"[""meeting_room"", ""评审""]",0.5067,generated_fullchain_v2,2025-12-11 10:19:08
+STFC0000023,MMFC0000023,EFC0000023,DV2026004,image,office,10,,"[""office"", ""讨论""]",0.6257,generated_fullchain_v2,2026-03-10 09:45:58
+STFC0000024,MMFC0000024,EFC0000028,DV2026004,text,,,,"[""项目总结""]",0.5938,generated_fullchain_v2,2025-07-15 02:25:51
+STFC0000025,MMFC0000025,EFC0000030,DV2026005,image,travel_site,27,,"[""travel_site"", ""讨论""]",0.7666,generated_fullchain_v2,2025-12-31 02:41:10
+STFC0000026,MMFC0000026,EFC0000033,DV2026005,audio,,,说明阶段性成果与差旅安排。,"[""整改"", ""执行""]",0.6777,generated_fullchain_v2,2025-12-26 11:24:12
+STFC0000027,MMFC0000027,EFC0000033,DV2026005,audio,,,讨论报销进度和审计复核节点。,"[""审计"", ""执行""]",0.6978,generated_fullchain_v2,2025-12-28 02:24:12
+STFC0000028,MMFC0000028,EFC0000034,DV2026006,image,classroom,23,,"[""classroom"", ""验收""]",0.6332,generated_fullchain_v2,2026-11-25 14:56:21
+STFC0000029,MMFC0000029,EFC0000034,DV2026006,text,,,,"[""风险说明""]",0.8052,generated_fullchain_v2,2026-11-21 19:56:21
+STFC0000030,MMFC0000030,EFC0000035,DV2026006,audio,,,讨论报销进度和审计复核节点。,"[""审计"", ""预算""]",0.99,generated_fullchain_v2,2026-02-12 06:45:29
+STFC0000031,MMFC0000031,EFC0000035,DV2026006,audio,,,会议确认采购执行与预算调整计划。,"[""整改"", ""核验""]",0.6911,generated_fullchain_v2,2026-02-11 23:45:29
+STFC0000032,MMFC0000032,EFC0000037,DV2026006,image,classroom,24,,"[""classroom"", ""评审""]",0.9523,generated_fullchain_v2,2026-11-03 04:42:15
+STFC0000033,MMFC0000033,EFC0000039,DV2026007,text,,,,"[""凭证说明""]",0.4668,generated_fullchain_v2,2026-04-17 19:00:00
+STFC0000034,MMFC0000034,EFC0000040,DV2026007,audio,,,会议确认采购执行与预算调整计划。,"[""整改"", ""核验""]",0.6063,generated_fullchain_v2,2026-04-14 17:00:00
+STFC0000035,MMFC0000035,EFC0000040,DV2026007,text,,,,"[""阶段报告""]",0.5743,generated_fullchain_v2,2026-04-11 08:00:00
+STFC0000036,MMFC0000036,EFC0000041,DV2026007,image,office,9,,"[""office"", ""评审""]",0.5931,generated_fullchain_v2,2026-01-29 06:46:30
+STFC0000037,MMFC0000037,EFC0000043,DV2026007,image,classroom,4,,"[""classroom"", ""活动""]",0.5034,generated_fullchain_v2,2026-02-02 13:38:22
+STFC0000038,MMFC0000038,EFC0000044,DV2026007,image,lab,19,,"[""lab"", ""讨论""]",0.6586,generated_fullchain_v2,2026-04-24 04:24:02
+STFC0000039,MMFC0000039,EFC0000046,DV2026007,image,office,24,,"[""office"", ""活动""]",0.35,generated_fullchain_v2,2026-05-10 02:50:24
+STFC0000040,MMFC0000040,EFC0000047,DV2026008,image,office,5,,"[""office"", ""评审""]",0.8426,generated_fullchain_v2,2025-08-23 23:52:26
+STFC0000041,MMFC0000041,EFC0000047,DV2026008,image,office,16,,"[""office"", ""评审""]",0.9015,generated_fullchain_v2,2025-08-21 18:52:26
+STFC0000042,MMFC0000042,EFC0000048,DV2026008,text,,,,"[""凭证说明""]",0.8564,generated_fullchain_v2,2025-09-14 23:14:28
+STFC0000043,MMFC0000043,EFC0000048,DV2026008,image,meeting_room,27,,"[""meeting_room"", ""评审""]",0.7544,generated_fullchain_v2,2025-09-15 12:14:28
+STFC0000044,MMFC0000044,EFC0000049,DV2026008,image,meeting_room,33,,"[""meeting_room"", ""活动""]",0.77,generated_fullchain_v2,2025-07-28 16:09:33
+STFC0000045,MMFC0000045,EFC0000050,DV2026008,image,travel_site,12,,"[""travel_site"", ""评审""]",0.9701,generated_fullchain_v2,2025-11-15 05:51:43
+STFC0000046,MMFC0000046,EFC0000051,DV2026008,text,,,,"[""阶段报告""]",0.6527,generated_fullchain_v2,2025-08-20 21:58:40
+STFC0000047,MMFC0000047,EFC0000052,DV2026008,image,travel_site,12,,"[""travel_site"", ""评审""]",0.7915,generated_fullchain_v2,2025-09-05 09:34:40
+STFC0000048,MMFC0000048,EFC0000052,DV2026008,image,office,37,,"[""office"", ""活动""]",0.9261,generated_fullchain_v2,2025-09-10 12:34:40
+STFC0000049,MMFC0000049,EFC0000053,DV2026009,image,lab,19,,"[""lab"", ""验收""]",0.6328,generated_fullchain_v2,2026-05-19 05:10:51
+STFC0000050,MMFC0000050,EFC0000054,DV2026009,image,lab,34,,"[""lab"", ""讨论""]",0.7443,generated_fullchain_v2,2026-04-04 02:26:50
+STFC0000051,MMFC0000051,EFC0000055,DV2026009,image,meeting_room,36,,"[""meeting_room"", ""讨论""]",0.762,generated_fullchain_v2,2026-04-02 04:03:51
+STFC0000052,MMFC0000052,EFC0000056,DV2026009,audio,,,说明阶段性成果与差旅安排。,"[""整改"", ""执行""]",0.7028,generated_fullchain_v2,2026-08-24 09:00:18
+STFC0000053,MMFC0000053,EFC0000056,DV2026009,audio,,,讨论报销进度和审计复核节点。,"[""整改"", ""预算""]",0.85,generated_fullchain_v2,2026-08-24 21:00:18
+STFC0000054,MMFC0000054,EFC0000057,DV2026009,image,lab,20,,"[""lab"", ""评审""]",0.8167,generated_fullchain_v2,2026-03-23 21:03:02
+STFC0000055,MMFC0000055,EFC0000058,DV2026009,image,lab,16,,"[""lab"", ""活动""]",0.8029,generated_fullchain_v2,2026-07-23 00:03:54
+STFC0000056,MMFC0000056,EFC0000059,DV2026009,image,classroom,15,,"[""classroom"", ""评审""]",0.74,generated_fullchain_v2,2026-05-09 03:20:05
+STFC0000057,MMFC0000057,EFC0000061,DV2026010,audio,,,讨论报销进度和审计复核节点。,"[""报销"", ""核验""]",0.6359,generated_fullchain_v2,2026-03-04 07:19:26
+STFC0000058,MMFC0000058,EFC0000064,DV2026010,audio,,,讨论报销进度和审计复核节点。,"[""整改"", ""核验""]",0.8962,generated_fullchain_v2,2025-10-19 11:53:22
+STFC0000059,MMFC0000059,EFC0000064,DV2026010,audio,,,讨论报销进度和审计复核节点。,"[""审计"", ""执行""]",0.8029,generated_fullchain_v2,2025-10-18 22:53:22
+STFC0000060,MMFC0000060,EFC0000065,DV2026011,audio,,,说明阶段性成果与差旅安排。,"[""采购"", ""预算""]",0.6937,generated_fullchain_v2,2026-03-09 17:00:00
+STFC0000061,MMFC0000061,EFC0000066,DV2026011,image,travel_site,37,,"[""travel_site"", ""验收""]",0.6943,generated_fullchain_v2,2026-03-07 05:00:00
+STFC0000062,MMFC0000062,EFC0000069,DV2026011,text,,,,"[""阶段报告""]",0.5829,generated_fullchain_v2,2026-10-06 05:19:03
+STFC0000063,MMFC0000063,EFC0000070,DV2026011,image,travel_site,11,,"[""travel_site"", ""讨论""]",0.4991,generated_fullchain_v2,2026-06-16 09:42:55
+STFC0000064,MMFC0000064,EFC0000071,DV2026011,image,travel_site,9,,"[""travel_site"", ""验收""]",0.5795,generated_fullchain_v2,2026-11-17 14:06:17
+STFC0000065,MMFC0000065,EFC0000071,DV2026011,audio,,,说明阶段性成果与差旅安排。,"[""整改"", ""核验""]",0.5762,generated_fullchain_v2,2026-11-19 14:06:17
+STFC0000066,MMFC0000066,EFC0000073,DV2026011,image,office,21,,"[""office"", ""评审""]",0.6079,generated_fullchain_v2,2026-05-03 19:09:23
+STFC0000067,MMFC0000067,EFC0000074,DV2026012,image,meeting_room,5,,"[""meeting_room"", ""验收""]",0.6356,generated_fullchain_v2,2026-03-01 14:06:18
+STFC0000068,MMFC0000068,EFC0000075,DV2026012,audio,,,会议确认采购执行与预算调整计划。,"[""审计"", ""核验""]",0.8509,generated_fullchain_v2,2025-10-04 07:22:10
+STFC0000069,MMFC0000069,EFC0000078,DV2026012,audio,,,讨论报销进度和审计复核节点。,"[""采购"", ""核验""]",0.9051,generated_fullchain_v2,2026-02-26 19:32:13
+STFC0000070,MMFC0000070,EFC0000080,DV2026013,image,travel_site,37,,"[""travel_site"", ""讨论""]",0.6896,generated_fullchain_v2,2026-06-29 05:46:22
+STFC0000071,MMFC0000071,EFC0000080,DV2026013,audio,,,会议确认采购执行与预算调整计划。,"[""报销"", ""核验""]",0.9383,generated_fullchain_v2,2026-06-26 08:46:22
+STFC0000072,MMFC0000072,EFC0000081,DV2026013,image,office,13,,"[""office"", ""讨论""]",0.9441,generated_fullchain_v2,2026-07-04 07:22:00
+STFC0000073,MMFC0000073,EFC0000082,DV2026013,image,meeting_room,16,,"[""meeting_room"", ""验收""]",0.9263,generated_fullchain_v2,2026-04-20 11:44:12
+STFC0000074,MMFC0000074,EFC0000083,DV2026013,text,,,,"[""阶段报告""]",0.7966,generated_fullchain_v2,2026-08-10 05:21:49
+STFC0000075,MMFC0000075,EFC0000084,DV2026014,image,office,24,,"[""office"", ""评审""]",0.6798,generated_fullchain_v2,2026-01-07 10:19:36
+STFC0000076,MMFC0000076,EFC0000084,DV2026014,image,lab,27,,"[""lab"", ""讨论""]",0.7349,generated_fullchain_v2,2026-01-07 00:19:36
+STFC0000077,MMFC0000077,EFC0000086,DV2026014,image,travel_site,7,,"[""travel_site"", ""评审""]",0.7514,generated_fullchain_v2,2026-06-07 15:47:02
+STFC0000078,MMFC0000078,EFC0000087,DV2026014,text,,,,"[""阶段报告""]",0.6311,generated_fullchain_v2,2026-02-15 13:51:25
+STFC0000079,MMFC0000079,EFC0000087,DV2026014,image,meeting_room,13,,"[""meeting_room"", ""验收""]",0.6922,generated_fullchain_v2,2026-02-13 05:51:25
+STFC0000080,MMFC0000080,EFC0000088,DV2026014,image,lab,2,,"[""lab"", ""活动""]",0.7226,generated_fullchain_v2,2026-01-20 20:35:05
+STFC0000081,MMFC0000081,EFC0000092,DV2026015,audio,,,会议确认采购执行与预算调整计划。,"[""采购"", ""预算""]",0.8413,generated_fullchain_v2,2024-10-04 07:28:22
+STFC0000082,MMFC0000082,EFC0000094,DV2026015,text,,,,"[""风险说明""]",0.7958,generated_fullchain_v2,2025-08-14 02:26:04
+STFC0000083,MMFC0000083,EFC0000095,DV2026015,image,meeting_room,16,,"[""meeting_room"", ""评审""]",0.99,generated_fullchain_v2,2025-03-20 09:17:22
+STFC0000084,MMFC0000084,EFC0000096,DV2026015,audio,,,会议确认采购执行与预算调整计划。,"[""审计"", ""核验""]",0.9475,generated_fullchain_v2,2024-10-28 14:17:41
+STFC0000085,MMFC0000085,EFC0000097,DV2026016,image,travel_site,31,,"[""travel_site"", ""活动""]",0.5407,generated_fullchain_v2,2026-04-12 14:00:00
+STFC0000086,MMFC0000086,EFC0000098,DV2026016,image,office,27,,"[""office"", ""验收""]",0.6027,generated_fullchain_v2,2026-04-15 05:00:00
+STFC0000087,MMFC0000087,EFC0000099,DV2026016,image,office,4,,"[""office"", ""讨论""]",0.6435,generated_fullchain_v2,2027-08-07 10:08:52
+STFC0000088,MMFC0000088,EFC0000100,DV2026016,image,meeting_room,7,,"[""meeting_room"", ""活动""]",0.684,generated_fullchain_v2,2027-08-08 19:43:51
+STFC0000089,MMFC0000089,EFC0000100,DV2026016,audio,,,讨论报销进度和审计复核节点。,"[""审计"", ""预算""]",0.35,generated_fullchain_v2,2027-08-08 14:43:51
+STFC0000090,MMFC0000090,EFC0000102,DV2026016,image,classroom,25,,"[""classroom"", ""验收""]",0.7522,generated_fullchain_v2,2026-05-08 18:49:49
+STFC0000091,MMFC0000091,EFC0000103,DV2026016,image,classroom,18,,"[""classroom"", ""验收""]",0.5967,generated_fullchain_v2,2027-02-19 10:14:44
+STFC0000092,MMFC0000092,EFC0000104,DV2026016,text,,,,"[""风险说明""]",0.5533,generated_fullchain_v2,2026-10-16 09:02:39
+STFC0000093,MMFC0000093,EFC0000105,DV2026017,audio,,,会议确认采购执行与预算调整计划。,"[""审计"", ""预算""]",0.9586,generated_fullchain_v2,2026-08-02 23:07:26
+STFC0000094,MMFC0000094,EFC0000105,DV2026017,audio,,,会议确认采购执行与预算调整计划。,"[""采购"", ""预算""]",0.5765,generated_fullchain_v2,2026-07-30 22:07:26
+STFC0000095,MMFC0000095,EFC0000107,DV2026017,image,lab,27,,"[""lab"", ""讨论""]",0.6421,generated_fullchain_v2,2026-11-10 12:47:46
+STFC0000096,MMFC0000096,EFC0000107,DV2026017,audio,,,会议确认采购执行与预算调整计划。,"[""审计"", ""执行""]",0.6055,generated_fullchain_v2,2026-11-09 03:47:46
+STFC0000097,MMFC0000097,EFC0000109,DV2026017,audio,,,会议确认采购执行与预算调整计划。,"[""审计"", ""核验""]",0.728,generated_fullchain_v2,2026-09-16 02:05:18
+STFC0000098,MMFC0000098,EFC0000110,DV2026017,text,,,,"[""凭证说明""]",0.7369,generated_fullchain_v2,2026-03-08 21:09:09
+STFC0000099,MMFC0000099,EFC0000111,DV2026017,image,travel_site,18,,"[""travel_site"", ""活动""]",0.5652,generated_fullchain_v2,2026-10-08 06:06:52
+STFC0000100,MMFC0000100,EFC0000114,DV2026018,image,office,34,,"[""office"", ""活动""]",0.5846,generated_fullchain_v2,2025-10-16 13:33:37
+STFC0000101,MMFC0000101,EFC0000116,DV2026018,image,lab,12,,"[""lab"", ""活动""]",0.35,generated_fullchain_v2,2026-01-04 07:55:23
+STFC0000102,MMFC0000102,EFC0000117,DV2026018,image,classroom,26,,"[""classroom"", ""讨论""]",0.5067,generated_fullchain_v2,2026-06-03 04:58:43
+STFC0000103,MMFC0000103,EFC0000120,DV2026019,image,meeting_room,12,,"[""meeting_room"", ""验收""]",0.8654,generated_fullchain_v2,2026-06-29 13:22:10
+STFC0000104,MMFC0000104,EFC0000121,DV2026019,text,,,,"[""项目总结""]",0.7976,generated_fullchain_v2,2026-08-15 04:38:02
+STFC0000105,MMFC0000105,EFC0000121,DV2026019,audio,,,会议确认采购执行与预算调整计划。,"[""采购"", ""预算""]",0.9488,generated_fullchain_v2,2026-08-14 02:38:02
+STFC0000106,MMFC0000106,EFC0000122,DV2026019,audio,,,会议确认采购执行与预算调整计划。,"[""采购"", ""执行""]",0.9323,generated_fullchain_v2,2026-01-25 02:39:53
+STFC0000107,MMFC0000107,EFC0000123,DV2026019,image,meeting_room,7,,"[""meeting_room"", ""讨论""]",0.9182,generated_fullchain_v2,2026-01-26 11:31:56
+STFC0000108,MMFC0000108,EFC0000124,DV2026019,text,,,,"[""风险说明""]",0.9809,generated_fullchain_v2,2026-04-06 13:27:56
+STFC0000109,MMFC0000109,EFC0000125,DV2026020,image,classroom,32,,"[""classroom"", ""评审""]",0.4843,generated_fullchain_v2,2026-06-10 07:00:00
+STFC0000110,MMFC0000110,EFC0000125,DV2026020,audio,,,说明阶段性成果与差旅安排。,"[""采购"", ""预算""]",0.4741,generated_fullchain_v2,2026-06-11 12:00:00
+STFC0000111,MMFC0000111,EFC0000130,DV2026020,audio,,,会议确认采购执行与预算调整计划。,"[""报销"", ""执行""]",0.5829,generated_fullchain_v2,2026-10-30 07:45:32
+STFC0000112,MMFC0000112,EFC0000131,DV2026020,image,classroom,5,,"[""classroom"", ""验收""]",0.7295,generated_fullchain_v2,2026-08-24 00:35:49
+STFC0000113,MMFC0000113,EFC0000132,DV2026020,text,,,,"[""风险说明""]",0.3788,generated_fullchain_v2,2026-07-03 13:03:24
+STFC0000114,MMFC0000114,EFC0000132,DV2026020,audio,,,说明阶段性成果与差旅安排。,"[""报销"", ""核验""]",0.7113,generated_fullchain_v2,2026-07-03 14:03:24

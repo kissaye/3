@@ -1,0 +1,540 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高校数智治理平台 · 审计流程</title>
+  <link rel="stylesheet" href="./assets/enterprise.css?v=20260304a" />
+</head>
+<body class="scene-audit">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./HomePage.html">
+        <span class="brand-title">高校数智治理平台</span>
+        <span class="brand-subtitle">Campus Governance Intelligence</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="./HomePage.html">首页</a>
+        <a class="nav-link" href="./ProjectCenter.html">项目中心</a>
+        <a class="nav-link active" href="./AuditFlow.html">审计流程</a>
+        <a class="nav-link" href="./DataGovernance.html">数据治理</a>
+        <a class="nav-link" href="./bigModel/AIpudding.html">AI 决策</a>
+        <a class="nav-link" href="./KnowledgeGraph.html">知识图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">审计流程闭环中心</h1>
+          <p class="hero-subtitle">创建案例、分配责任、执行流程动作，并通过 SLA 看板持续追踪治理效率。</p>
+          <div class="chip-row section-gap">
+            <span class="chip" id="auditUpdatedChip">更新时间: --</span>
+            <span class="chip" id="auditCaseChip">案例总数: --</span>
+            <span class="chip" id="auditOverdueChip">SLA 超期: --</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-grid">
+      <article class="card span-4" data-tilt>
+        <div class="card-header"><h2 class="card-title">流程阶段参考</h2></div>
+        <div class="card-body">
+          <ol class="timeline">
+            <li>
+              <p class="timeline-title">1. 提交审批</p>
+              <p class="timeline-text">创建案例并完成责任人分配，触发初审流程。</p>
+            </li>
+            <li>
+              <p class="timeline-title">2. 审核通过 / 要求整改</p>
+              <p class="timeline-text">审计人员评估证据与异常，给出通过或整改结论。</p>
+            </li>
+            <li>
+              <p class="timeline-title">3. 整改完成</p>
+              <p class="timeline-text">责任人补齐材料并提交复核，进入闭环确认。</p>
+            </li>
+            <li>
+              <p class="timeline-title">4. 关闭</p>
+              <p class="timeline-text">案例归档，可用于复盘与绩效追踪。</p>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="card span-8" data-tilt>
+        <div class="card-header"><h2 class="card-title">创建审计案例</h2></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field"><label>项目</label><select class="select" id="auditProjectSelect"></select></div>
+            <div class="field"><label>支出</label><select class="select" id="auditExpenseSelect"></select></div>
+            <div class="field"><label>案例说明</label><input class="input" id="auditSummary" value="执行率异常需复核" /></div>
+            <div class="field"><label>阶段</label><select class="select" id="auditStage"></select></div>
+            <div class="field"><label>优先级</label><select class="select" id="auditPriority"></select></div>
+            <div class="field"><label>责任人</label><input class="input" id="auditAssignee" placeholder="责任人 ID/姓名" /></div>
+          </div>
+          <div class="section-gap inline">
+            <button class="btn primary" id="auditCreateBtn">创建案例</button>
+            <span class="status" id="auditCreateStatus"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-12" data-tilt>
+        <div class="card-header"><h2 class="card-title">流程时限规则（3/10天）自动超期任务</h2></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field"><label>项目</label><select class="select" id="processProjectSelect"></select></div>
+            <div class="field"><label>流程事件</label><select class="select" id="processEventType"></select></div>
+            <div class="field"><label>事件时间</label><input class="input" id="processEventTime" type="datetime-local" /></div>
+            <div class="field"><label>备注</label><input class="input" id="processEventNote" placeholder="例如：邮件与系统通知均已送达" /></div>
+          </div>
+          <div class="section-gap inline">
+            <button class="btn primary" id="processEventAddBtn">记录流程事件</button>
+            <button class="btn secondary" id="processScanBtn">扫描超期并生成任务</button>
+            <span class="status" id="processStatus"></span>
+          </div>
+          <div class="metrics section-gap" id="processMetrics"></div>
+          <div class="table-wrap section-gap"><table class="table compact" id="processEventTable"></table></div>
+          <div class="table-wrap section-gap"><table class="table" id="processDeadlineTable"></table></div>
+        </div>
+      </article>
+
+      <article class="card span-12" data-tilt>
+        <div class="card-header"><h2 class="card-title">闭环指标与 SLA 看板</h2></div>
+        <div class="card-body">
+          <div class="metrics" id="auditMetrics"></div>
+          <div class="section-gap table-wrap"><table class="table" id="auditSlaTable"></table></div>
+        </div>
+      </article>
+
+      <article class="card span-6" data-tilt>
+        <div class="card-header">
+          <h2 class="card-title">流程动作</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field"><label>案例</label><select class="select" id="auditCaseSelect"></select></div>
+            <div class="field">
+              <label>操作动作</label>
+              <select class="select" id="auditActionSelect">
+                <option value="提交审批">提交审批</option>
+                <option value="审核通过">审核通过</option>
+                <option value="要求整改">要求整改</option>
+                <option value="整改完成">整改完成</option>
+                <option value="关闭">关闭</option>
+              </select>
+            </div>
+            <div class="field"><label>更新责任人</label><input class="input" id="auditActionAssignee" placeholder="责任人 ID/姓名" /></div>
+            <div class="field"><label>操作说明</label><input class="input" id="auditActionNote" value="流程更新" /></div>
+          </div>
+          <div class="section-gap inline">
+            <button class="btn primary" id="auditActionBtn">执行操作</button>
+            <span class="status" id="auditActionStatus"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-6" data-tilt>
+        <div class="card-header"><h2 class="card-title">审计日志</h2></div>
+        <div class="card-body"><div class="table-wrap"><table class="table compact" id="auditLogTable"></table></div></div>
+      </article>
+
+      <article class="card span-12" data-tilt>
+        <div class="card-header"><h2 class="card-title">案例列表</h2></div>
+        <div class="card-body"><div class="table-wrap"><table class="table" id="auditCaseTable"></table></div></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./assets/gov_context.js?v=20260406a"></script>
+  <script>
+    const state = { projects: [], meta: null, selectedProjectId: "" };
+
+    async function fetchJSON(url, options) {
+      try {
+        if (window.GOV && typeof window.GOV.fetchJSON === "function") {
+          return await window.GOV.fetchJSON(url, options);
+        }
+        const resp = await fetch(url, options);
+        if (!resp.ok) throw new Error(resp.statusText);
+        return await resp.json();
+      } catch {
+        return null;
+      }
+    }
+
+    function setStatus(id, text, cls = "") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = `status ${cls}`;
+      el.textContent = text || "";
+    }
+
+    function setSelectOptions(selectEl, options, placeholder) {
+      if (!selectEl) return;
+      const opts = options || [];
+      selectEl.innerHTML = placeholder ? `<option value="">${placeholder}</option>` : "";
+      opts.forEach(opt => {
+        const option = document.createElement("option");
+        option.value = opt.value ?? opt;
+        option.textContent = opt.label ?? opt;
+        selectEl.appendChild(option);
+        });
+      }
+
+    function nowDatetimeLocal() {
+      const dt = new Date();
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      const hh = String(dt.getHours()).padStart(2, "0");
+      const mm = String(dt.getMinutes()).padStart(2, "0");
+      return `${y}-${m}-${d}T${hh}:${mm}`;
+    }
+
+    function renderTable(tableId, headers, rows, keys) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      if (!rows || rows.length === 0) {
+        table.innerHTML = '<tbody><tr><td class="empty">暂无数据</td></tr></tbody>';
+        return;
+      }
+      table.innerHTML = `
+        <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(r => `<tr>${keys.map(k => `<td>${r[k] ?? ""}</td>`).join("")}</tr>`).join("")}</tbody>
+      `;
+    }
+
+    function renderMetrics(m) {
+      const grid = document.getElementById("auditMetrics");
+      if (!grid) return;
+      const items = [
+        ["案例总数", m.total ?? 0],
+        ["待处理", m.pending ?? 0],
+        ["复核中", m.review ?? 0],
+        ["整改中", m.rectify ?? 0],
+        ["已结案", m.closed ?? 0],
+        ["SLA 超期", m.overdue ?? 0],
+        ["平均结案耗时(天)", m.avg_close_days ?? 0],
+        ["整改闭环率", `${((m.rect_close_rate ?? 0) * 100).toFixed(0)}%`],
+      ];
+      const toPercent = (label, value) => {
+        const text = String(value ?? "");
+        if (text.includes("%")) {
+          const n = Number(text.replace("%", ""));
+          return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 40;
+        }
+        const n = Number(text);
+        if (!Number.isFinite(n)) return 35;
+        if (label.includes("超期")) return Math.max(0, Math.min(100, n * 10));
+        if (label.includes("耗时")) return Math.max(0, Math.min(100, n * 8));
+        return Math.max(8, Math.min(100, n));
+      };
+      grid.innerHTML = items.map(([k, v]) => `
+        <div class="metric">
+          <div class="metric-label">${k}</div>
+          <div class="metric-value">${v}</div>
+          <div class="metric-chart"><span data-meter="${toPercent(k, v)}"></span></div>
+        </div>
+      `).join("");
+      document.querySelectorAll("#auditMetrics [data-meter]").forEach((bar) => {
+        const val = Number(bar.getAttribute("data-meter") || 0);
+        bar.style.width = `${Math.max(0, Math.min(100, val))}%`;
+      });
+
+      document.getElementById("auditUpdatedChip").textContent = `更新时间: ${new Date().toLocaleString("zh-CN", { hour12: false })}`;
+      document.getElementById("auditCaseChip").textContent = `案例总数: ${m.total ?? 0}`;
+      document.getElementById("auditOverdueChip").textContent = `SLA 超期: ${m.overdue ?? 0}`;
+    }
+
+    async function loadMeta() {
+      const data = await fetchJSON("/api/meta/options");
+      state.meta = data || {};
+      setSelectOptions(document.getElementById("auditStage"), state.meta.audit_stages, "选择阶段");
+      setSelectOptions(document.getElementById("auditPriority"), state.meta.audit_priority, "选择优先级");
+      setSelectOptions(document.getElementById("processEventType"), state.meta.process_event_types, "选择流程事件");
+    }
+
+    async function loadProjects() {
+      const data = await fetchJSON("/api/projects");
+      const list = data?.projects || [];
+      state.projects = list;
+      const opts = list.map(p => ({ value: p.project_id, label: `${p.project_name} (${p.project_id})` }));
+      setSelectOptions(document.getElementById("auditProjectSelect"), opts, "选择项目");
+      setSelectOptions(document.getElementById("processProjectSelect"), opts, "选择项目");
+      if (list.length) {
+        const pid = list[0].project_id;
+        state.selectedProjectId = pid;
+        document.getElementById("auditProjectSelect").value = pid;
+        document.getElementById("processProjectSelect").value = pid;
+        document.getElementById("processEventTime").value = nowDatetimeLocal();
+        await loadExpensesForProject(pid);
+      } else {
+        state.selectedProjectId = "";
+      }
+    }
+
+    async function loadExpensesForProject(pid) {
+      if (!pid) return;
+      const data = await fetchJSON(`/api/projects/${pid}/bundle`);
+      const expenses = data?.expense_detail || [];
+      const opts = expenses.map(e => ({ value: e.expense_id, label: `${e.expense_id} (${e.cost_category})` }));
+      setSelectOptions(document.getElementById("auditExpenseSelect"), opts, "选择支出");
+    }
+
+    async function loadAuditCasesFull() {
+      const data = await fetchJSON("/api/audit/cases?limit=50");
+      const cases = data?.cases || [];
+      setSelectOptions(document.getElementById("auditCaseSelect"), cases.map(c => ({ value: c.id, label: c.id })), "选择案例");
+
+      renderTable(
+        "auditCaseTable",
+        ["案例ID", "项目", "状态", "阶段", "SLA 截止", "责任人", "更新时间"],
+        cases.map(c => ({ id: c.id, pid: c.project_id, s: c.status, st: c.stage, sla: c.sla, a: c.assignee_id, u: c.updated_at || "" })),
+        ["id", "pid", "s", "st", "sla", "a", "u"]
+      );
+
+      if (cases.length) {
+        document.getElementById("auditCaseSelect").value = cases[0].id;
+        await loadAuditLogs(cases[0].id);
+      } else {
+        renderTable("auditLogTable", ["时间", "动作", "说明", "角色"], [], []);
+      }
+    }
+
+    async function loadAuditMetrics() {
+      const data = await fetchJSON("/api/audit/metrics");
+      renderMetrics(data?.metrics || {});
+      renderTable(
+        "auditSlaTable",
+        ["案例ID", "状态", "阶段", "SLA 截止", "剩余天数"],
+        (data?.sla_rows || []).map(r => ({ id: r.case_id, s: r.status, st: r.stage, sla: r.sla_due, rd: r.remaining_days ? Number(r.remaining_days).toFixed(1) : "--" })),
+        ["id", "s", "st", "sla", "rd"]
+      );
+    }
+
+    function renderProcessMetrics(data) {
+      const grid = document.getElementById("processMetrics");
+      if (!grid) return;
+      const summary = data?.summary || {};
+      const tasks = data?.tasks || {};
+      const byPriority = tasks.by_priority || {};
+      const items = [
+        ["\u8986\u76d6\u9879\u76ee", summary.projects ?? 0],
+        ["\u89c4\u5219\u68c0\u67e5", summary.checks ?? 0],
+        ["\u8d85\u671f", summary.overdue ?? 0],
+        ["\u9884\u8b66", summary.warn ?? 0],
+        ["\u6b63\u5e38", summary.ok ?? 0],
+        ["\u81ea\u52a8\u5efa\u4efb\u52a1", tasks.created ?? 0],
+        ["\u9ad8\u4f18\u4efb\u52a1", byPriority.high ?? 0],
+        ["\u4e2d\u4f18\u4efb\u52a1", byPriority.normal ?? 0],
+        ["\u4f4e\u4f18\u4efb\u52a1", byPriority.low ?? 0],
+      ];
+      grid.innerHTML = items.map(([k, v]) => `
+        <div class="metric">
+          <div class="metric-label">${k}</div>
+          <div class="metric-value">${v}</div>
+          <div class="metric-chart"><span data-meter="${Math.max(0, Math.min(100, Number(v) * 10))}"></span></div>
+        </div>
+      `).join("");
+      document.querySelectorAll("#processMetrics [data-meter]").forEach((bar) => {
+        const val = Number(bar.getAttribute("data-meter") || 0);
+        bar.style.width = `${Math.max(0, Math.min(100, val))}%`;
+      });
+    }
+
+    async function loadProcessEventsAndDeadlines(pid, metricsOverride = null) {
+      if (!pid) {
+        renderProcessMetrics({});
+        renderTable("processEventTable", ["时间", "事件", "备注", "角色"], [], []);
+        renderTable("processDeadlineTable", ["\u89c4\u5219", "\u72b6\u6001", "\u4f18\u5148\u7ea7", "\u8bc4\u5206", "\u8986\u76d6\u7387", "\u8bf4\u660e", "\u622a\u6b62"], [], []);
+        return;
+      }
+      const events = await fetchJSON(`/api/process/events?project_id=${encodeURIComponent(pid)}&limit=50`);
+      const deadlines = await fetchJSON(`/api/process/deadlines?project_id=${encodeURIComponent(pid)}`);
+      renderTable(
+        "processEventTable",
+        ["时间", "事件", "备注", "角色"],
+        (events?.events || []).map((e) => ({
+          t: e.event_time,
+          e: e.event_type_label || e.event_type,
+          n: e.note || "",
+          r: e.actor_role || "",
+        })),
+        ["t", "e", "n", "r"]
+      );
+      const rows = (deadlines?.items || []).map((r) => ({
+        rn: r.rule_name || r.rule_id,
+        s: r.status_label || r.status || "",
+        p: r.priority_label || r.priority || "--",
+        ps: Number.isFinite(Number(r.priority_score)) ? Number(r.priority_score).toFixed(0) : "--",
+        cov: Number.isFinite(Number(r.coverage_score)) ? `${Number(r.coverage_score).toFixed(1)}%` : "--",
+        d: r.detail || "",
+        ddl: r.deadline || "--",
+      }));
+      renderTable("processDeadlineTable", ["\u89c4\u5219", "\u72b6\u6001", "\u4f18\u5148\u7ea7", "\u8bc4\u5206", "\u8986\u76d6\u7387", "\u8bf4\u660e", "\u622a\u6b62"], rows, ["rn", "s", "p", "ps", "cov", "d", "ddl"]);
+      const metricsData = (metricsOverride && typeof metricsOverride === "object")
+        ? {
+            ...(deadlines || {}),
+            summary: (deadlines?.summary || metricsOverride?.summary || {}),
+            tasks: (metricsOverride?.tasks || deadlines?.tasks || {}),
+          }
+        : (deadlines || {});
+      renderProcessMetrics(metricsData);
+    }
+
+    async function loadAuditLogs(caseId) {
+      if (!caseId) return;
+      const data = await fetchJSON(`/api/audit/logs?case_id=${encodeURIComponent(caseId)}`);
+      const rows = data?.logs || [];
+      renderTable(
+        "auditLogTable",
+        ["时间", "动作", "说明", "角色"],
+        rows.map(r => ({ t: r.created_at, a: r.action, n: r.note, r: r.actor_role })),
+        ["t", "a", "n", "r"]
+      );
+    }
+
+    async function createAuditCase() {
+      const payload = {
+        project_id: document.getElementById("auditProjectSelect")?.value || "",
+        expense_id: document.getElementById("auditExpenseSelect")?.value || "",
+        summary: document.getElementById("auditSummary")?.value || "",
+        stage: document.getElementById("auditStage")?.value || "approval",
+        priority: document.getElementById("auditPriority")?.value || "normal",
+        assignee_id: document.getElementById("auditAssignee")?.value || "",
+      };
+      const resp = await fetchJSON("/api/audit/cases", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (resp?.case_id) {
+        setStatus("auditCreateStatus", `已创建：${resp.case_id}`, "ok");
+        await loadAuditCasesFull();
+        await loadAuditMetrics();
+      } else {
+        setStatus("auditCreateStatus", "创建失败。", "err");
+      }
+    }
+
+    async function createProcessEvent() {
+      const projectId = document.getElementById("processProjectSelect")?.value || "";
+      const eventType = document.getElementById("processEventType")?.value || "";
+      if (!projectId || !eventType) {
+        setStatus("processStatus", "请选择项目和流程事件。", "warn");
+        return;
+      }
+      const payload = {
+        project_id: projectId,
+        event_type: eventType,
+        event_time: document.getElementById("processEventTime")?.value || "",
+        note: document.getElementById("processEventNote")?.value || "",
+        scan_after_insert: true,
+        create_tasks: true,
+      };
+      const resp = await fetchJSON("/api/process/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (resp?.ok) {
+        const created = resp?.scan?.tasks?.created ?? 0;
+        setStatus("processStatus", `事件已记录，新增超期任务 ${created} 条。`, "ok");
+        await loadProcessEventsAndDeadlines(projectId, resp?.scan || resp || null);
+        await loadAuditCasesFull();
+        await loadAuditMetrics();
+      } else {
+        setStatus("processStatus", "记录失败。", "err");
+      }
+    }
+
+    async function scanProcessDeadlines() {
+      const projectId = document.getElementById("processProjectSelect")?.value || "";
+      if (!projectId) {
+        setStatus("processStatus", "请先选择项目。", "warn");
+        return;
+      }
+      const resp = await fetchJSON("/api/process/deadlines/scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ project_id: projectId, create_tasks: true }),
+      });
+      if (resp?.ok) {
+        const created = resp?.tasks?.created ?? 0;
+        const overdue = resp?.summary?.overdue ?? 0;
+        setStatus("processStatus", `扫描完成：超期 ${overdue}，新增任务 ${created}。`, "ok");
+        await loadProcessEventsAndDeadlines(projectId, resp?.scan || resp || null);
+        await loadAuditCasesFull();
+        await loadAuditMetrics();
+      } else {
+        setStatus("processStatus", "扫描失败。", "err");
+      }
+    }
+
+    async function executeAuditAction() {
+      const payload = {
+        case_id: document.getElementById("auditCaseSelect")?.value || "",
+        action: document.getElementById("auditActionSelect")?.value || "",
+        assignee_id: document.getElementById("auditActionAssignee")?.value || "",
+        note: document.getElementById("auditActionNote")?.value || "",
+      };
+      const resp = await fetchJSON("/api/audit/actions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (resp?.ok) {
+        setStatus("auditActionStatus", "流程已更新。", "ok");
+        await loadAuditCasesFull();
+        await loadAuditMetrics();
+        await loadAuditLogs(payload.case_id);
+      } else {
+        setStatus("auditActionStatus", "操作失败。", "err");
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById("auditProjectSelect")?.addEventListener("change", async (e) => {
+        const pid = e.target.value || "";
+        state.selectedProjectId = pid;
+        const processSel = document.getElementById("processProjectSelect");
+        if (processSel) processSel.value = pid;
+        await loadExpensesForProject(pid);
+        await loadProcessEventsAndDeadlines(pid);
+      });
+      document.getElementById("processProjectSelect")?.addEventListener("change", async (e) => {
+        const pid = e.target.value || "";
+        state.selectedProjectId = pid;
+        const auditSel = document.getElementById("auditProjectSelect");
+        if (auditSel) auditSel.value = pid;
+        await loadExpensesForProject(pid);
+        await loadProcessEventsAndDeadlines(pid);
+      });
+      document.getElementById("auditCreateBtn")?.addEventListener("click", createAuditCase);
+      document.getElementById("auditCaseSelect")?.addEventListener("change", (e) => loadAuditLogs(e.target.value));
+      document.getElementById("auditActionBtn")?.addEventListener("click", executeAuditAction);
+      document.getElementById("processEventAddBtn")?.addEventListener("click", createProcessEvent);
+      document.getElementById("processScanBtn")?.addEventListener("click", scanProcessDeadlines);
+    }
+
+    async function init() {
+      bindEvents();
+      await loadMeta();
+      await loadProjects();
+      await loadAuditCasesFull();
+      await loadAuditMetrics();
+      await loadProcessEventsAndDeadlines(state.selectedProjectId);
+    }
+
+    init();
+  </script>
+  <script src="./assets/enterprise.js?v=20260213g"></script>
+</body>
+</html>
+
+
+

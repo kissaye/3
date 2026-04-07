@@ -1,0 +1,9 @@
+﻿{
+  "project": {
+    "name": "campus-governance-demo",
+    "version": "0.1.0",
+    "description": "Smart campus governance demo: budget/expense/execution data model, sample data, and basic pipeline.",
+    "author": "Codex",
+    "license": "MIT"
+  }
+}

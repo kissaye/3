@@ -1,0 +1,386 @@
+[
+  {
+    "table": "projects",
+    "row_count": 30,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 30,
+      "columns": 9,
+      "null_ratio": {
+        "project_id": 0.0,
+        "project_name": 0.0,
+        "project_type": 0.0,
+        "dept_id": 0.0,
+        "leader_id": 0.0,
+        "start_date": 0.0,
+        "end_date": 0.0,
+        "risk_level": 0.0,
+        "status": 0.0
+      },
+      "distinct_count": {
+        "project_id": 30,
+        "project_name": 30,
+        "project_type": 4,
+        "dept_id": 7,
+        "leader_id": 19,
+        "start_date": 25,
+        "end_date": 29,
+        "risk_level": 3,
+        "status": 3
+      },
+      "numeric_stats": {},
+      "date_stats": {
+        "start_date": {
+          "min": "2025-01-25",
+          "max": "2025-06-15"
+        },
+        "end_date": {
+          "min": "2026-07-03",
+          "max": "2026-12-23"
+        }
+      }
+    },
+    "created_at": "2026-04-07 14:59:32",
+    "source": "projects_csv"
+  },
+  {
+    "table": "budget_total",
+    "row_count": 30,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 30,
+      "columns": 9,
+      "null_ratio": {
+        "budget_id": 0.0,
+        "project_id": 0.0,
+        "base_budget_total": 0.0,
+        "adjustment_ratio": 0.0,
+        "adjust_budget": 0.0,
+        "approved_budget_total": 0.0,
+        "approval_date": 0.0,
+        "adjust_reason": 1.0,
+        "adjust_date": 1.0
+      },
+      "distinct_count": {
+        "budget_id": 30,
+        "project_id": 30,
+        "base_budget_total": 30,
+        "adjustment_ratio": 3,
+        "adjust_budget": 30,
+        "approved_budget_total": 30,
+        "approval_date": 16,
+        "adjust_reason": 0,
+        "adjust_date": 0
+      },
+      "numeric_stats": {
+        "base_budget_total": {
+          "min": 84356.0,
+          "max": 335984.0,
+          "mean": 206144.9
+        },
+        "adjustment_ratio": {
+          "min": 0.05,
+          "max": 0.1,
+          "mean": 0.07233333333333332
+        },
+        "adjust_budget": {
+          "min": 6028.25,
+          "max": 33598.4,
+          "mean": 15226.145333333337
+        },
+        "approved_budget_total": {
+          "min": 92791.6,
+          "max": 369582.4,
+          "mean": 221371.04533333337
+        },
+        "adjust_reason": {
+          "min": NaN,
+          "max": NaN,
+          "mean": NaN
+        },
+        "adjust_date": {
+          "min": NaN,
+          "max": NaN,
+          "mean": NaN
+        }
+      },
+      "date_stats": {
+        "approval_date": {
+          "min": "2025-12-02",
+          "max": "2025-12-28"
+        }
+      }
+    },
+    "created_at": "2026-04-07 14:59:32",
+    "source": "budget_total_csv"
+  },
+  {
+    "table": "budget_item",
+    "row_count": 150,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 150,
+      "columns": 7,
+      "null_ratio": {
+        "budget_item_id": 0.0,
+        "budget_id": 0.0,
+        "cost_category": 0.0,
+        "base_amount": 0.0,
+        "approved_amount": 0.0,
+        "calc_formula": 0.0,
+        "data_source": 0.0
+      },
+      "distinct_count": {
+        "budget_item_id": 150,
+        "budget_id": 30,
+        "cost_category": 5,
+        "base_amount": 150,
+        "approved_amount": 150,
+        "calc_formula": 5,
+        "data_source": 5
+      },
+      "numeric_stats": {
+        "base_amount": {
+          "min": 3145.0,
+          "max": 138385.0,
+          "mean": 43125.426666666666
+        },
+        "approved_amount": {
+          "min": 3145.0,
+          "max": 138385.0,
+          "mean": 43125.426666666666
+        }
+      },
+      "date_stats": {}
+    },
+    "created_at": "2026-04-07 14:59:32",
+    "source": "budget_item_csv"
+  },
+  {
+    "table": "expense_detail",
+    "row_count": 500,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 500,
+      "columns": 10,
+      "null_ratio": {
+        "expense_id": 0.0,
+        "project_id": 0.0,
+        "cost_category": 0.0,
+        "amount": 0.0,
+        "expense_date": 0.0,
+        "payee": 0.0,
+        "pay_method": 0.0,
+        "budget_item_id": 0.0,
+        "status": 0.0,
+        "change_doc_id": 0.856
+      },
+      "distinct_count": {
+        "expense_id": 500,
+        "project_id": 30,
+        "cost_category": 5,
+        "amount": 150,
+        "expense_date": 272,
+        "payee": 50,
+        "pay_method": 3,
+        "budget_item_id": 150,
+        "status": 3,
+        "change_doc_id": 72
+      },
+      "numeric_stats": {
+        "amount": {
+          "min": 740.36,
+          "max": 86686.78,
+          "mean": 13460.51284
+        }
+      },
+      "date_stats": {
+        "expense_date": {
+          "min": "2026-01-01",
+          "max": "2026-12-27"
+        }
+      }
+    },
+    "created_at": "2026-04-07 14:59:32",
+    "source": "expense_detail_csv"
+  },
+  {
+    "table": "voucher",
+    "row_count": 500,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 500,
+      "columns": 7,
+      "null_ratio": {
+        "voucher_id": 0.0,
+        "expense_id": 0.0,
+        "voucher_type": 0.0,
+        "file_hash": 0.0,
+        "file_path": 0.0,
+        "issue_date": 0.0,
+        "amount": 0.0
+      },
+      "distinct_count": {
+        "voucher_id": 500,
+        "expense_id": 500,
+        "voucher_type": 3,
+        "file_hash": 500,
+        "file_path": 500,
+        "issue_date": 272,
+        "amount": 150
+      },
+      "numeric_stats": {
+        "amount": {
+          "min": 740.36,
+          "max": 86686.78,
+          "mean": 13460.51284
+        }
+      },
+      "date_stats": {
+        "issue_date": {
+          "min": "2026-01-01",
+          "max": "2026-12-27"
+        }
+      }
+    },
+    "created_at": "2026-04-07 14:59:32",
+    "source": "voucher_csv"
+  },
+  {
+    "table": "multimodal_evidence",
+    "row_count": 171,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 171,
+      "columns": 6,
+      "null_ratio": {
+        "evidence_id": 0.0,
+        "expense_id": 0.0,
+        "evidence_type": 0.0,
+        "feature_hash": 0.0,
+        "extracted_info": 0.0,
+        "confidence": 0.0
+      },
+      "distinct_count": {
+        "evidence_id": 171,
+        "expense_id": 171,
+        "evidence_type": 2,
+        "feature_hash": 2,
+        "extracted_info": 2,
+        "confidence": 26
+      },
+      "numeric_stats": {
+        "confidence": {
+          "min": 0.7,
+          "max": 0.95,
+          "mean": 0.8213450292397662
+        }
+      },
+      "date_stats": {}
+    },
+    "created_at": "2026-04-07 14:59:32",
+    "source": "multimodal_csv"
+  },
+  {
+    "table": "audit_hash",
+    "row_count": 397,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 397,
+      "columns": 6,
+      "null_ratio": {
+        "proof_id": 0.0,
+        "expense_id": 0.0,
+        "voucher_hash": 0.0,
+        "multimodal_hash": 0.6625,
+        "chain_time": 0.0,
+        "chain_tx_id": 0.0
+      },
+      "distinct_count": {
+        "proof_id": 397,
+        "expense_id": 397,
+        "voucher_hash": 397,
+        "multimodal_hash": 2,
+        "chain_time": 234,
+        "chain_tx_id": 397
+      },
+      "numeric_stats": {},
+      "date_stats": {}
+    },
+    "created_at": "2026-04-07 14:59:32",
+    "source": "audit_hash_csv"
+  },
+  {
+    "table": "execution_rate",
+    "row_count": 180,
+    "quality_score": 100.0,
+    "issues": [],
+    "profile": {
+      "rows": 180,
+      "columns": 11,
+      "null_ratio": {
+        "stat_id": 0.0,
+        "project_id": 0.0,
+        "cost_category": 0.0,
+        "period_type": 0.0,
+        "period_start": 1.0,
+        "period_end": 1.0,
+        "budget_amount": 0.0,
+        "valid_expense": 0.0,
+        "execution_rate": 0.0,
+        "status": 0.0,
+        "anomaly_reason": 0.4444
+      },
+      "distinct_count": {
+        "stat_id": 180,
+        "project_id": 30,
+        "cost_category": 6,
+        "period_type": 1,
+        "period_start": 0,
+        "period_end": 0,
+        "budget_amount": 180,
+        "valid_expense": 178,
+        "execution_rate": 177,
+        "status": 2,
+        "anomaly_reason": 1
+      },
+      "numeric_stats": {
+        "period_start": {
+          "min": NaN,
+          "max": NaN,
+          "mean": NaN
+        },
+        "period_end": {
+          "min": NaN,
+          "max": NaN,
+          "mean": NaN
+        },
+        "budget_amount": {
+          "min": 3145.0,
+          "max": 273350.0,
+          "mean": 71875.71111111112
+        },
+        "valid_expense": {
+          "min": 0.0,
+          "max": 291482.38,
+          "mean": 57786.92111111111
+        },
+        "execution_rate": {
+          "min": 0.0,
+          "max": 1.3859,
+          "mean": 0.8001694444444445
+        }
+      },
+      "date_stats": {}
+    },
+    "created_at": "2026-04-07 14:59:32",
+    "source": "execution_rate_csv"
+  }
+]

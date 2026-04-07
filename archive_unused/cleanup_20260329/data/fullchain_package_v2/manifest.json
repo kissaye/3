@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-03-04 23:18:27",
+  "source_projects": "data\\projects_varied_risk_demo.csv",
+  "output_dir": "data\\fullchain_package_v2",
+  "seed": 20260304,
+  "tables": {
+    "projects": 20,
+    "budget_total": 20,
+    "budget_item": 100,
+    "expense_detail": 132,
+    "voucher": 102,
+    "multimodal_evidence": 114,
+    "evidence_structured": 114,
+    "audit_hash": 123,
+    "audit_chain_event": 310,
+    "project_approval_note": 36,
+    "rule_hit_log": 51,
+    "ai_analysis": 20,
+    "execution_rate": 120
+  },
+  "import_order": [
+    "projects",
+    "budget_total",
+    "budget_item",
+    "expense_detail",
+    "voucher",
+    "multimodal_evidence",
+    "evidence_structured",
+    "audit_hash",
+    "audit_chain_event",
+    "project_approval_note",
+    "rule_hit_log",
+    "ai_analysis",
+    "execution_rate"
+  ]
+}

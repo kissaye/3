@@ -1,0 +1,88 @@
+.role_square_view {
+    width: 100%;
+    background-color: var(--color-bg-1);
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 5px
+}
+
+.role_square_view .banner .head {
+    text-align: center;
+    font-size: 30px;
+    margin-top: 20px;
+    font-family: kuaikan;
+    color: var(--active)
+}
+
+.role_square_view .banner .slogan {
+    margin-top: 30px;
+    font-size: 20px;
+    text-align: center;
+    color: var(--color-text-2)
+}
+
+.role_square_view .role_tags {
+    margin-top: 60px
+}
+
+.role_square_view .role_tags .item {
+    cursor: pointer;
+    margin-right: 20px;
+    padding: 10px 30px;
+    border-radius: 20px;
+    background-color: var(--color-fill-2);
+    color: var(--color-text-2)
+}
+
+.role_square_view .role_tags .item:hover,
+.role_square_view .role_tags .item.active {
+    background-color: var(--active);
+    color: #fff
+}
+
+.role_square_view .role_list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-row-gap: 40px;
+    grid-column-gap: 40px;
+    width: 100%;
+    margin-top: 60px;
+    justify-content: space-between
+}
+
+.role_square_view .role_list .item {
+    height: 240px;
+    background-color: var(--color-fill-1);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all .3s
+}
+
+.role_square_view .role_list .item:hover {
+    transform: translateY(-10px);
+    background-color: var(--color-fill-2);
+    box-shadow: 0 5px 5px 5px #0000000d
+}
+
+.role_square_view .role_list .item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%
+}
+
+.role_square_view .role_list .item .title {
+    font-size: 18px;
+    margin-top: 10px
+}
+
+.role_square_view .role_list .item .abs {
+    font-size: 14px;
+    color: var(--color-text-2);
+    margin-top: 5px
+}

@@ -1,0 +1,440 @@
+[
+  {
+    "problem": "设备采购费执行率只有30%，是否需要启动异常审计？",
+    "steps": [
+      "[ERROR] Zhipu client not installed. Install: pip install zhipuai"
+    ],
+    "risk_points": [
+      "(由模型输出)"
+    ],
+    "evidence": [
+      "(由模型输出)"
+    ],
+    "suggestion": "(由模型输出)",
+    "summary": "(由模型输出)",
+    "references": [
+      "KB_CSV_008",
+      "KB_RESEARCH_BUDGET_VARIANCE",
+      "KB_AUDIT_NOTICE_FEEDBACK",
+      "KB_PIPL_MINIMIZATION"
+    ],
+    "context": "",
+    "workflow_hint": "",
+    "knowledge_trace": [
+      {
+        "id": "KB_CSV_008",
+        "title": "预算执行异常规则",
+        "category": "budget_control",
+        "source": "样例规则表.csv",
+        "content": "预算执行率低于60%且已过项目周期70%时触发中高风险预警。",
+        "tags": [
+          "预算",
+          "执行率",
+          "预警"
+        ],
+        "applies_to": [
+          "research_competition"
+        ],
+        "score": 224.14,
+        "matched_tokens": [
+          "执行率",
+          "执行",
+          "行率",
+          "异常"
+        ],
+        "matched_fields": {
+          "title": [
+            "执行",
+            "异常"
+          ],
+          "tags": [
+            "执行率"
+          ],
+          "applies_to": [],
+          "content": [
+            "执行率",
+            "执行",
+            "行率"
+          ]
+        }
+      },
+      {
+        "id": "KB_RESEARCH_BUDGET_VARIANCE",
+        "title": "科研/竞赛项目预算偏离与执行率监控",
+        "category": "budget_control",
+        "source": "高校经费风控经验规则",
+        "content": "建议同时监控执行率与时间进度偏离，结合凭证完整率和多模态证据一致性，避免突击花钱和执行滞后。",
+        "tags": [
+          "科研",
+          "竞赛",
+          "执行率",
+          "预算偏离",
+          "预警"
+        ],
+        "applies_to": [
+          "research_competition"
+        ],
+        "score": 207.38,
+        "matched_tokens": [
+          "执行率",
+          "执行",
+          "行率"
+        ],
+        "matched_fields": {
+          "title": [
+            "执行率",
+            "执行",
+            "行率"
+          ],
+          "tags": [
+            "执行率"
+          ],
+          "applies_to": [],
+          "content": [
+            "执行率",
+            "执行",
+            "行率"
+          ]
+        }
+      },
+      {
+        "id": "KB_AUDIT_NOTICE_FEEDBACK",
+        "title": "审计流程时限控制（通知与反馈）",
+        "category": "audit_process",
+        "source": "高校审计制度实践",
+        "content": "审计通知应提前送达，征求意见反馈应在时限内完成。对超期事项自动生成整改任务并纳入闭环跟踪。",
+        "tags": [
+          "审计通知",
+          "征求意见",
+          "工作日",
+          "SLA"
+        ],
+        "applies_to": [
+          "research_competition",
+          "operations"
+        ],
+        "score": 206.96,
+        "matched_tokens": [
+          "审计"
+        ],
+        "matched_fields": {
+          "title": [
+            "审计"
+          ],
+          "tags": [],
+          "applies_to": [],
+          "content": [
+            "审计"
+          ]
+        }
+      },
+      {
+        "id": "KB_PIPL_MINIMIZATION",
+        "title": "个人信息最小必要与合法性原则",
+        "category": "compliance",
+        "source": "个人信息保护法",
+        "content": "处理个人信息应遵循合法、正当、必要原则。非必要字段不采集，展示与共享数据需脱敏或匿名化，审计日志保留访问痕迹。",
+        "tags": [
+          "合规",
+          "个人信息保护法",
+          "脱敏",
+          "匿名化"
+        ],
+        "applies_to": [
+          "research_competition",
+          "infrastructure",
+          "operations"
+        ],
+        "score": 40.62,
+        "matched_tokens": [
+          "审计"
+        ],
+        "matched_fields": {
+          "title": [],
+          "tags": [],
+          "applies_to": [],
+          "content": [
+            "审计"
+          ]
+        }
+      }
+    ],
+    "knowledge_used": true,
+    "knowledge_explain": "RAG命中依据：KB_CSV_008(标题/标签:执行, 异常, 执行率；关键词:执行率, 执行, 行率, 异常)；KB_RESEARCH_BUDGET_VARIANCE(标题/标签:执行率, 执行, 行率, 执行率；关键词:执行率, 执行, 行率)",
+    "raw_model_output": "[ERROR] Zhipu client not installed. Install: pip install zhipuai",
+    "rule_confidence_score": 56.2,
+    "rule_confidence_level": "low",
+    "rule_confidence_detail": {
+      "structure": 100.0,
+      "actions": 16.7,
+      "evidence": 25.0,
+      "knowledge": 100.0
+    }
+  },
+  {
+    "problem": "会议费执行率160%，是否符合预算变更流程？",
+    "steps": [
+      "[ERROR] Zhipu client not installed. Install: pip install zhipuai"
+    ],
+    "risk_points": [
+      "(由模型输出)"
+    ],
+    "evidence": [
+      "(由模型输出)"
+    ],
+    "suggestion": "(由模型输出)",
+    "summary": "(由模型输出)",
+    "references": [
+      "KB_CSV_008",
+      "KB_RESEARCH_BUDGET_VARIANCE",
+      "KB_AUDIT_NOTICE_FEEDBACK"
+    ],
+    "context": "",
+    "workflow_hint": "",
+    "knowledge_trace": [
+      {
+        "id": "KB_CSV_008",
+        "title": "预算执行异常规则",
+        "category": "budget_control",
+        "source": "样例规则表.csv",
+        "content": "预算执行率低于60%且已过项目周期70%时触发中高风险预警。",
+        "tags": [
+          "预算",
+          "执行率",
+          "预警"
+        ],
+        "applies_to": [
+          "research_competition"
+        ],
+        "score": 463.12,
+        "matched_tokens": [
+          "预算",
+          "执行率",
+          "执行",
+          "行率"
+        ],
+        "matched_fields": {
+          "title": [
+            "预算",
+            "执行"
+          ],
+          "tags": [
+            "预算",
+            "执行率"
+          ],
+          "applies_to": [],
+          "content": [
+            "预算",
+            "执行率",
+            "执行",
+            "行率"
+          ]
+        }
+      },
+      {
+        "id": "KB_RESEARCH_BUDGET_VARIANCE",
+        "title": "科研/竞赛项目预算偏离与执行率监控",
+        "category": "budget_control",
+        "source": "高校经费风控经验规则",
+        "content": "建议同时监控执行率与时间进度偏离，结合凭证完整率和多模态证据一致性，避免突击花钱和执行滞后。",
+        "tags": [
+          "科研",
+          "竞赛",
+          "执行率",
+          "预算偏离",
+          "预警"
+        ],
+        "applies_to": [
+          "research_competition"
+        ],
+        "score": 371.18,
+        "matched_tokens": [
+          "预算",
+          "执行率",
+          "执行",
+          "行率"
+        ],
+        "matched_fields": {
+          "title": [
+            "预算",
+            "执行率",
+            "执行",
+            "行率"
+          ],
+          "tags": [
+            "执行率"
+          ],
+          "applies_to": [],
+          "content": [
+            "执行率",
+            "执行",
+            "行率"
+          ]
+        }
+      },
+      {
+        "id": "KB_AUDIT_NOTICE_FEEDBACK",
+        "title": "审计流程时限控制（通知与反馈）",
+        "category": "audit_process",
+        "source": "高校审计制度实践",
+        "content": "审计通知应提前送达，征求意见反馈应在时限内完成。对超期事项自动生成整改任务并纳入闭环跟踪。",
+        "tags": [
+          "审计通知",
+          "征求意见",
+          "工作日",
+          "SLA"
+        ],
+        "applies_to": [
+          "research_competition",
+          "operations"
+        ],
+        "score": 43.62,
+        "matched_tokens": [],
+        "matched_fields": {
+          "title": [],
+          "tags": [],
+          "applies_to": [],
+          "content": []
+        }
+      }
+    ],
+    "knowledge_used": true,
+    "knowledge_explain": "RAG命中依据：KB_CSV_008(标题/标签:预算, 执行, 预算, 执行率；关键词:预算, 执行率, 执行, 行率)；KB_RESEARCH_BUDGET_VARIANCE(标题/标签:预算, 执行率, 执行, 行率, 执行率；关键词:预算, 执行率, 执行, 行率)",
+    "raw_model_output": "[ERROR] Zhipu client not installed. Install: pip install zhipuai",
+    "rule_confidence_score": 56.2,
+    "rule_confidence_level": "low",
+    "rule_confidence_detail": {
+      "structure": 100.0,
+      "actions": 16.7,
+      "evidence": 25.0,
+      "knowledge": 100.0
+    }
+  },
+  {
+    "problem": "差旅费用超标且缺少交通凭证，如何处理？",
+    "steps": [
+      "[ERROR] Zhipu client not installed. Install: pip install zhipuai"
+    ],
+    "risk_points": [
+      "(由模型输出)"
+    ],
+    "evidence": [
+      "(由模型输出)"
+    ],
+    "suggestion": "(由模型输出)",
+    "summary": "(由模型输出)",
+    "references": [
+      "KB_EVIDENCE_CHAIN",
+      "KB_CSV_009",
+      "KB_RESEARCH_BUDGET_VARIANCE"
+    ],
+    "context": "",
+    "workflow_hint": "",
+    "knowledge_trace": [
+      {
+        "id": "KB_EVIDENCE_CHAIN",
+        "title": "多模态与凭证证据链一致性",
+        "category": "evidence",
+        "source": "项目证据链设计规范",
+        "content": "支出明细、凭证和多模态证据应绑定同一 expense_id，规则命中需保留可追溯日志，结论可人工复核。",
+        "tags": [
+          "多模态",
+          "凭证",
+          "证据链",
+          "可追溯"
+        ],
+        "applies_to": [
+          "research_competition",
+          "infrastructure",
+          "operations"
+        ],
+        "score": 201.69,
+        "matched_tokens": [
+          "凭证"
+        ],
+        "matched_fields": {
+          "title": [
+            "凭证"
+          ],
+          "tags": [
+            "凭证"
+          ],
+          "applies_to": [],
+          "content": [
+            "凭证"
+          ]
+        }
+      },
+      {
+        "id": "KB_CSV_009",
+        "title": "凭证缺失规则",
+        "category": "evidence",
+        "source": "样例规则表.csv",
+        "content": "支出金额超过5000且无合规发票或审批截图时，需转人工复核。",
+        "tags": [
+          "凭证",
+          "发票",
+          "人工复核"
+        ],
+        "applies_to": [
+          "research_competition",
+          "operations"
+        ],
+        "score": 189.53,
+        "matched_tokens": [
+          "凭证"
+        ],
+        "matched_fields": {
+          "title": [
+            "凭证"
+          ],
+          "tags": [
+            "凭证"
+          ],
+          "applies_to": [],
+          "content": []
+        }
+      },
+      {
+        "id": "KB_RESEARCH_BUDGET_VARIANCE",
+        "title": "科研/竞赛项目预算偏离与执行率监控",
+        "category": "budget_control",
+        "source": "高校经费风控经验规则",
+        "content": "建议同时监控执行率与时间进度偏离，结合凭证完整率和多模态证据一致性，避免突击花钱和执行滞后。",
+        "tags": [
+          "科研",
+          "竞赛",
+          "执行率",
+          "预算偏离",
+          "预警"
+        ],
+        "applies_to": [
+          "research_competition"
+        ],
+        "score": 31.48,
+        "matched_tokens": [
+          "凭证"
+        ],
+        "matched_fields": {
+          "title": [],
+          "tags": [],
+          "applies_to": [],
+          "content": [
+            "凭证"
+          ]
+        }
+      }
+    ],
+    "knowledge_used": true,
+    "knowledge_explain": "RAG命中依据：KB_EVIDENCE_CHAIN(标题/标签:凭证, 凭证；关键词:凭证)；KB_CSV_009(标题/标签:凭证, 凭证；关键词:凭证)",
+    "raw_model_output": "[ERROR] Zhipu client not installed. Install: pip install zhipuai",
+    "rule_confidence_score": 56.2,
+    "rule_confidence_level": "low",
+    "rule_confidence_detail": {
+      "structure": 100.0,
+      "actions": 16.7,
+      "evidence": 25.0,
+      "knowledge": 100.0
+    }
+  }
+]

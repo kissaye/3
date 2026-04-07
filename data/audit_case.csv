@@ -1,0 +1,2 @@
+﻿case_id,project_id,expense_id,status,stage,created_at,updated_at,summary,owner_role,assignee_role,assignee_id,sla_due,priority,last_action
+CASEP20260407152129264195,P20260407152129218871,PROCESS::PROC_EVIDENCE_COVERAGE,in_review,rectification,2026-04-07 15:21:29,2026-04-07 15:21:29,证据覆盖不足：证据覆盖完整性,auditor,owner,,2026-04-14 15:21:29,high,create

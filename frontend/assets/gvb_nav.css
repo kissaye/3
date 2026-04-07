@@ -1,0 +1,140 @@
+.gvb_search_body {
+    padding: 0
+}
+
+.gvb_search_body .head {
+    padding: 20px
+}
+
+.gvb_search_body .body {
+    max-height: 50vh;
+    overflow-y: auto;
+    color: var(--color-text-2)
+}
+
+.gvb_search_body .body .item {
+    padding: 10px 20px;
+    cursor: pointer
+}
+
+.gvb_search_body .body .item:hover {
+    background-color: var(--color-fill-2)
+}
+
+.gvb_search_body .body .item .title {
+    color: var(--color-text-1);
+    font-size: 16px;
+    margin-bottom: 5px
+}
+
+.gvb_search_body .body .item em {
+    color: var(--hightColor)
+}
+
+.gvb_search_body .footer {
+    text-align: center;
+    padding: 10px 0;
+    color: var(--color-text-2)
+}
+
+.gvb_nav {
+    width: 100%;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    transition: all .3s;
+    color: var(--nav_text_color);
+    z-index: 100;
+    background: rgba(8, 11, 14, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px)
+}
+
+.gvb_nav.isShow {
+    background-color: rgba(8, 11, 14, 0.92);
+    color: var(--color-text-1);
+    box-shadow: 5px 0 5px #0000001a
+}
+
+.gvb_nav.isShow a {
+    color: var(--color-text-1)
+}
+
+.gvb_nav a {
+    text-decoration: none;
+    color: var(--nav_text_color)
+}
+
+.gvb_nav a.router-link-exact-active {
+    color: var(--active)
+}
+
+.gvb_nav .gvb_nav_container {
+    width: var(--container_width);
+    height: 60px;
+    display: flex;
+    align-items: center
+}
+
+.gvb_nav .gvb_nav_container .left {
+    width: 70%;
+    display: flex;
+    align-items: center
+}
+
+.gvb_nav .gvb_nav_container .left .logo {
+    margin-right: 40px
+}
+
+.gvb_nav .gvb_nav_container .left .logo .slogan {
+    font-size: 21px
+}
+
+.gvb_nav .gvb_nav_container .left .logo .en_slogan {
+    font-size: 12px;
+    margin-top: 2px
+}
+
+.gvb_nav .gvb_nav_container .left .nav>a {
+    margin-right: 30px;
+    font-size: 16px;
+    position: relative;
+    letter-spacing: 0.3px
+}
+
+.gvb_nav .gvb_nav_container .left .nav>a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: var(--active);
+    transition: width .25s ease
+}
+
+.gvb_nav .gvb_nav_container .left .nav>a:hover::after,
+.gvb_nav .gvb_nav_container .left .nav>a.router-link-exact-active::after {
+    width: 60%
+}
+
+.gvb_nav .gvb_nav_container .left .gvb_search svg {
+    cursor: pointer
+}
+
+.gvb_nav .gvb_nav_container .right {
+    width: 30%;
+    display: flex;
+    justify-content: end
+}
+
+.gvb_nav .gvb_nav_container .right .theme {
+    margin-left: 20px;
+    display: flex;
+    align-items: center
+}
+
+.gvb_nav .gvb_nav_container .right .theme svg {
+    cursor: pointer
+}

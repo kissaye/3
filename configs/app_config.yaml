@@ -1,0 +1,487 @@
+project:
+  fiscal_year: 2026
+  project_count: 30
+  type_distribution:
+    research: 0.4
+    teaching: 0.3
+    innovation: 0.2
+    other: 0.1
+  risk_distribution:
+    low: 0.55
+    medium: 0.3
+    high: 0.15
+  status_distribution:
+    ongoing: 0.7
+    completed: 0.2
+    paused: 0.1
+budget:
+  base_budget_range:
+    research:
+    - 180000
+    - 420000
+    teaching:
+    - 120000
+    - 260000
+    innovation:
+    - 80000
+    - 180000
+    other:
+    - 60000
+    - 140000
+  adjustment_ratio:
+    research: 0.1
+    teaching: 0.05
+    innovation: 0.08
+    other: 0.08
+  reserve_ratio: 0.15
+expenses:
+  total_expense_ratio:
+  - 0.65
+  - 1.25
+  item_expense_ratio:
+  - 0.6
+  - 1.4
+  item_expense_count:
+  - 2
+  - 5
+execution_rate:
+  normal_range:
+    overall:
+    - 0.8
+    - 1.1
+    item:
+    - 0.7
+    - 1.2
+  warning_range:
+    overall:
+    - 0.6
+    - 1.3
+    item:
+    - 0.5
+    - 1.5
+risk_thresholds:
+  execution_progress:
+    late_stage_ratio: 0.75
+    late_low_execution: 0.3
+    early_stage_ratio: 0.5
+    early_high_execution: 0.9
+    progress_deviation_pp: 0.2
+  budget_deviation:
+    yellow_ratio: 0.15
+    red_ratio: 0.3
+    equipment_overrun_red_ratio: 0.1
+  dynamic_sigma:
+    yellow_sigma: 2
+    red_sigma: 3
+multimodal:
+  enabled: false
+  ai_provider: ''
+  api_key_env: NVIDIA_API_KEY
+  endpoint: ''
+  dry_run: true
+  evidence_ratio: 0.35
+multimodal_ai:
+  enabled: true
+  ai_provider: nvidia
+  api_key_env: NVIDIA_API_KEY
+  endpoint: https://integrate.api.nvidia.com/v1/chat/completions
+  model: meta/llama-4-maverick-17b-128e-instruct
+  dry_run: false
+  fewshot_enabled: true
+  fewshot_path: configs/multimodal_fewshot.yaml
+rule_engine:
+  enabled: true
+  ai_provider: zhipu
+  api_key_env: ZHIPU_API_KEY
+  endpoint: ''
+  model: glm-4.7-flash
+  dry_run: false
+risk_ai:
+  enabled: true
+  ai_provider: zhipu
+  api_key_env: ZHIPU_API_KEY
+  endpoint: ''
+  model: glm-4.7-flash
+  dry_run: false
+vision_ai:
+  enabled: true
+  ai_provider: nvidia
+  api_key_env: NVIDIA_API_KEY
+  endpoint: https://integrate.api.nvidia.com/v1/chat/completions
+  model: meta/llama-4-maverick-17b-128e-instruct
+  dry_run: false
+  fewshot_enabled: true
+  fewshot_path: configs/vision_fewshot.yaml
+ai_switch:
+  # Separate channels:
+  # - rule: rule_engine + risk_ai (text reasoning)
+  # - multimodal: multimodal_ai + vision_ai (image/voucher understanding)
+  rule: zhipu
+  multimodal: nvidia
+analysis:
+  default_budget_growth: 0.05
+  budget_growth:
+    research: 0.06
+    teaching: 0.04
+    innovation: 0.08
+    other: 0.05
+  anomaly_weights:
+    execution_rate: 0.35
+    voucher_missing: 0.25
+    multimodal_missing: 0.2
+    spend_spike: 0.2
+  kpi_weights:
+    economic: 0.35
+    efficiency: 0.25
+    effectiveness: 0.25
+    strategic: 0.15
+  strategic_priority:
+    research: 0.85
+    teaching: 0.75
+    innovation: 0.9
+    other: 0.65
+  thresholds:
+    anomaly_high: 70
+    performance_low: 60
+    performance_high: 85
+  optimization:
+    max_adjust_ratio: 0.1
+    high_risk_penalty: 0.5
+    priority_weights:
+      performance: 0.6
+      anomaly: 0.3
+      strategic: 0.1
+governance_fusion:
+  auto_write: true
+  auto_trigger: true
+  precedence:
+  - 治理规则
+  - 规则引擎
+  - AI分析
+  thresholds:
+    quality_min: 70
+    anomaly_high: 70
+    anomaly_mid: 50
+    missing_high: 0.3
+    missing_mid: 0.15
+workflow:
+  stages:
+  - approval
+  - rectification
+  - closed
+  default_stage: approval
+  default_sla_days: 3
+  sla_days:
+    approval: 3
+    rectification: 7
+ingestion:
+  sources:
+  - name: projects_csv
+    type: csv
+    path: data/projects.csv
+    table: projects
+  - name: budget_total_csv
+    type: csv
+    path: data/budget_total.csv
+    table: budget_total
+  - name: budget_item_csv
+    type: csv
+    path: data/budget_item.csv
+    table: budget_item
+  - name: expense_detail_csv
+    type: csv
+    path: data/expense_detail.csv
+    table: expense_detail
+  - name: voucher_csv
+    type: csv
+    path: data/voucher.csv
+    table: voucher
+  - name: multimodal_csv
+    type: csv
+    path: data/multimodal_evidence.csv
+    table: multimodal_evidence
+  - name: audit_hash_csv
+    type: csv
+    path: data/audit_hash.csv
+    table: audit_hash
+  - name: execution_rate_csv
+    type: csv
+    path: data/execution_rate.csv
+    table: execution_rate
+output:
+  data_dir: data
+  uploads_dir: data/uploads
+  random_seed: 42
+storage:
+  sqlite_path: data/app.db
+security:
+  auth_required: false
+  allow_header_role_fallback: true
+  demo_tokens:
+  - key: DEMO_AUDITOR_KEY
+    role: auditor
+    user_id: auditor_demo
+    dept_id: ''
+    scopes:
+    - read
+    - write
+    - admin
+  - key: DEMO_DEAN_KEY
+    role: dean
+    user_id: dean_demo
+    dept_id: CS
+    scopes:
+    - read
+    - write
+  - key: DEMO_OWNER_KEY
+    role: owner
+    user_id: teacher_001
+    dept_id: CS
+    scopes:
+    - read
+    - write
+workflow_profiles:
+  default_profile: research_competition
+  inference:
+    infrastructure_keywords:
+    - 基建
+    - 工程
+    - 改造
+    - 维修
+    - 建设
+    - 土建
+    operations_keywords:
+    - 行政
+    - 办公
+    - 运维
+    - 日常
+    - 运行
+    - 后勤
+    project_type_profile_map:
+      research: research_competition
+      teaching: research_competition
+      innovation: research_competition
+      infrastructure: infrastructure
+      construction: infrastructure
+      capital: infrastructure
+      operations: operations
+      admin: operations
+      daily: operations
+    profile_keywords:
+      research_special_funds:
+      - 专项经费
+      - 科研专项
+      - 纵向项目
+      - 中央/省市拨款
+      - 绩效考核
+      - 结题验收
+      equipment_procurement:
+      - 设备采购
+      - 仪器设备
+      - 招标/竞价
+      - 合同/到货
+      - 验收
+      - 固定资产入账
+      infrastructure_renovation:
+      - 修缮改造
+      - 装修工程
+      - 施工
+      - 监理
+      - 进度款/结算
+      - 竣工验收
+      operations_high_frequency:
+      - 差旅
+      - 会议/培训
+      - 办公/印刷
+      - 交通/住宿
+      - 高频小额
+      - 报销
+      infrastructure:
+      - 基建
+      - 工程
+      - 改造
+      - 施工
+      operations:
+      - 行政
+      - 办公
+      - 会议
+      - 差旅
+      - 运维
+      research_competition:
+      - 科研
+      - 竞赛
+      - 大创
+      - 课题
+  profiles:
+    research_competition:
+      label: 科研/竞赛项目
+      stage_sla_days:
+        approval: 3
+        rectification: 7
+      process_thresholds:
+        notice_min_days: 3
+        feedback_max_days: 10
+      required_controls:
+      - 预算执行率
+      - 凭证完整性
+      - 多模态一致性
+      ai_focus:
+      - 预算偏离
+      - 执行率进度偏离
+      - 证据链完整
+      required_voucher_types:
+      - invoice
+      - approval
+      required_multimodal_types:
+      - image
+      - audio
+    infrastructure:
+      label: 基建/工程项目
+      stage_sla_days:
+        approval: 5
+        rectification: 14
+      process_thresholds:
+        notice_min_days: 5
+        feedback_max_days: 15
+      required_controls:
+      - 招投标合规
+      - 合同一致性
+      - 验收拨付一致性
+      ai_focus:
+      - 合同风险
+      - 验收风险
+      - 拨付节点风险
+      required_voucher_types:
+      - invoice
+      - approval
+      - bank_record
+      required_multimodal_types:
+      - image
+      - text
+    operations:
+      label: 行政运行经费
+      stage_sla_days:
+        approval: 2
+        rectification: 5
+      process_thresholds:
+        notice_min_days: 2
+        feedback_max_days: 7
+      required_controls:
+      - 票据真实性
+      - 重复报销核验
+      - 审批链完整性
+      ai_focus:
+      - 高频小额异常
+      - 重复报销
+      - 票据不一致
+      required_voucher_types:
+      - invoice
+      - approval
+      required_multimodal_types:
+      - text
+    research_special_funds:
+      label: 科研专项经费
+      stage_sla_days:
+        approval: 3
+        rectification: 6
+        closed: 3
+      process_thresholds:
+        notice_min_days: 3
+        feedback_max_days: 8
+      required_controls:
+      - 专款专用一致性
+      - 拨款节点与支出匹配
+      - 绩效指标可追溯
+      - 结题验收材料完整性
+      ai_focus:
+      - 拨款节点风险
+      - 专项资金偏离
+      - 绩效证据链完整
+      required_voucher_types:
+      - invoice
+      - approval
+      - bank_record
+      required_multimodal_types:
+      - image
+      - audio
+      - text
+    equipment_procurement:
+      label: 设备采购项目
+      stage_sla_days:
+        approval: 4
+        rectification: 10
+        closed: 4
+      process_thresholds:
+        notice_min_days: 4
+        feedback_max_days: 12
+      required_controls:
+      - 招标/竞价合规
+      - 合同与验收一致性
+      - 资产入账与支出一致
+      - 质保与服务条款核验
+      ai_focus:
+      - 采购合规风险
+      - 验收与到货风险
+      - 资产台账一致性
+      required_voucher_types:
+      - invoice
+      - approval
+      - bank_record
+      required_multimodal_types:
+      - image
+      - text
+    infrastructure_renovation:
+      label: 基建修缮改造
+      stage_sla_days:
+        approval: 5
+        rectification: 14
+        closed: 5
+      process_thresholds:
+        notice_min_days: 5
+        feedback_max_days: 15
+      required_controls:
+      - 合同与变更签证一致性
+      - 进度款与工程量匹配
+      - 验收结算材料完整
+      - 监理/第三方报告核验
+      ai_focus:
+      - 合同变更风险
+      - 结算超支风险
+      - 验收证据链完整
+      required_voucher_types:
+      - invoice
+      - approval
+      - bank_record
+      required_multimodal_types:
+      - image
+      - text
+    operations_high_frequency:
+      label: 行政运行高频支出
+      stage_sla_days:
+        approval: 2
+        rectification: 4
+        closed: 2
+      process_thresholds:
+        notice_min_days: 2
+        feedback_max_days: 6
+      required_controls:
+      - 高频小额异常识别
+      - 重复报销核验
+      - 审批链与票据一致性
+      ai_focus:
+      - 高频小额异常
+      - 重复报销
+      - 票据不一致
+      required_voucher_types:
+      - invoice
+      - approval
+      required_multimodal_types:
+      - text
+knowledge_base:
+  enabled: true
+  source_path: configs/knowledge_base.yaml
+  top_k: 4
+  min_score: 2
+  bm25_k1: 1.4
+  bm25_b: 0.75
+  score_scale: 10.0
